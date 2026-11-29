@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-29",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Improve baseline validation by accounting for benchmarking timer overhead, particularly for short-running kernels. (#64)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/6a1e56b23b7e4240a52c89452476f7c3d04a11ce",
+      "updated": "2026-11-29T03:12:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s2",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Host timer: rotate over prepared copies instead of flushing before ea… (#67)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/f05c99d852caf86475d864f3f94f579b9be4cbfc",
+      "updated": "2026-11-29T05:08:57Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Xe-Forge 修正基准验证计时器开销，提升短内核测量准确性",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "Xe-Forge 主机计时器改为轮转预拷贝，减少每次调用刷新开销",
+        "refs": [
+          "s2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "基准验证计入计时器开销，修复计时下限",
+        "analysis": "该提交改进了 Xe-Forge 的基准验证逻辑，通过考虑基准测试计时器的开销（尤其是短运行内核）来修正计时下限，避免因计时器开销导致测量偏差。属于对基准测试方法的修正。",
+        "impact": "使用 Xe-Forge 进行短内核基准测试的用户将获得更准确的验证结果。",
+        "brief": "修正计时器开销，提升短内核基准准确性",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "主机计时器轮转预拷贝，替代每次刷新",
+        "analysis": "该提交将主机计时器的实现从每次调用前刷新改为在预准备的拷贝之间轮转，以减少每次调用的刷新开销，从而提升计时效率。属于性能优化。",
+        "impact": "使用 Xe-Forge 主机计时器的用户将获得更低的调用开销。",
+        "brief": "主机计时器改为轮转预拷贝，降低调用开销",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
