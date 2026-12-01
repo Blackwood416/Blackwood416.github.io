@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-01",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[25/N] Synchronize test files with upstream generalization changes.",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6410",
+      "updated": "2026-11-30T12:34:19Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[24/N] Synchronize test files with upstream generalization changes",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6338",
+      "updated": "2026-11-30T12:31:19Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][MoE][GDN]  bump up kernel to 0.1.18 and change API interface",
+      "url": "https://github.com/vllm-project/vllm/pull/69826",
+      "updated": "2026-11-30T12:27:28Z",
+      "score": 43
+    },
+    {
+      "ref": "s4",
+      "source": "GitHub Release: openvinotoolkit/openvino",
+      "title": "2026.5.0",
+      "url": "https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.0",
+      "updated": "2026-11-30T15:09:28.000Z",
+      "score": 33
+    },
+    {
+      "ref": "s5",
+      "source": "GitHub Release: openvinotoolkit/openvino.genai",
+      "title": "2026.5.0.0",
+      "url": "https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.5.0.0",
+      "updated": "2026-11-30T16:06:32.000Z",
+      "score": 33
+    },
+    {
+      "ref": "s6",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Share one 2D block load among messages at identical offsets (#9015)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/89e443b01e6f5ef7e75db7e0683ccee5be3bdd52",
+      "updated": "2026-11-30T15:54:14Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Port the upstream reduceWithinWarps fix to the Intel reduce lowering",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/fe261607204ef6d0855e0b473bd998767f9d3234",
+      "updated": "2026-11-30T09:45:21Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Use dense stride for strideBefore in computeLinearIndex",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6436",
+      "updated": "2026-11-30T12:53:26Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Recipes][XPU] Fix Qwen3.5 GPTQ-Int4 serving configurations on Intel Arc Pro B70",
+      "url": "https://github.com/vllm-project/vllm/pull/70598",
+      "updated": "2026-11-30T09:13:30Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : fix batched f16 mul_mat with broadcast batches and strided src1",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33214",
+      "updated": "2026-11-30T14:20:20Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "GitHub Release: oneapi-src/level-zero",
+      "title": "pyzes-v0.1.5: feature: Release for pyzes 0.1.5 (#568)",
+      "url": "https://github.com/oneapi-src/level-zero/releases/tag/pyzes-v0.1.5",
+      "updated": "2026-11-30T06:29:47.000Z",
+      "score": 15
+    },
+    {
+      "ref": "s12",
+      "source": "GitHub Release: huggingface/optimum-intel",
+      "title": "v2.3.0",
+      "url": "https://github.com/huggingface/optimum-intel/releases/tag/v2.3.0",
+      "updated": "2026-11-30T15:06:36.000Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Triton XPU 后端修复 2D block load 重复加载与 reduce 布局问题",
+        "refs": [
+          "s6",
+          "s7"
+        ]
+      },
+      {
+        "status": "Released",
+        "title": "OpenVINO 2026.5.0 发布，新增多模型与框架集成",
+        "refs": [
+          "s4",
+          "s5"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "共享相同偏移的 2D block load，消除冗余加载",
+        "analysis": "在特定配置下，tl.load 被降级为每个线程 16 个 2D block load，即使偏移相同。通过共享一个 block load 来减少冗余，修复 issue #8829。",
+        "impact": "使用 Triton XPU 后端且触发该模式的用户将获得性能提升。",
+        "brief": "修复 2D block load 重复加载问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "移植上游 reduceWithinWarps 修复到 Intel reduce 降级",
+        "analysis": "上游 #12984 在 reduceWithinWarps 中重新排序布局，即使没有 lane 持有归约轴。Intel 副本仍提前返回，导致仅 warp 持有归约轴时归约错误。移植该修复。",
+        "impact": "使用 Intel Triton 后端进行特定归约操作的用户将获得正确结果。",
+        "brief": "修复 Intel reduce 降级中的布局问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "computeLinearIndex 使用密集步长修复 contiguity 检查",
+        "analysis": "PyTorch 在检查 contiguity 时忽略 size-1 维度，导致 strideBefore 计算错误。改用密集步长以正确计算线性索引，修复相关 issue。",
+        "impact": "涉及 size-1 维度的张量操作将获得正确结果。",
+        "brief": "修复 computeLinearIndex 步长计算",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "vLLM XPU 内核升级至 0.1.18 并调整 MoE 权重预处理",
+        "analysis": "将 XPU 内核版本提升至 0.1.18，并将 MoE 权重预处理从初始化阶段移至 process_weights_after_loading，以优化加载流程。",
+        "impact": "使用 vLLM XPU 的 MoE 模型用户将获得更高效的权重处理。",
+        "brief": "vLLM XPU 内核更新与 MoE 预处理调整",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "修复 Qwen3.5 GPTQ-Int4 在 Arc Pro B70 的 KV 缓存分配失败",
+        "analysis": "更新 Qwen3.5-27B 和 35B-A3B 的 GPTQ-Int4 配置，通过调整 TP 设置和减少 KV 缓存需求来解决引擎初始化时的内存分配失败。",
+        "impact": "在 Intel Arc Pro B70 上运行这些模型的用户将避免初始化失败。",
+        "brief": "修复 Qwen3.5 GPTQ-Int4 配置问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "修复 SYCL 批量 f16 matmul 的广播与步长问题",
+        "analysis": "修复两个 SYCL 批量 f16 MUL_MAT 错误：oneDNN 路径中广播批次时基指针错位导致对齐问题，以及 strided src1 的索引计算错误。",
+        "impact": "使用 llama.cpp SYCL 后端进行批量 f16 矩阵乘法的用户将获得正确结果。",
+        "brief": "修复 SYCL 批量 f16 matmul 错误",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1",
+          "s2"
+        ],
+        "title": "同步上游测试泛化，移除本地包装器",
+        "analysis": "上游泛化后，test_dataloader.py 可直接运行，本地包装器被替换为 XPUImportCtx 薄包装，并修复 CI 中的导入错误。",
+        "impact": "测试维护者将受益于更简洁的测试结构。",
+        "brief": "同步测试文件并简化包装器",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4",
+          "s5"
+        ],
+        "title": "OpenVINO 2026.5.0 发布，新增多模型与 ASR 支持",
+        "analysis": "OpenVINO 2026.5.0 增加 MiniCPM5-2B、Qwen-Image-2.1 等新模型支持，并扩展框架集成；OpenVINO GenAI 同步发布 2026.5.0.0，新增 ASR 流水线。",
+        "impact": "使用 OpenVINO 的用户可体验新模型和功能。",
+        "brief": "OpenVINO 2026.5.0 发布",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "pyzes 0.1.5 发布",
+        "analysis": "Level Zero Python 绑定 pyzes 发布 0.1.5 版本，包含功能更新。",
+        "impact": "使用 pyzes 的开发者可升级至新版本。",
+        "brief": "pyzes 0.1.5 发布",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "optimum-intel v2.3.0 发布，新增多模型支持",
+        "analysis": "optimum-intel 2.3.0 新增 Qwen3-TTS、Qwen3-ASR、SenseVoiceSmall、Qwen-Image-2.1 等模型支持，并集成 LTX 系列视频模型。",
+        "impact": "使用 Hugging Face 生态的 Intel 用户可体验新模型。",
+        "brief": "optimum-intel v2.3.0 发布",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
