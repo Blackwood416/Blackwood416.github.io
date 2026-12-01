@@ -1,0 +1,324 @@
+{
+  "date": "2026-12-02",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[SGLANG] Unskip the GDN tests (#9064)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/1c78c27312f74659abdb8cbffb109a550f717b58",
+      "updated": "2026-12-01T07:24:54Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Fix `test_nestedtensor_xpu.py` collection after upstream XPU changes",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6456",
+      "updated": "2026-12-01T15:17:58Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[bot] Bot review gate: relax ready for review (ut-check for unrelated UT failures, author dispute)",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6447",
+      "updated": "2026-12-01T07:40:10Z",
+      "score": 43
+    },
+    {
+      "ref": "s4",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Update skip_list_common.py",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6457",
+      "updated": "2026-12-01T02:02:53Z",
+      "score": 43
+    },
+    {
+      "ref": "s5",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[LoRA][XPU] Select Triton automatically for batch invariance",
+      "url": "https://github.com/vllm-project/vllm/pull/70474",
+      "updated": "2026-12-01T07:49:01Z",
+      "score": 43
+    },
+    {
+      "ref": "s6",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Split wide sub-group bitcast shuffles for the SPIR-V builtin (#9011)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/b00dad0f9e7fe47fe687351518a8eb88519448f9",
+      "updated": "2026-12-01T15:38:36Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Read bundled backend sources as UTF-8 (#9097)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/df6f1c1dbf0d193c29b6cfce8f899f64bf612ed0",
+      "updated": "2026-12-01T14:40:04Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Re-enable `TORCHINDUCTOR_USE_EXPERIMENTAL_BENCHMARKER` flag for CI perf benchmarks (#8910)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/bcb10e877a357ad79ca8b0e37a2017d70cf8d311",
+      "updated": "2026-12-01T13:55:46Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Lower volatile loads to L1 uncached, L3 cached (#9057)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/2b9306a0cad666a0d7ecc28a5267706c23f677e1",
+      "updated": "2026-12-01T12:15:38Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[skills] Require common ATen/xpu/XPUContext.h getters for device properties",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6450",
+      "updated": "2026-12-01T08:40:35Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Support process group splitting in ProcessGroupXCCL",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6265",
+      "updated": "2026-12-01T07:19:39Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Add tests for DCP and cache op",
+      "url": "https://github.com/vllm-project/vllm/pull/64847",
+      "updated": "2026-12-01T02:26:26Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: Add GDN Replay support",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32944",
+      "updated": "2026-12-01T02:48:29Z",
+      "score": 25
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Triton XPU 修复 volatile 加载缓存一致性问题",
+        "refs": [
+          "s9"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "vLLM XPU 自动选择 Triton 保证 LoRA 批不变性",
+        "refs": [
+          "s5"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "volatile 加载降级为 L1 非缓存 L3 缓存",
+        "analysis": "将 volatile tt.load 从默认的 L1 缓存加载改为 L1 非缓存、L3 缓存，因为 L1 在 Xe-core 间不连贯，轮询其他 work-group 写入的值可能永远读到旧行。",
+        "impact": "使用 volatile 加载进行跨 work-group 同步的 Triton 内核将获得正确行为。",
+        "brief": "修复跨 work-group 轮询的缓存一致性问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "LoRA 批不变性自动选择 Triton 后端",
+        "analysis": "在批不变性（BI）启用时，原生 XPU LoRA 路径在批增长从 BGMV 切换到 GEMM 时结果可能变化，因此自动选择 Triton 后端以保证一致性。",
+        "impact": "使用 LoRA 且启用批不变性的 vLLM XPU 用户将获得稳定结果。",
+        "brief": "修复 LoRA 批增长时结果变化问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "拆分宽子组位转换 shuffle 以适配 SPIR-V",
+        "analysis": "SPIR-V 内建函数最多接受 16 个元素，因此将更宽的 triton_gen.sub_group_bitcast_shuffle 拆分为连续块，每块最多 16 个元素，并分别调用内建函数。",
+        "impact": "使用宽位转换 shuffle 的 Triton 内核在 Intel GPU 上可正确编译执行。",
+        "brief": "修复 SPIR-V 内建函数元素数限制",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "以 UTF-8 读取捆绑后端源码",
+        "analysis": "Path.read_text() 未指定编码时使用区域设置代码页，在非 UTF-8 Windows 区域（如 cp932）读取 driver.c 会引发 UnicodeDecodeError，导致首次 XPU 内核启动失败。",
+        "impact": "非 UTF-8 Windows 区域设置下的 Triton XPU 用户将避免启动错误。",
+        "brief": "修复 Windows 非 UTF-8 区域下的启动错误",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "取消跳过 GDN 测试",
+        "analysis": "移除了默认和 xe2 的 sglang_gdn.txt 跳过列表，因为 #9009 已规避了 #8959 中的随机 IGC 崩溃，因此可以重新启用 chunk gated delta rule 测试。",
+        "impact": "Triton XPU 的 GDN 测试将重新运行，确保相关功能回归覆盖。",
+        "brief": "重新启用 GDN 测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "修复嵌套张量测试收集问题",
+        "analysis": "上游 test_nestedtensor.py 现在自行添加 XPU dtypes，导致本地覆盖重复定义，因此移除本地对 test_layer_norm 和 test_layer_norm_breaking 的 dtypesIfXPU 覆盖。",
+        "impact": "torch-xpu-ops 的测试收集将不再因重复定义而失败。",
+        "brief": "移除上游已覆盖的 XPU dtypes 定义",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "放宽 bot 审查门禁",
+        "analysis": "ready for review 状态过于严格，即使 CI 失败与 PR 无关也会保持 in progress，因此修改为：与 PR 无关的 CI 失败不再阻塞，仅 UT 失败时允许通过。",
+        "impact": "torch-xpu-ops 的 PR 审查流程将更高效，减少无关失败导致的阻塞。",
+        "brief": "CI 失败与 PR 无关时不再阻塞",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "更新 XPU 测试跳过列表",
+        "analysis": "根据上游 PyTorch 变更和 torch-xpu-ops 的后续工作，移除不再需要跳过的测试用例，清理跳过列表。",
+        "impact": null,
+        "brief": "清理不再需要的测试跳过项",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "重新启用实验性基准测试标志",
+        "analysis": "PyTorch 的 #189144 已由 #202521 修复并包含在当前 pin 中，因此重新启用 TORCHINDUCTOR_USE_EXPERIMENTAL_BENCHMARKER 用于 CI 性能基准测试。",
+        "impact": "CI 性能基准测试将使用实验性基准测试器，可能影响性能数据收集。",
+        "brief": "恢复 CI 性能基准测试的实验性标志",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "要求使用共享 getter 获取设备属性",
+        "analysis": "在编码时，代理倾向于直接读取 DeviceProp 字段并内联计算设备值，而不是调用共享 getter，这损害代码复用并增加维护成本，因此要求使用公共 ATen/xpu/XPUContext.h 中的 getter。",
+        "impact": "torch-xpu-ops 的开发者需遵循新规范，使用共享 getter 获取设备属性。",
+        "brief": "规范设备属性获取方式",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "支持 ProcessGroupXCCL 进程组拆分",
+        "analysis": "ProcessGroupXCCL 未覆盖 supportsSplitting() 和 split()，导致 dist.split_group 在流水线 P2P 模式下失败，因此添加支持以修复该问题。",
+        "impact": "使用流水线 P2P 模式的分布式训练将能在 XPU 上正常工作。",
+        "brief": "修复 XCCL 进程组拆分缺失",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "为 XPU 添加 DCP 和缓存操作测试",
+        "analysis": "为 XPU 平台添加 DCP 测试和缓存测试，依赖 vllm-xpu-kernels 的 PR #682，该 PR 为 DeepSeek-V2-Lite 等 MLA 模型启用上下文并行。",
+        "impact": "vLLM XPU 的 DCP 和缓存功能将获得测试覆盖，确保正确性。",
+        "brief": "新增 XPU DCP 和缓存测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "SYCL 添加 GDN Replay 支持",
+        "analysis": "上游 #31669 未包含 SYCL 版本，导致 CPU offload 介入并降低性能，因此添加 SYCL 的 replay over restore 机制，包括 replay 机器等。",
+        "impact": "llama.cpp 的 SYCL 用户将获得 GDN Replay 支持，避免性能回退。",
+        "brief": "为 SYCL 实现 GDN Replay",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
