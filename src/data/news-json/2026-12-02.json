@@ -92,18 +92,34 @@
     {
       "ref": "s12",
       "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Recipe][XPU] Exclude unsupported AMD GPT-OSS-120B variant from Intel Arc GPUs",
+      "url": "https://github.com/vllm-project/vllm/pull/70982",
+      "updated": "2026-12-01T23:06:40Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: vLLM (upstream XPU)",
       "title": "[XPU] Add tests for DCP and cache op",
       "url": "https://github.com/vllm-project/vllm/pull/64847",
       "updated": "2026-12-01T02:26:26Z",
       "score": 25
     },
     {
-      "ref": "s13",
+      "ref": "s14",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "sycl: Add GDN Replay support",
       "url": "https://github.com/ggml-org/llama.cpp/pull/32944",
       "updated": "2026-12-01T02:48:29Z",
       "score": 25
+    },
+    {
+      "ref": "s15",
+      "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
+      "title": "Fortnite hard crashes on 155h/Glitches on B570",
+      "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1644",
+      "updated": "2026-12-01T22:31:57Z",
+      "score": 18
     }
   ],
   "output": {
@@ -129,9 +145,9 @@
           "s9"
         ],
         "title": "volatile 加载降级为 L1 非缓存 L3 缓存",
-        "analysis": "将 volatile tt.load 从默认的 L1 缓存加载改为 L1 非缓存、L3 缓存，因为 L1 在 Xe-core 间不连贯，轮询其他 work-group 写入的值可能永远读到旧行。",
-        "impact": "使用 volatile 加载进行跨 work-group 同步的 Triton 内核将获得正确行为。",
-        "brief": "修复跨 work-group 轮询的缓存一致性问题",
+        "analysis": "此前 volatile tt.load 被降级为普通 L1 缓存加载，但 L1 在 Xe-core 间不连贯，导致轮询其他 work-group 写入的值时可能永远读到旧行。现改为 L1 非缓存、L3 缓存，确保跨核可见性。",
+        "impact": "依赖 volatile 加载进行跨 work-group 同步的 Triton 内核（如自旋锁、状态轮询）将获得正确行为。",
+        "brief": "修复跨 Xe-core 轮询的缓存一致性问题",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -144,11 +160,11 @@
           "s5"
         ],
         "title": "LoRA 批不变性自动选择 Triton 后端",
-        "analysis": "在批不变性（BI）启用时，原生 XPU LoRA 路径在批增长从 BGMV 切换到 GEMM 时结果可能变化，因此自动选择 Triton 后端以保证一致性。",
-        "impact": "使用 LoRA 且启用批不变性的 vLLM XPU 用户将获得稳定结果。",
-        "brief": "修复 LoRA 批增长时结果变化问题",
+        "analysis": "启用批不变性（BI）时，原生 XPU LoRA 路径在批大小增长从 BGMV 切换到 GEMM 时结果可能变化。此改动自动选择 Triton 后端以保证批不变性，在 Arc Pro B70 上验证。",
+        "impact": "使用 vLLM XPU LoRA 且启用批不变性的用户将获得稳定结果。",
+        "brief": "自动选择 Triton 保证 LoRA 批不变性",
         "tier": "major",
-        "changeType": "bugfix",
+        "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -159,9 +175,9 @@
           "s6"
         ],
         "title": "拆分宽子组位转换 shuffle 以适配 SPIR-V",
-        "analysis": "SPIR-V 内建函数最多接受 16 个元素，因此将更宽的 triton_gen.sub_group_bitcast_shuffle 拆分为连续块，每块最多 16 个元素，并分别调用内建函数。",
-        "impact": "使用宽位转换 shuffle 的 Triton 内核在 Intel GPU 上可正确编译执行。",
-        "brief": "修复 SPIR-V 内建函数元素数限制",
+        "analysis": "SPIR-V 内建函数最多接受 16 个元素，宽子组位转换 shuffle 需拆分为多个连续块，每个块调用一次内建函数。此改动修复了超出限制时的编译问题。",
+        "impact": "使用宽子组位转换 shuffle 的 Triton 内核在 Intel GPU 上可正确编译。",
+        "brief": "拆分宽 shuffle 以符合 SPIR-V 限制",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -174,9 +190,9 @@
           "s7"
         ],
         "title": "以 UTF-8 读取捆绑后端源码",
-        "analysis": "Path.read_text() 未指定编码时使用区域设置代码页，在非 UTF-8 Windows 区域（如 cp932）读取 driver.c 会引发 UnicodeDecodeError，导致首次 XPU 内核启动失败。",
-        "impact": "非 UTF-8 Windows 区域设置下的 Triton XPU 用户将避免启动错误。",
-        "brief": "修复 Windows 非 UTF-8 区域下的启动错误",
+        "analysis": "Path.read_text() 未指定编码时使用区域设置代码页，在非 UTF-8 Windows 区域（如 cp932）读取 driver.c 会引发 UnicodeDecodeError，导致首次内核启动失败。现显式指定 UTF-8 编码。",
+        "impact": "在非 UTF-8 Windows 区域使用 Triton XPU 后端的用户将避免启动崩溃。",
+        "brief": "修复 Windows 非 UTF-8 区域启动崩溃",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -189,9 +205,9 @@
           "s1"
         ],
         "title": "取消跳过 GDN 测试",
-        "analysis": "移除了默认和 xe2 的 sglang_gdn.txt 跳过列表，因为 #9009 已规避了 #8959 中的随机 IGC 崩溃，因此可以重新启用 chunk gated delta rule 测试。",
-        "impact": "Triton XPU 的 GDN 测试将重新运行，确保相关功能回归覆盖。",
-        "brief": "重新启用 GDN 测试",
+        "analysis": "此前因 #8959 的随机 IGC 崩溃跳过了 chunk gated delta rule 测试，现 #9009 已提供规避，故移除默认和 xe2 的跳过列表。",
+        "impact": "GDN 相关测试将重新在 CI 中运行，覆盖 chunk gated delta rule 路径。",
+        "brief": "恢复 GDN 测试覆盖",
         "tier": "minor",
         "changeType": "test_fix",
         "isTrueFix": false,
@@ -204,9 +220,9 @@
           "s2"
         ],
         "title": "修复嵌套张量测试收集问题",
-        "analysis": "上游 test_nestedtensor.py 现在自行添加 XPU dtypes，导致本地覆盖重复定义，因此移除本地对 test_layer_norm 和 test_layer_norm_breaking 的 dtypesIfXPU 覆盖。",
-        "impact": "torch-xpu-ops 的测试收集将不再因重复定义而失败。",
-        "brief": "移除上游已覆盖的 XPU dtypes 定义",
+        "analysis": "上游 test_nestedtensor.py 已自行添加 XPU dtypes，导致本地覆盖重复定义。移除本地 dtypesIfXPU 覆盖以适配上游变更。",
+        "impact": null,
+        "brief": "适配上游 XPU dtypes 变更",
         "tier": "minor",
         "changeType": "test_fix",
         "isTrueFix": true,
@@ -218,10 +234,10 @@
         "refs": [
           "s3"
         ],
-        "title": "放宽 bot 审查门禁",
-        "analysis": "ready for review 状态过于严格，即使 CI 失败与 PR 无关也会保持 in progress，因此修改为：与 PR 无关的 CI 失败不再阻塞，仅 UT 失败时允许通过。",
-        "impact": "torch-xpu-ops 的 PR 审查流程将更高效，减少无关失败导致的阻塞。",
-        "brief": "CI 失败与 PR 无关时不再阻塞",
+        "title": "放宽 bot 审查门禁：无关 CI 失败不再阻塞",
+        "analysis": "ready for review 状态过于严格，当 CI 失败与 PR 无关时仍保持 in progress。现改为仅当 UT 失败与 PR 相关时才阻塞，无关失败不再阻止合并。",
+        "impact": null,
+        "brief": "CI 门禁放宽，无关失败不阻塞",
         "tier": "minor",
         "changeType": "ci",
         "isTrueFix": false,
@@ -233,10 +249,10 @@
         "refs": [
           "s4"
         ],
-        "title": "更新 XPU 测试跳过列表",
-        "analysis": "根据上游 PyTorch 变更和 torch-xpu-ops 的后续工作，移除不再需要跳过的测试用例，清理跳过列表。",
+        "title": "清理 XPU 测试跳过列表",
+        "analysis": "跟随上游 PyTorch 变更，移除不再需要跳过的测试用例，保持跳过列表精简。",
         "impact": null,
-        "brief": "清理不再需要的测试跳过项",
+        "brief": "移除过时跳过项",
         "tier": "minor",
         "changeType": "test_fix",
         "isTrueFix": true,
@@ -248,10 +264,10 @@
         "refs": [
           "s8"
         ],
-        "title": "重新启用实验性基准测试标志",
-        "analysis": "PyTorch 的 #189144 已由 #202521 修复并包含在当前 pin 中，因此重新启用 TORCHINDUCTOR_USE_EXPERIMENTAL_BENCHMARKER 用于 CI 性能基准测试。",
-        "impact": "CI 性能基准测试将使用实验性基准测试器，可能影响性能数据收集。",
-        "brief": "恢复 CI 性能基准测试的实验性标志",
+        "title": "重新启用实验性 benchmarker 标志",
+        "analysis": "PyTorch 上游修复已合入当前 pin，重新启用 TORCHINDUCTOR_USE_EXPERIMENTAL_BENCHMARKER 以恢复 CI 性能基准测试。",
+        "impact": null,
+        "brief": "恢复 CI 性能基准测试",
         "tier": "minor",
         "changeType": "ci",
         "isTrueFix": true,
@@ -264,12 +280,12 @@
           "s10"
         ],
         "title": "要求使用共享 getter 获取设备属性",
-        "analysis": "在编码时，代理倾向于直接读取 DeviceProp 字段并内联计算设备值，而不是调用共享 getter，这损害代码复用并增加维护成本，因此要求使用公共 ATen/xpu/XPUContext.h 中的 getter。",
-        "impact": "torch-xpu-ops 的开发者需遵循新规范，使用共享 getter 获取设备属性。",
-        "brief": "规范设备属性获取方式",
+        "analysis": "编码时倾向于直接读取 DeviceProp 字段并内联计算，而非调用共享 getter，增加维护成本。此改动要求使用公共 ATen/xpu/XPUContext.h 中的 getter。",
+        "impact": null,
+        "brief": "规范设备属性访问方式",
         "tier": "minor",
         "changeType": "feature",
-        "isTrueFix": false,
+        "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
         "threadId": null
@@ -278,10 +294,10 @@
         "refs": [
           "s11"
         ],
-        "title": "支持 ProcessGroupXCCL 进程组拆分",
-        "analysis": "ProcessGroupXCCL 未覆盖 supportsSplitting() 和 split()，导致 dist.split_group 在流水线 P2P 模式下失败，因此添加支持以修复该问题。",
-        "impact": "使用流水线 P2P 模式的分布式训练将能在 XPU 上正常工作。",
-        "brief": "修复 XCCL 进程组拆分缺失",
+        "title": "ProcessGroupXCCL 支持进程组拆分",
+        "analysis": "此前未实现 supportsSplitting() 和 split()，导致 dist.split_group 在流水线 P2P 模式下失败。现添加支持，使 split_group 可用于 XCCL 后端。",
+        "impact": "使用流水线 P2P 模式且依赖 split_group 的分布式训练将正常工作。",
+        "brief": "支持 XCCL 进程组拆分",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
@@ -293,12 +309,12 @@
         "refs": [
           "s12"
         ],
-        "title": "为 XPU 添加 DCP 和缓存操作测试",
-        "analysis": "为 XPU 平台添加 DCP 测试和缓存测试，依赖 vllm-xpu-kernels 的 PR #682，该 PR 为 DeepSeek-V2-Lite 等 MLA 模型启用上下文并行。",
-        "impact": "vLLM XPU 的 DCP 和缓存功能将获得测试覆盖，确保正确性。",
-        "brief": "新增 XPU DCP 和缓存测试",
+        "title": "排除 AMD 专用 GPT-OSS-120B 变体",
+        "analysis": "AMD 专用 Quark 量化变体仅支持其文档硬件，现从 Intel Arc Pro B60/B70 的配方中排除，保留 OpenAI 原始配置。",
+        "impact": "Intel Arc 用户将避免加载不支持的模型变体。",
+        "brief": "限制 AMD 变体到支持硬件",
         "tier": "minor",
-        "changeType": "test_fix",
+        "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -308,15 +324,45 @@
         "refs": [
           "s13"
         ],
+        "title": "为 XPU 添加 DCP 和缓存操作测试",
+        "analysis": "新增 DCP 和缓存测试，依赖 vllm-xpu-kernels PR #682 启用 MLA 模型的上下文并行（如 DeepSeek-V2-Lite）。",
+        "impact": null,
+        "brief": "增加 XPU 分布式和缓存测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
         "title": "SYCL 添加 GDN Replay 支持",
-        "analysis": "上游 #31669 未包含 SYCL 版本，导致 CPU offload 介入并降低性能，因此添加 SYCL 的 replay over restore 机制，包括 replay 机器等。",
-        "impact": "llama.cpp 的 SYCL 用户将获得 GDN Replay 支持，避免性能回退。",
-        "brief": "为 SYCL 实现 GDN Replay",
+        "analysis": "上游 #31669 缺少 SYCL 版本，导致 CPU offload 性能回退。此补丁添加 SYCL 的 replay 机制，恢复 GPU 加速。",
+        "impact": "使用 SYCL 后端的 llama.cpp 用户将获得 GDN Replay 性能提升。",
+        "brief": "SYCL 实现 GDN Replay",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "Fortnite 在 155h/B570 上崩溃或花屏",
+        "analysis": "社区报告 Fortnite 在 155h 上硬崩溃、B570 上花屏，已使用最新驱动。具体原因待调查。",
+        "impact": "受影响的 Intel 用户可关注后续驱动更新。",
+        "brief": "Fortnite 崩溃问题报告",
+        "tier": "minor",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
         "threadId": null
       }
     ]
