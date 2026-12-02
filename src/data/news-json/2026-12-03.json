@@ -1,0 +1,538 @@
+{
+  "date": "2026-12-03",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: extend K-type validation to V-types for flash attention",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32703",
+      "updated": "2026-12-02T05:55:15Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Update PyTorch pin to 7f4cfa91 and drop 205677 patch (#9107)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/69add0509ee4ba77bd66c33c4845bafaf81ea93c",
+      "updated": "2026-12-02T19:56:44Z",
+      "score": 25
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[RemoveLayoutConversions] Reuse only the existing conversions the slice walk accepted (#9041)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/93bd491869c93270fc2b41c052673cb81e789e60",
+      "updated": "2026-12-02T17:31:00Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Check the bias message count in test_row_bias_epilogue (#9078)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/68728b97321a3b245b4d73d844b9e41941fb7037",
+      "updated": "2026-12-02T13:56:34Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Key XPU tests, tutorials and benchmarks on device properties, not the arch name (#9060)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/88fb8cead84966d22a093a4e7390379bf5a20727",
+      "updated": "2026-12-02T13:07:05Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[SGLANG] Enable the Qwen3.5 hybrid-layer kernel tests (#9067)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/5c229cc800423eec3945344e321c4af51092a309",
+      "updated": "2026-12-02T11:19:18Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Naming: recurrent or SSM state is not the KV cache (#72)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/0993f2a46238fb7da2f5689474e53dc4cb46d1be",
+      "updated": "2026-12-02T06:37:52Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Replace sum in LayerNorm backward two-stage gamma/beta reduction with a finalize kernel",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6472",
+      "updated": "2026-12-02T15:34:19Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Fix split_with_sizes_copy.out fast path for non-canonical layouts",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6344",
+      "updated": "2026-12-02T13:59:53Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[XCCL] Retire flight recorder entries only after the work completes",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6238",
+      "updated": "2026-12-02T10:44:19Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[Fix][Accuracy] Use the SIMD32 subgroup width for foreach reductions",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6205",
+      "updated": "2026-12-02T08:32:54Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[bot] Stop withdrawing early review requests and holding on maintainer comments",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6476",
+      "updated": "2026-12-02T07:52:11Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][BI] Enable block-wise FP8 W8A8 batch invariance",
+      "url": "https://github.com/vllm-project/vllm/pull/70488",
+      "updated": "2026-12-02T11:43:10Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[GENERAL] Update sycl-tla to 7b112378",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/741",
+      "updated": "2026-12-02T08:55:08Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[XE3P][Attn] Enable full-FP8 chunk_prefill kernels for head_size 128 and 256",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/737",
+      "updated": "2026-12-02T06:28:29Z",
+      "score": 25
+    },
+    {
+      "ref": "s16",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[XE3P][Attn] Fix DecodeFwdEpilogue post-reduce sink folding and SLM row padding",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/736",
+      "updated": "2026-12-02T06:28:14Z",
+      "score": 25
+    },
+    {
+      "ref": "s17",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[PART 6] Sycl kernel porting: topk_per_row and Qwen4-exp kernels",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/716",
+      "updated": "2026-12-02T02:37:38Z",
+      "score": 25
+    },
+    {
+      "ref": "s18",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "openvino: update to OV 2026.5, CI fixes, add model support, add mtmd support",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33505",
+      "updated": "2026-12-02T15:54:52Z",
+      "score": 25
+    },
+    {
+      "ref": "s19",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Fix] [Intel] gemma4-diffusion: Serve DiffusionGemma on Intel XPU",
+      "url": "https://github.com/sgl-project/sglang/pull/49782",
+      "updated": "2026-12-02T01:49:34Z",
+      "score": 25
+    },
+    {
+      "ref": "s20",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Feat] [XPU] moe: Add FP8 MoE support",
+      "url": "https://github.com/sgl-project/sglang/pull/43994",
+      "updated": "2026-12-02T01:46:35Z",
+      "score": 25
+    },
+    {
+      "ref": "s21",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Feat] [XPU] graph: add context-aware support for XPU graph",
+      "url": "https://github.com/sgl-project/sglang/pull/47891",
+      "updated": "2026-12-02T01:25:58Z",
+      "score": 25
+    },
+    {
+      "ref": "s22",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] peer_experts: unified zero-P2P direct hardware signaling & autonomous dual-GPU decode window",
+      "url": "https://github.com/Niko1221/Strata/pull/7310",
+      "updated": "2026-12-02T06:57:47Z",
+      "score": 25
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "llama.cpp SYCL 闪存注意力崩溃修复：补齐 V 类型校验",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "torch-xpu-ops 修复 LayerNorm 反向两阶段归约的性能问题",
+        "refs": [
+          "s8"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "vLLM XPU 启用块状 FP8 W8A8 批不变推理",
+        "refs": [
+          "s13"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "SYCL 闪存注意力崩溃修复：补齐 V 类型校验",
+        "analysis": "llama.cpp SYCL 后端在使用 f16 K + f8_e4m3 V 时崩溃（test-backend-ops 段错误），因为只检查了 K 的类型兼容性，未检查 V。此修复与 CUDA 侧 #24403 相同，补齐 V 类型校验。",
+        "impact": "使用混合精度 K/V 的 llama.cpp SYCL 用户将不再崩溃。",
+        "brief": "补齐 V 类型校验，修复闪存注意力崩溃",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "Triton XPU 更新 PyTorch 固定版本并移除补丁",
+        "analysis": "Inductor CI 自 2026-11-23 起因两个独立原因失败：redis 8.2.0 导入时引发 BytesWarning，以及 PyTorch 测试运行问题。更新 PyTorch 固定版本至 7f4cfa91 并移除 205677 补丁以解决 CI 失败。",
+        "impact": "Triton XPU 的 Inductor CI 恢复稳定。",
+        "brief": "更新 PyTorch 固定版本，修复 CI 失败",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "Triton XPU 布局转换移除：仅复用已接受的转换",
+        "analysis": "修复 #8929：RemoveLayoutConversions 在回溯值时可能复用未经过 slice walk 接受的转换，导致错误。现在只复用 slice walk 已接受的现有转换。",
+        "impact": "修复布局转换移除的错误，影响 Triton XPU 编译正确性。",
+        "brief": "限制转换复用，修复布局移除错误",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "Triton XPU 测试增强：检查 bias 消息计数",
+        "analysis": "test_row_bias_epilogue 之前只检查结果，即使没有 #9015 也会通过。现在通过统计 LLVM IR 中 height-1 2D block 加载次数来验证 bias 行是否被正确生成。",
+        "impact": null,
+        "brief": "增强测试，确保 bias 行被正确生成",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "Triton XPU 测试改用设备属性而非架构名",
+        "analysis": "将 XPU 测试、教程和基准中的架构名检查（如 is_xpu_cri）改为基于设备属性，以更准确地反映设备能力，避免架构名不匹配导致的问题。",
+        "impact": null,
+        "brief": "测试改用设备属性，提高准确性",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "SGLang 启用 Qwen3.5 混合层内核测试",
+        "analysis": "将上游 SGLang 的五个 Triton 内核测试（如 _fused_qk_gemma_rmsnorm_gate_kernel）添加到 --sglang-gdn 测试套件，以覆盖 Qwen3.5 混合层内核。",
+        "impact": null,
+        "brief": "启用 Qwen3.5 混合层内核测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "Xe-Forge 命名修正：循环状态不是 KV 缓存",
+        "analysis": "Xe-Forge 项目修正命名，将 recurrent 或 SSM 状态与 KV 缓存区分，避免混淆。",
+        "impact": null,
+        "brief": "修正命名，区分循环状态与 KV 缓存",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "LayerNorm 反向两阶段归约替换为 finalize 内核",
+        "analysis": "将 layer_norm_backward 两阶段归约中的 host-heavy sum(0) 替换为单个 SYCL finalize_kernel，消除 ATen 归约栈开销、额外内核启动和冗余内存分配。",
+        "impact": "LayerNorm 反向在 XPU 上性能提升，减少内核启动和内存分配。",
+        "brief": "用 finalize 内核替换 sum，提升性能",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "修复 split_with_sizes_copy.out 非规范布局错误",
+        "analysis": "split_with_sizes_copy.out 在 XPU 上对非连续密集布局给出错误值，因为快速路径按每个 split 复制一个平坦字节范围，未考虑布局。修复快速路径以处理非规范布局。",
+        "impact": "使用非连续布局的 split_with_sizes_copy 用户将获得正确结果。",
+        "brief": "修复非规范布局的 split 复制错误",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "XCCL 飞行记录器条目在工作完成后才退役",
+        "analysis": "当 TORCH_FR_BUFFER_SIZE > 0 时，XCCL 在入队时退役飞行记录器条目，导致已完成的工作仍显示为 scheduled，pg_status 在 GPU 完成前报告完成。修复为在工作完成后退役条目。",
+        "impact": "XCCL 状态报告更准确，避免提前报告完成。",
+        "brief": "修复飞行记录器过早退役问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "foreach 归约使用 SIMD32 子组宽度修复精度",
+        "analysis": "在 Intel Arc A770 上，_foreach_norm 可能高估 L2 范数，导致 clip_grad_norm_ 过度裁剪梯度。原因是第一阶段归约使用编译时 SIMD 宽度，与运行时子组宽度不匹配。修复为使用 SIMD32 子组宽度。",
+        "impact": "在 Arc A770 上使用 foreach 归约的梯度裁剪更准确。",
+        "brief": "修复 foreach 归约的 SIMD 宽度不匹配",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "机器人流程调整：停止撤回早期审查请求",
+        "analysis": "调整机器人行为：不再撤回 in progress PR 的审查请求，也不再因维护者评论而暂停提升。更新 CONTRIBUTING.md。",
+        "impact": null,
+        "brief": "调整机器人审查流程",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "vLLM XPU 启用块状 FP8 W8A8 批不变推理",
+        "analysis": "在 Intel XPU 上启用块状 FP8 W8A8 模型的批不变推理，通过 VLLM_BATCH_INVARIANT=1 复用现有 Triton 实现，允许块状 Fp8Config 检查点在批不变模式下运行。",
+        "impact": "使用块状 FP8 模型的 vLLM XPU 用户可启用批不变推理。",
+        "brief": "启用块状 FP8 批不变推理",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "vllm-xpu-kernels 更新 sycl-tla 依赖",
+        "analysis": "将 CUTLASS_REVISION 更新到 intel/sycl-tla 最新 main 提交 7b112378，以获取最新修复和功能。",
+        "impact": null,
+        "brief": "更新 sycl-tla 依赖",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "XE3P 启用全 FP8 chunk_prefill 内核",
+        "analysis": "在 XE3P 上启用 head_size 128 和 256 的全 FP8 chunk_prefill 内核，使用原生 fp8 DPAS GEMM，解决之前遇到的 RuntimeError。",
+        "impact": "XE3P 上使用 FP8 注意力的用户将获得完整支持。",
+        "brief": "启用 XE3P 全 FP8 chunk_prefill",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "XE3P 修复 DecodeFwdEpilogue 折叠和 SLM 填充",
+        "analysis": "修复 test_decode_sink_sliding_window_no_nan 在 XE3P 上 12/12 失败的问题，原因是 +inf * 0 = NaN。将 per-head attention sink 折叠移到正确位置，并修复 SLM 行填充，与 XE2 修复对齐。",
+        "impact": "XE3P 上滑动窗口解码测试通过，避免 NaN。",
+        "brief": "修复 XE3P 解码 epilogue 的 NaN 问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "SYCL 内核移植：topk_per_row 和 Qwen4-exp",
+        "analysis": "将 topk_per_row 和 Qwen4-exp 内核移植到 SYCL，包括单遍 prefill 归约、直方图复制、热 bin 寄存器计数、分裂基数选择等技术。",
+        "impact": "扩展 SYCL 内核覆盖范围，支持更多模型。",
+        "brief": "移植 topk_per_row 和 Qwen4-exp 内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "llama.cpp OpenVINO 更新至 2026.5",
+        "analysis": "更新 OpenVINO 至 2026.5，包含新 GPU/NPU 驱动、CI 修复、模型支持和 mtmd 支持。",
+        "impact": "OpenVINO 后端用户获得新驱动和模型支持。",
+        "brief": "更新 OpenVINO 至 2026.5",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "SGLang 支持 DiffusionGemma 在 XPU 上运行",
+        "analysis": "修复 DiffusionGemmaForBlockDiffusion 在 Intel XPU 上无法启动的问题，原因是 UnquantizedFusedMoEMethod.forward_xpu 只接受 silu 激活，以及另一个检查阻止启动。",
+        "impact": "SGLang XPU 用户可服务 DiffusionGemma 模型。",
+        "brief": "修复 DiffusionGemma 在 XPU 上的启动",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s20"
+        ],
+        "title": "SGLang XPU 添加 FP8 MoE 支持",
+        "analysis": "为 XPU 启用 FP8 MoE 调度，支持 Xe2 FP8 W8A16 分组 GEMM 实现的量化路径，通过 sgl_kernel.fuse 路由。",
+        "impact": "XPU 上 FP8 量化的 MoE 模型可获得支持。",
+        "brief": "添加 XPU FP8 MoE 支持",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s21"
+        ],
+        "title": "SGLang XPU 图添加上下文感知支持",
+        "analysis": "XPUAttentionBackend 在图形捕获时使用完整 max_context_len（如 32K-128K）烘焙静态图，导致解码图使用过大的 max_seqlen_k。添加上下文感知支持，根据实际上下文长度限制图。",
+        "impact": "XPU 图捕获更高效，减少内存和计算浪费。",
+        "brief": "添加上下文感知的 XPU 图支持",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s22"
+        ],
+        "title": "Strata 引擎实现零 P2P 双 GPU 解码窗口",
+        "analysis": "在无 CUDA P2P 的非对称双 GPU 设置上，通过统一零 P2P 直接硬件信号和自主双 GPU 解码窗口，消除每层主机同步开销。",
+        "impact": "非对称双 GPU 用户获得更低延迟的解码。",
+        "brief": "实现零 P2P 双 GPU 解码窗口",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
