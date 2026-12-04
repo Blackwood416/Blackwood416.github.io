@@ -1,0 +1,538 @@
+{
+  "date": "2026-12-04",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[Fix] Revert the code change of unpack_philox_kernel ",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6383",
+      "updated": "2026-12-03T15:34:55Z",
+      "score": 57
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[3/3] Remove DeviceProperties.h",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/5834",
+      "updated": "2026-12-03T09:37:32Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Prefer W8A8 FP8 linear kernel on Xe3p, W8A16 elsewhere (non-block and block FP8)",
+      "url": "https://github.com/vllm-project/vllm/pull/67891",
+      "updated": "2026-12-03T01:03:22Z",
+      "score": 43
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Hand `IntelGPUError` to `driver.c` instead of importing it by name (#9089)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/d4569c69a9d7bdc1ddd822c6dff20161271f5b45",
+      "updated": "2026-12-03T20:04:39Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[SGLANG] Unskip KDA tests (#9117)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/a39f9b393dd7cd9d4c70f1bb6eec16e4c86ead32",
+      "updated": "2026-12-03T18:03:39Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Flush L2 in the timed kernel's GRF mode when autotuning (#8582)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/7a340a8eabbbedecbffe04a94327d691f4410112",
+      "updated": "2026-12-03T17:56:32Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Use the per-target GRF register size and gate HoistLayoutConversions on the points a hoist newly spans (#8820)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/4c01383eca38eaa9a6792bf432470c2d644f13a1",
+      "updated": "2026-12-03T16:41:32Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Update PyTorch pin (#9148)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/4a6ac88b0e42fa5ea781add49f9c2af94b4a52ec",
+      "updated": "2026-12-03T15:41:33Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "A framework without upstream patches a compute precision it lacks (#78)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/1487d5314915fbae78299092078168690cb5d4bf",
+      "updated": "2026-12-03T16:47:50Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Capture: weights the quantization scheme keeps wide (#76)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/973fc594ec095c205ec76b6782e3c77a4e1e50b2",
+      "updated": "2026-12-03T05:39:39Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Intel Engineers Working On Creating New Intel-Display Kernel Module",
+      "url": "https://www.phoronix.com/news/Intel-Display-Linux-Driver",
+      "updated": "2026-12-03T14:05:42.000Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Fix group norm forward on unaligned inputs",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/5558",
+      "updated": "2026-12-03T08:34:21Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Reduce kernel payload and bounds overhead in vectorized elementwise execution",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6093",
+      "updated": "2026-12-03T07:39:12Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[bot] Do not gate ready for review on CI",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6492",
+      "updated": "2026-12-03T05:39:27Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Refactor XPU_MLA_SPARSE onto the common sparse MLA classes",
+      "url": "https://github.com/vllm-project/vllm/pull/70801",
+      "updated": "2026-12-03T19:39:39Z",
+      "score": 25
+    },
+    {
+      "ref": "s16",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][UT] Skip test_basic_cumem on XPU",
+      "url": "https://github.com/vllm-project/vllm/pull/70978",
+      "updated": "2026-12-03T03:24:48Z",
+      "score": 25
+    },
+    {
+      "ref": "s17",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[Build] Fix compilation errors after sycl-tla upgrade to 7b112378",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/748",
+      "updated": "2026-12-03T06:04:48Z",
+      "score": 25
+    },
+    {
+      "ref": "s18",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Metal: fix SWA KV ring overwrite during chunked prefill (#7024)",
+      "url": "https://github.com/Niko1221/Strata/pull/7098",
+      "updated": "2026-12-02T06:57:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s19",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Inkling-2-Mini CUDA: long prompts of similar lines end the engine in the RTX 50 fast mode (FP16 output sum in the prefill attention)",
+      "url": "https://github.com/Niko1221/Strata/pull/7368",
+      "updated": "2026-12-02T06:57:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s20",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] strata-inkling HIP: tiled ViT attention, pictures 8.7x faster on an R9700",
+      "url": "https://github.com/Niko1221/Strata/pull/7112",
+      "updated": "2026-12-02T06:57:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s21",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] strata-inkling HIP: hardware FP8 K/V decode on gfx12 (FP8 cache 2x faster)",
+      "url": "https://github.com/Niko1221/Strata/pull/7111",
+      "updated": "2026-12-02T06:57:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s22",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] sycl inkling: register GGUF DSpark tensors under the `dspark.` prefix the runner looks up",
+      "url": "https://github.com/Niko1221/Strata/pull/6718",
+      "updated": "2026-12-02T06:57:47Z",
+      "score": 25
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "vLLM XPU 按硬件选择 FP8 线性内核，Xe3p 用 W8A8，其余用 W8A16",
+        "refs": [
+          "s3"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "torch-xpu-ops 修复 GroupNorm 前向未对齐输入导致输出损坏",
+        "refs": [
+          "s12"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "Triton XPU 后端按目标 GRF 大小修正寄存器压力分析，修复布局转换提升",
+        "refs": [
+          "s7"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "回退 ONEDNN dropout 的 H2D 拷贝内核替换",
+        "analysis": "此前 SYCL FREE 函数 PR 将 unpack_philox_kernel 替换为主机端赋值，本 PR 回退为 GPU 内核。回退原因未在信源中说明，但属于功能回退。",
+        "impact": "使用 ONEDNN dropout 的 torch-xpu-ops 用户，恢复 GPU 内核行为。",
+        "brief": "回退 dropout 内核替换",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "移除 DeviceProperties.h，迁移至 XPUContext.h",
+        "analysis": "这是迁移到 ATen/xpu/XPUContext.h 的最终部分，涉及少量 API 迁移，无运行时值变化。属于代码清理和接口统一。",
+        "impact": null,
+        "brief": "完成 DeviceProperties.h 迁移",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "XPU FP8 线性内核按硬件选择 W8A8 或 W8A16",
+        "analysis": "统一 XPU 上非块和块 FP8 线性内核选择：Xe3p 原生支持 FP8 计算，使用 W8A8；其他 XPU（如 Arc B 系列）默认使用仅权重的 W8A16。这优化了不同硬件的性能。",
+        "impact": "vLLM XPU 用户，不同硬件上 FP8 推理性能可能变化。",
+        "brief": "按硬件选择 FP8 内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "Triton XPU 后端将 IntelGPUError 传递给 driver.c",
+        "analysis": "driver.c 之前通过导入 triton.backends.intel.errors 获取 IntelGPUError，仅在后端按该名称安装时有效。现在改为直接传递，避免依赖导入路径。",
+        "impact": "Triton XPU 后端在 Level Zero 错误处理时更健壮。",
+        "brief": "修复错误处理导入依赖",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "SGLang CI 取消跳过 KDA 测试",
+        "analysis": "之前 20 个 KDA 测试中有 19 个在 SGLang CI 中跳过，因为五个测试类只允许 CUDA。本 PR 允许 XPU，并修复了硬编码设备的问题。属于测试启用。",
+        "impact": null,
+        "brief": "启用 XPU 的 KDA 测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "自动调优时在 GRF 模式刷新 L2 缓存",
+        "analysis": "在 XPU 自动调优时，每次计时运行前用默认 GRF 模式的内核刷新 L2，因为切换 GRF 模式会带来约 2.4-4.7 微秒的开销。这确保计时准确性。",
+        "impact": null,
+        "brief": "自动调优前刷新 L2",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "按目标 GRF 大小修正寄存器压力分析",
+        "analysis": "RegisterPressureAnalysis 之前假设所有目标 GRF 寄存器为 32 字节，在 64 字节目标（如 PVC、BMG 等）上错误。本 PR 使用每目标 GRF 大小，并限制 HoistLayoutConversions 提升的范围，修复了相关问题。",
+        "impact": "Triton XPU 后端在 64 字节 GRF 目标上编译正确性提升。",
+        "brief": "修正 GRF 大小假设",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "更新 PyTorch 固定版本",
+        "analysis": "更新 PyTorch 固定版本以解决 PR #9133 中的问题。属于依赖同步。",
+        "impact": null,
+        "brief": "更新 PyTorch 固定版本",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "Xe-Forge 框架为缺失精度打补丁",
+        "analysis": "Xe-Forge 是一个框架，当生成的引擎缺少某种计算精度时，会打补丁而不是停止。同时 KV 缓存遵循 --kv-cache 选项。",
+        "impact": null,
+        "brief": "框架补丁缺失精度",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "Xe-Forge 捕获量化方案保持宽权重",
+        "analysis": "Xe-Forge 捕获量化方案中保持宽权重的情况，并拒绝格式错误的声明。属于功能增强。",
+        "impact": null,
+        "brief": "捕获宽权重量化",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "Intel 工程师创建新的 intel-display 内核模块",
+        "analysis": "新的补丁系列旨在建立 intel-display 内核模块，以清理传统 i915 驱动和现代 Xe 驱动之间的共享代码。属于驱动重构。",
+        "impact": "Linux 显示驱动开发者，未来可能影响 i915 和 Xe 驱动的维护。",
+        "brief": "创建 intel-display 模块",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "修复 GroupNorm 前向未对齐输入",
+        "analysis": "GNFusedForwardFunctor 从 X 计算对齐头并用于索引 Y，但 Y 是新分配的且已对齐，偏移导致向量存储未对齐，对 2 字节数据类型在奇数存储偏移时产生损坏输出。本 PR 修复了该问题。",
+        "impact": "使用 GroupNorm 且输入未对齐的 torch-xpu-ops 用户，修复输出损坏。",
+        "brief": "修复 GroupNorm 未对齐输出",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "优化向量化逐元素执行的内核负载和边界开销",
+        "analysis": "优化共享 XPU TensorIterator 逐元素执行层，针对不同布局和输入类型减少内核负载和边界检查开销，带来性能提升。",
+        "impact": "torch-xpu-ops 用户，逐元素操作性能提升。",
+        "brief": "优化逐元素执行性能",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "机器人审查不再依赖 CI 门禁",
+        "analysis": "将机器人审查门禁与 CI 解耦：机器人审查通过即可将 PR 从 in progress 移到 ready for review，CI 由审查者判断。属于流程调整。",
+        "impact": null,
+        "brief": "机器人审查与 CI 解耦",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "重构 XPU_MLA_SPARSE 到公共稀疏 MLA 类",
+        "analysis": "XPU_MLA_SPARSE 之前有自己的元数据、构建器和 forward_mqa，无法获得共享稀疏 MLA 代码的优化，如索引组 top-k 转换和 HiSparse 热缓存路径。本 PR 重构以复用公共代码。",
+        "impact": "vLLM XPU 用户，稀疏 MLA 性能可能提升。",
+        "brief": "重构稀疏 MLA 复用公共代码",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "XPU 跳过 test_basic_cumem 测试",
+        "analysis": "test_cumem.py::test_basic_cumem 需要 CUDA 特定 API cudaHostRegister/cudaHostUnregister，不适用于 XPU，因此跳过。属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "跳过 XPU 不适用测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "修复 sycl-tla 升级后的编译错误",
+        "analysis": "CUTLASS_REVISION 更新到 intel/sycl-tla@7b112378 后，移除了 flash_attention_v2/collective/fmfa_fusion.hpp 等文件，导致编译失败。本 PR 修复了这些编译错误。",
+        "impact": "vllm-xpu-kernels 用户，恢复构建。",
+        "brief": "修复 sycl-tla 升级编译",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "Metal 后端修复 SWA KV 环覆盖问题",
+        "analysis": "在 chunked prefill 期间，SWA KV 环可能被覆盖，本 PR 修复了 Metal 后端的该问题，类似 HIP 的修复。",
+        "impact": "Strata Metal 后端用户，修复长提示下的正确性。",
+        "brief": "修复 Metal SWA KV 覆盖",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "修复 RTX 50 快速模式下长提示崩溃",
+        "analysis": "在 RTX 5090 上，长提示由相似行组成时，预填充注意力中的 FP16 输出求和导致引擎崩溃。本 PR 修复了该问题。",
+        "impact": "Strata CUDA 用户，RTX 50 快速模式下长提示不再崩溃。",
+        "brief": "修复 RTX 50 长提示崩溃",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s20"
+        ],
+        "title": "HIP 后端分块 ViT 注意力加速 8.7 倍",
+        "analysis": "Inkling-2-Mini 视觉塔之前使用全注意力，每个 (head, query) 一个块，逐个 key 遍历，每个 key 两次同步。本 PR 改为分块注意力，在 R9700 上图片处理快 8.7 倍。",
+        "impact": "Strata HIP 用户，视觉处理性能大幅提升。",
+        "brief": "分块 ViT 注意力加速",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s21"
+        ],
+        "title": "HIP 后端 gfx12 硬件 FP8 K/V 解码",
+        "analysis": "之前 FP8 KV 缓存解码在软件中逐元素进行，在 R9700 上 FP8 缓存速度约为 FP16 的一半。本 PR 利用 gfx12 硬件 FP8 解码，使 FP8 缓存快 2 倍。",
+        "impact": "Strata HIP 用户，FP8 缓存性能提升。",
+        "brief": "硬件 FP8 解码加速",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s22"
+        ],
+        "title": "SYCL 后端注册 DSpark 张量前缀",
+        "analysis": "在 Intel Arc 上，GGUF 模型使用 DSpark drafter 时，缺少 dspark.fuse_weight 张量导致退出。本 PR 修复了张量注册，使其按 dspark. 前缀查找。",
+        "impact": "Strata SYCL 用户，GGUF 模型使用 DSpark drafter 不再崩溃。",
+        "brief": "修复 DSpark 张量注册",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
