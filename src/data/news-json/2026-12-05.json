@@ -1,0 +1,525 @@
+{
+  "date": "2026-12-05",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[INTEL] Report copies of upstream files that are behind their original (#8979)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/0d68d0e754b6d1f5a06d4f386f83cc416a0b9dc4",
+      "updated": "2026-12-04T12:06:53Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][LoRA] Support FP8 and W4A16 MoE LoRA via XpuFusedMoe hooks",
+      "url": "https://github.com/vllm-project/vllm/pull/61310",
+      "updated": "2026-12-04T02:11:01Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Fix COO->CSR index conversion for non-contiguous indices",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6455",
+      "updated": "2026-12-04T14:30:17Z",
+      "score": 39
+    },
+    {
+      "ref": "s4",
+      "source": "GitHub Release: MistVVK/XeStrata",
+      "title": "XeStrata xe0.2.23-1",
+      "url": "https://github.com/MistVVK/XeStrata/releases/tag/xe0.2.23-1",
+      "updated": "2026-12-04T17:45:19.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s5",
+      "source": "GitHub Release: MistVVK/XeStrata",
+      "title": "XeStrata xe0.2.2-1",
+      "url": "https://github.com/MistVVK/XeStrata/releases/tag/xe0.2.2-1",
+      "updated": "2026-12-04T16:59:22.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s6",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[SGLANG] Run test_fused_sigmoid_mul.py in the GDN suite (#9143)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/915dde8214a5f5281287f2dd36ffd90f07e6a3ed",
+      "updated": "2026-12-04T11:48:38Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Port the upstream float8e4b15 upcast fix to convert_custom_float8",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/a729e899f2ef2e4aac6e40e513fc5f4d7db1c411",
+      "updated": "2026-12-03T07:54:23Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "iq_mmq を 15 分割し、NVIDIA と SPIR64+AMD のデバイスビルドおよびキャッシュを分離",
+      "url": "https://github.com/MistVVK/XeStrata/commit/89084c665382e3c571832b529dfa0cf61c0ae883",
+      "updated": "2026-12-04T08:27:39Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "sm_60/61/70 向けビルドで INT8 joint_matrix の未ガード経路を修正",
+      "url": "https://github.com/MistVVK/XeStrata/commit/42dfce48734e9db3ca6adc3f1a732ec543816513",
+      "updated": "2026-12-04T08:27:10Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "qsa_decode_attn の SLM 統合・float4 化・native::exp・オンライン softmax 融合",
+      "url": "https://github.com/MistVVK/XeStrata/commit/1649f4e2ade43b5073360a5a3286e0d4ab22c303",
+      "updated": "2026-12-04T02:42:06Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "iq_kernels の IQ2_XS 融合化とスピル・非 NVFP4 tail_scale バイト読込の解消",
+      "url": "https://github.com/MistVVK/XeStrata/commit/befdfcd44a8c94fb77cc9f05e18197c610d1953f",
+      "updated": "2026-12-04T01:12:01Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "core: PCIe 取得経由の直接 VRAM 受け入れ（XESTRATA_ADAPT_FETCH=2）を追加",
+      "url": "https://github.com/MistVVK/XeStrata/commit/a16c12c87bda83bc9d344684fd3762b0b9662a00",
+      "updated": "2026-12-03T23:39:53Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Add GitHub Copilot engine and MCP server (#60) (#68)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/f2e7e763796a06f2029fc8fab54c0c74858c15a9",
+      "updated": "2026-12-04T01:28:25Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Intel Linux Display Driver Maintainer Stepping Down After 12+ Years, Leaving The Company",
+      "url": "https://www.phoronix.com/news/Jani-Nikula-Leaving-Intel",
+      "updated": "2026-12-04T16:55:40.000Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Intel Nova Lake P&#039;s Xe3P Graphics Enabled-By-Default For Linux 7.5",
+      "url": "https://www.phoronix.com/news/Nova-Lake-P-Xe3P-Stable-7.5",
+      "updated": "2026-12-04T13:26:26.000Z",
+      "score": 25
+    },
+    {
+      "ref": "s16",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Unskip SDPA flash-attention failure-mode tests aligned with CUDA",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6490",
+      "updated": "2026-12-04T13:09:28Z",
+      "score": 25
+    },
+    {
+      "ref": "s17",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[Benchmark] Enable emulate_precision_casts for openai/whisper-tiny reduced-precision inference accuracy",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6480",
+      "updated": "2026-12-04T08:35:57Z",
+      "score": 25
+    },
+    {
+      "ref": "s18",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[SYCL free func] Refactor ForeachReduceKernels by free function- #5097",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/5505",
+      "updated": "2026-12-04T06:42:49Z",
+      "score": 25
+    },
+    {
+      "ref": "s19",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "roll: single-pass output-driven kernel for any number of dims",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/5984",
+      "updated": "2026-12-04T06:22:22Z",
+      "score": 25
+    },
+    {
+      "ref": "s20",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][UT] Use current_platform.device_type in single_pp_stage_test_worker",
+      "url": "https://github.com/vllm-project/vllm/pull/71491",
+      "updated": "2026-12-04T09:15:40Z",
+      "score": 25
+    },
+    {
+      "ref": "s21",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[Bugfix][Quant] Fix all-zero input in dynamic per-tensor fp8 quant",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/746",
+      "updated": "2026-12-04T06:53:36Z",
+      "score": 25
+    },
+    {
+      "ref": "s22",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "openvino: CI fixes, new models, improve NPU, Q2_0 support",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33652",
+      "updated": "2026-12-04T15:30:32Z",
+      "score": 25
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "vLLM XPU 支持 FP8 和 W4A16 MoE LoRA，不再回退 Triton",
+        "refs": [
+          "s2"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "torch-xpu-ops 修复 COO 到 CSR 转换对非连续索引的错误",
+        "refs": [
+          "s3"
+        ]
+      },
+      {
+        "status": "Released",
+        "title": "XeStrata 发布新版本，规避 IGC 2.27-2.30 的 GPU 代码误编译",
+        "refs": [
+          "s4",
+          "s5"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "支持 FP8 和 W4A16 MoE LoRA",
+        "analysis": "该改动基于 XpuFusedMoe 钩子，为原生 XPU 的 per-tensor FP8、128-block FP8 和对称 INT4 W4A16 专家启用 MoE LoRA，避免回退到 Triton 专家。",
+        "impact": "使用 vLLM XPU 且启用 MoE LoRA 的用户可获得更好的性能。",
+        "brief": "vLLM XPU 支持 FP8/W4A16 MoE LoRA",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "修复 COO 到 CSR 转换对非连续索引的错误",
+        "analysis": "修复了 launch_convert_indices_from_coo_to_csr_xpu_kernel 直接使用输入原始数据指针而忽略非连续索引的问题，导致转换结果错误。",
+        "impact": "使用非连续索引进行 COO 到 CSR 转换的 XPU 用户将获得正确结果。",
+        "brief": "修复非连续索引的 COO 到 CSR 转换",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4",
+          "s5"
+        ],
+        "title": "XeStrata 发布新版本，规避 IGC 误编译",
+        "analysis": "XeStrata 发布 xe0.2.23-1 和 xe0.2.2-1，针对 Intel Arc B 系列、Lunar Lake 和 Panther Lake 在 Linux 上 IGC 2.27-2.30 的误编译问题，自动关闭受影响的优化，代价是短解码性能最多下降 10%。",
+        "impact": "使用受影响 GPU 和 IGC 版本的用户可升级 XeStrata 获得正确性。",
+        "brief": "XeStrata 规避 IGC 误编译",
+        "tier": "major",
+        "changeType": "workaround",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "报告上游文件副本落后于原版",
+        "analysis": "该改动添加了报告机制，用于检测 Intel Triton 后端中上游文件的副本是否落后于原版，此前发现 8 个上游修复缺失，最长达 204 天。",
+        "impact": "帮助维护者及时发现并同步上游修复。",
+        "brief": "报告上游文件副本落后情况",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "将 fused_sigmoid_mul 测试加入 GDN 套件",
+        "analysis": "将上游测试 test_fused_sigmoid_mul.py 添加到 SGLANG GDN 测试套件，以覆盖 Qwen3.5 传递 3D strided gate 的场景。",
+        "impact": null,
+        "brief": "新增 fused_sigmoid_mul 测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "移植上游 float8e4b15 上转换修复",
+        "analysis": "将上游 #11705 的修复移植到 Intel 后端，使 convert_custom_float8 将 float16 中间结果转换为请求类型，并拒绝 float4e2m1x2 和 float8e8m0fnu。",
+        "impact": "使用 float8e4b15 的 Triton 内核在 Intel GPU 上行为更正确。",
+        "brief": "移植 float8e4b15 上转换修复",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "拆分 iq_mmq 内核以加速构建",
+        "analysis": "将 iq_mmq 内核从 6 个编译单元细分为 15 个，每个包含 3 种类型，以缩短多架构包构建的临界路径并提高缓存复用。",
+        "impact": null,
+        "brief": "拆分 iq_mmq 内核编译单元",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "修复旧架构构建中 INT8 joint_matrix 未保护路径",
+        "analysis": "修复在包含 sm_60/61/70 的构建中，需要 sm_72+ 的 INT8 joint_matrix 指令未被预处理器排除导致的编译失败。",
+        "impact": "支持旧 NVIDIA 架构的构建将恢复正常。",
+        "brief": "修复旧架构 INT8 joint_matrix 编译",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "优化 qsa_decode_attn 的 SLM 和 softmax",
+        "analysis": "对 qsa_decode_attn 进行优化：使用 float4 和 XOR 交换消除 bank 冲突，整合 SLM 减少占用，并融合在线 softmax。",
+        "impact": "使用该内核的模型在 Intel GPU 上解码性能可能提升。",
+        "brief": "优化 qsa_decode_attn 内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "融合 IQ2_XS 内核并消除非 NVFP4 字节读取",
+        "analysis": "为 IQ2_XS 类型添加融合路径，并消除非 NVFP4 tail_scale 的字节读取，减少溢出。",
+        "impact": "使用 IQ2_XS 量化模型的用户可能获得性能提升。",
+        "brief": "融合 IQ2_XS 内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "新增 PCIe 直接 VRAM 获取模式",
+        "analysis": "新增 XESTRATA_ADAPT_FETCH=2 模式，在常驻率低于 70% 的单 GPU 上，将热专家直接写入 VRAM 缓存槽，绕过暂存。",
+        "impact": "在特定配置下可减少解码延迟。",
+        "brief": "新增 PCIe 直接 VRAM 获取",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "X-Forge 添加 Copilot 引擎和 MCP 服务器",
+        "analysis": "X-Forge 新增 GitHub Copilot CLI 引擎和 MCP 服务器，暴露内核分析工具。",
+        "impact": "开发者可通过 Copilot 或 MCP 使用 X-Forge 工具。",
+        "brief": "X-Forge 集成 Copilot 和 MCP",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "Intel 显示驱动维护者离职",
+        "analysis": "Jani Nikula 在担任 i915 和 Xe 显示驱动维护者 12 年后宣布离职，并离开公司。",
+        "impact": "Intel 显示驱动的维护可能受影响，社区需关注后续维护安排。",
+        "brief": "Intel 显示驱动维护者离职",
+        "tier": "major",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "Linux 7.5 默认启用 Nova Lake P 的 Xe3P 图形",
+        "analysis": "Linux 7.5 将 Nova Lake P 的 Xe3P 图形默认启用，不再需要 force_probe 参数。",
+        "impact": "Nova Lake P 用户开箱即用图形支持。",
+        "brief": "Linux 7.5 默认启用 Xe3P",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "取消跳过 SDPA flash-attention 失败模式测试",
+        "analysis": "与 CUDA 对齐后，取消跳过 SDPA flash-attention 失败模式测试，这些测试现在在 XPU 上通过。",
+        "impact": null,
+        "brief": "取消跳过 SDPA 失败模式测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "为 whisper-tiny 启用精度模拟转换",
+        "analysis": "为 openai/whisper-tiny 的 fp16 推理精度作业启用 emulate_precision_casts，以修复 RMSE 过高问题。",
+        "impact": "使用 whisper-tiny 的 XPU 用户可获得更准确的推理结果。",
+        "brief": "启用 whisper-tiny 精度模拟",
+        "tier": "major",
+        "changeType": "workaround",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "重构 ForeachReduceKernels 为自由函数",
+        "analysis": "将 ForeachReduceKernels.cpp 中的内核转换为自由函数，使用 SYCL_EXT_ONEAPI_FUNCTION_PROPERTY 扩展，以改善编译和性能。",
+        "impact": null,
+        "brief": "重构 ForeachReduce 内核",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "重写 roll 内核为单遍输出驱动",
+        "analysis": "用单遍输出驱动内核替换现有 roll 实现，支持任意维度，直接读取非连续输入并使用向量化输出存储。",
+        "impact": "使用 roll 操作的 XPU 用户可能获得性能提升。",
+        "brief": "重写 roll 内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s20"
+        ],
+        "title": "修复单 PP 阶段测试中的设备类型硬编码",
+        "analysis": "将 single_pp_stage_test_worker 中硬编码的 cuda 设备改为 current_platform.device_type，修复 XPU 上的测试失败。",
+        "impact": null,
+        "brief": "修复测试中的设备类型硬编码",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s21"
+        ],
+        "title": "修复动态 per-tensor FP8 量化全零输入问题",
+        "analysis": "修复 dynamic_scaled_fp8_quant 在全零输入时返回 NaN 的问题，当 scale 为 0 时保持逆 scale 为 0。",
+        "impact": "使用全零输入进行 FP8 量化的用户将避免 NaN 错误。",
+        "brief": "修复全零输入的 FP8 量化",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s22"
+        ],
+        "title": "OpenVINO 后端支持新模型和 Q2_0 量化",
+        "analysis": "llama.cpp 的 OpenVINO 后端修复 CI 问题，支持 Nemotron 3.5 Lightning、LFM3、Falcon-H1 等新模型，并添加 Q2_0 三元量化支持。",
+        "impact": "使用 OpenVINO 后端的用户可运行更多模型并受益于新量化。",
+        "brief": "OpenVINO 后端支持新模型和 Q2_0",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
