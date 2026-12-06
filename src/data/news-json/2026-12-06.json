@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-06",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[TritonIntelGPU] Look through local_alloc/local_load for the dp4a FMA lowering (#9039)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/5e778329f7a5fbee91000d1655f9c4c66dcdd11f",
+      "updated": "2026-12-05T16:18:33Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "GitHub Release: MistVVK/XeStrata",
+      "title": "XeStrata xe0.2.23-2",
+      "url": "https://github.com/MistVVK/XeStrata/releases/tag/xe0.2.23-2",
+      "updated": "2026-12-06T00:11:03.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Leave `ninf` out of TRITON_INTEL_FAST_MATH (#9103)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/b1e9a9a5bed0fc616e862cd09edc59e2d6e349c9",
+      "updated": "2026-12-05T16:32:15Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "共有デコードカーネルのレジスタスピルと private コピーを削減する",
+      "url": "https://github.com/MistVVK/XeStrata/commit/297515538bdce4fe611f66db267168a0daeb3e73",
+      "updated": "2026-12-05T13:24:09Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "Intel XMX ESIMD FP16 DPAS によるチャンク化 DeltaNet スキャンを追加する",
+      "url": "https://github.com/MistVVK/XeStrata/commit/14e6e8954d0ba1bc24191807c04106114f292d00",
+      "updated": "2026-12-05T11:41:38Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "全常駐 MoE プリフィル向けホスト同期なし FP16 grouped fast path を両エンジンに追加する",
+      "url": "https://github.com/MistVVK/XeStrata/commit/b5c884085349b671a767a44821ef32277dd385d9",
+      "updated": "2026-12-05T11:41:21Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "FP16 エキスパート逆量子化をバッチ化し Q4_K / Q5_K をベクトル化する",
+      "url": "https://github.com/MistVVK/XeStrata/commit/1836a552789f727619fed24168eaf00edea14d2e",
+      "updated": "2026-12-05T11:41:06Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "kernels/loop_ops/flash_loop: LoRA・Cross-Pass Mixer を BF16+XMX と高占有率 decode 経路へ最適化",
+      "url": "https://github.com/MistVVK/XeStrata/commit/e7f1186ad811afec8195e9bc9167ee1663150fc3",
+      "updated": "2026-12-05T09:37:04Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Optimize strided unary and CPU-scalar elementwise ops with vectorized output stores",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6094",
+      "updated": "2026-12-04T04:10:23Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "stack: interleave kernel for stacking along the last dim",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/5985",
+      "updated": "2026-12-04T03:31:43Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Qwen4][XPU] Enable Qwen4 MoE",
+      "url": "https://github.com/vllm-project/vllm/pull/71866",
+      "updated": "2026-12-05T14:38:33Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] qwen4_intake: add q4_lite geometry checks, qwen4 pre-tokenizer, and UD-Q4_K_XL fixture",
+      "url": "https://github.com/Niko1221/Strata/pull/7784",
+      "updated": "2026-12-04T15:39:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] mtp_rt.py: take the draft layer's sizes from its tensors (Qwen4-35B-A3B BF16 MTP)",
+      "url": "https://github.com/Niko1221/Strata/pull/7779",
+      "updated": "2026-12-04T15:39:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
+      "title": "[Vulkan Video] AV1 decode crashes in igvkMedia64.dll on the first frame with default options (13th Gen UHD Graphics, FFmpeg)",
+      "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1652",
+      "updated": "2026-12-04T22:45:49Z",
+      "score": 18
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Triton Intel 后端修复 INT8 FMA 点积错失 dp4a 降级的问题",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Released",
+        "title": "XeStrata 发布新版本，规避 IGC 2.27-2.30 的 GPU 代码误编译",
+        "refs": [
+          "s2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "修复 INT8 FMA 点积错失 dp4a 降级",
+        "analysis": "在 main 分支上，Triton 内核中的 INT8 FMA 点积因 i8 扩展位于 local_alloc/local_load 往返之后而未能应用 LTS dp4a 降级。此改动通过穿透 local_alloc/local_load 查找扩展模式，使 dp4a 降级能够正确触发。",
+        "impact": "使用 Triton 编写 INT8 点积的开发者将获得更好的性能，无需修改代码。",
+        "brief": "修复 INT8 FMA 点积错失 dp4a 降级",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "XeStrata 发布新版本规避 IGC 误编译",
+        "analysis": "XeStrata 发布 xe0.2.23-2 版本，针对 Intel Arc B 系列、Lunar Lake 和 Panther Lake 在 Linux 上 IGC 2.27-2.30 的误编译问题，自动关闭受影响优化，代价是解码性能最多下降 10%。",
+        "impact": "使用受影响 GPU 和 IGC 版本的 XeStrata 用户应更新到该版本以避免错误结果。",
+        "brief": "XeStrata 新版本规避 IGC 误编译",
+        "tier": "major",
+        "changeType": "workaround",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "TRITON_INTEL_FAST_MATH 不再包含 ninf",
+        "analysis": "TRITON_INTEL_FAST_MATH 环境变量（当 Intel 变量未设置时由 TORCHINDUCTOR_USE_FAST_MATH 启用）会给所有浮点指令加上 LLVM 的 fast 标志，其中包括 ninf 假设，这可能导致数值问题。此改动将 ninf 从 fast-math 标志中排除，以保持 IEEE 语义。",
+        "impact": "使用 TRITON_INTEL_FAST_MATH 或 TORCHINDUCTOR_USE_FAST_MATH 的用户将获得更符合 IEEE 的数值结果，但可能损失少量性能。",
+        "brief": "fast-math 标志不再包含 ninf",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "减少共享解码内核的寄存器溢出和私有拷贝",
+        "analysis": "在 DeltaNet、HyperConnection、QSA/GQA 解码注意力的共享内核中，移除了不必要的子组固定和大型结构体的线程私有拷贝，从而减少寄存器溢出。具体包括从 gdn_step_split 和 gdn_state_commit 中移除 reqd_sub_group_size，并针对 B70 的最大 10 个子组进行优化。",
+        "impact": "使用这些共享内核的 XeStrata 用户将获得更好的解码性能。",
+        "brief": "减少共享解码内核的寄存器溢出",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "新增 XMX FP16 DPAS 的块状 DeltaNet 扫描",
+        "analysis": "为 Intel Arc GPU 新增基于 XMX FP16 DPAS 的 CK=32 ESIMD 路径，作为共享预填充组件，并自动用于所有 DeltaNet 模型。此前通用 CK=16 块状扫描因比逐 token 内核慢而被禁用。",
+        "impact": "DeltaNet 模型在 Intel Arc GPU 上的预填充性能将得到提升。",
+        "brief": "新增 XMX FP16 DPAS 块状扫描",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "全常驻 MoE 预填充新增无主机同步的 FP16 grouped 快速路径",
+        "analysis": "为全专家常驻且选择 FP16 路径的预填充，新增设备端 grouped 路径，避免每层的主机同步、分组、专家级反量化和 GEMM。该路径在 generate 和 plain_generate 两个引擎中共享。",
+        "impact": "使用全常驻 MoE 和 FP16 的 XeStrata 用户将获得更低的预填充延迟。",
+        "brief": "新增无主机同步的 FP16 grouped 路径",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "FP16 专家反量化批处理化并向量化 Q4_K/Q5_K",
+        "analysis": "为预填充的 FP16 MoE 路径减少专家级内核启动开销和细粒度加载/存储，新增 dq_q4_k 的 32 位加载、dq_q5_k 的 32 通道 64 位无冲突存储，以及通过设备端指针表一次启动反量化 G 个专家的 iq_dequant_experts 内核。",
+        "impact": "使用 FP16 MoE 预填充的 XeStrata 用户将获得更快的反量化速度。",
+        "brief": "批处理 FP16 专家反量化并向量化 Q4_K/Q5_K",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "优化 LoRA 和 Cross-Pass Mixer 的 BF16+XMX 解码路径",
+        "analysis": "针对 loop_ops 中的 LoRA 和 Cross-Pass Mixer，优化了 BF16+XMX 和高占用率解码路径。具体包括为 FP32 loop_lora_proj_b_add 引入 NT 模板展开和 16 通道子组/行的无冲突读取以消除寄存器溢出，以及为 prefill 引入无冲突写入的 6 通道优化。",
+        "impact": "使用 LoRA 或 Cross-Pass Mixer 的 XeStrata 用户将获得更好的解码和预填充性能。",
+        "brief": "优化 LoRA 和 Cross-Pass Mixer 的 BF16+XMX 路径",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "向量化 strided unary 和 CPU-scalar 元素操作的输出存储",
+        "analysis": "在 torch-xpu-ops 中，对 strided unary 和 CPU-scalar 操作向量化输出存储。内核按原始步长读取输入，并按 TensorIterator 顺序写入打包的输出向量，减少标量内存事务和索引计算。",
+        "impact": "使用这些操作的 PyTorch XPU 用户将获得更好的性能。",
+        "brief": "向量化 strided unary 和 CPU-scalar 输出存储",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "为沿最后一维的 stack 新增交错内核",
+        "analysis": "在 torch-xpu-ops 中，扩展了输出驱动的 cat 实现，为 torch.stack 沿最后一维新增专门的交错内核 CatInterleaveFunctor，结合向量化加载和存储。",
+        "impact": "使用 torch.stack 沿最后一维的 PyTorch XPU 用户将获得更好的性能。",
+        "brief": "为 stack 沿最后一维新增交错内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "vLLM XPU 启用 Qwen4 MoE",
+        "analysis": "在 vLLM 中为 Intel XPU 启用 Qwen4 MoE，添加了从 NVIDIA 后端改编的 XPU 实现，复用现有 XPU 内核，并添加 QSA 选择和虚拟推理回归测试。",
+        "impact": "使用 vLLM 在 Intel XPU 上运行 Qwen4 MoE 模型的用户将获得支持。",
+        "brief": "vLLM XPU 启用 Qwen4 MoE",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "qwen4_intake 增加几何检查、预分词器和 UD-Q4_K_XL 夹具",
+        "analysis": "在 Strata 的 qwen4_intake 工具中，增加了 q4_lite 几何检查，支持 qwen4exp 的 nextn_predict_layers，并接受合并的投影名称（如 attn_qkv_gate、ssm_beta_al），同时添加 UD-Q4_K_XL 夹具。",
+        "impact": "使用 Strata 处理 Qwen4 模型的用户将获得更广泛的几何支持。",
+        "brief": "qwen4_intake 增加几何检查和预分词器",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "mtp_rt.py 从张量获取草稿层尺寸",
+        "analysis": "在 Strata 的 mtp_rt.py 中，不再硬编码 Flash-Next 的草稿层尺寸，而是从张量中读取，从而支持 Qwen4-35B-A3B BF16 MTP 等其他形状。",
+        "impact": "使用 Strata 进行 MTP 推理的用户将支持更多模型形状。",
+        "brief": "mtp_rt.py 从张量获取草稿层尺寸",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "Vulkan Video AV1 解码在首帧崩溃",
+        "analysis": "报告者称在 13 代 UHD 显卡上使用 FFmpeg 通过 Vulkan Video 解码 AV1 时，在默认选项下首帧崩溃于 igvkMedia64.dll。报告者已使用最新驱动，但问题仍存在。",
+        "impact": "受影响的用户可尝试更改解码选项或等待驱动更新。",
+        "brief": "Vulkan Video AV1 解码首帧崩溃",
+        "tier": "major",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
