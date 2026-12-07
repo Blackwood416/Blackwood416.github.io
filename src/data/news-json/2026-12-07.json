@@ -11,6 +11,22 @@
     },
     {
       "ref": "s2",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "Inkling crash fix on SYCL with larger (16k+ prompts) and 512+ ubatch",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33657",
+      "updated": "2026-12-07T07:01:40Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Reland the upstream descriptor block shape verifier and keep transposed 2D block loads (#9085)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/6a2dea87fc699a297ef54f4d6a5e8696cfef27ef",
+      "updated": "2026-12-07T08:31:40Z",
+      "score": 39
+    },
+    {
+      "ref": "s4",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "[TritonIntelGPU] Lower fp8 tt.dot_scaled to block scale DPAS without fp8 DPAS (#9055)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/6bb72047a66d9305769ec381bedef6af471a6f2d",
@@ -18,7 +34,7 @@
       "score": 25
     },
     {
-      "ref": "s3",
+      "ref": "s5",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "[Intel] Skip fp8 operands in ReassociateDotScale (#9113)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/e4596b383a605a14ca983dfe8b9a808ef81c8cfb",
@@ -26,7 +42,7 @@
       "score": 25
     },
     {
-      "ref": "s4",
+      "ref": "s6",
       "source": "Phoronix (Linux Graphics/Driver)",
       "title": "First Linux Patch Appears For Intel Wildcat Lake R",
       "url": "https://www.phoronix.com/news/Intel-Wildcat-Lake-R-Linux",
@@ -34,7 +50,87 @@
       "score": 25
     },
     {
-      "ref": "s5",
+      "ref": "s7",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[SYCL free func] Migrate Reduce.h ReduceKernel to SYCL free function",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6346",
+      "updated": "2026-12-07T07:27:13Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][UT] Tolerate top-k near-ties in test_fp32_cache_state",
+      "url": "https://github.com/vllm-project/vllm/pull/71475",
+      "updated": "2026-12-07T08:30:55Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][CI/UT] Enable callback serialization in test_tp_sp_generation",
+      "url": "https://github.com/vllm-project/vllm/pull/72344",
+      "updated": "2026-12-07T06:51:07Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][CI/Release] Publish vllm-xpu-kernels wheel and unify xpu index",
+      "url": "https://github.com/vllm-project/vllm/pull/71211",
+      "updated": "2026-12-07T06:02:15Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] bump up auto-round-lib to 0.17.0",
+      "url": "https://github.com/vllm-project/vllm/pull/71046",
+      "updated": "2026-12-07T04:46:29Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Implement pyzes-based ZesXPUPlatform and enable auto NUMA binding",
+      "url": "https://github.com/vllm-project/vllm/pull/69845",
+      "updated": "2026-12-07T03:40:39Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[Cache] Accept \"bfloat16\"/\"float16\" as an unquantized kv_cache_dtype",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/754",
+      "updated": "2026-12-07T06:51:13Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "Repack awq model moe qweight into the fused_moe expects layout",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/484",
+      "updated": "2026-12-07T04:05:10Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : Add GGML_OP_TOP_K_MASK support",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33697",
+      "updated": "2026-12-07T07:02:20Z",
+      "score": 25
+    },
+    {
+      "ref": "s16",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : add a script to check the DLL dependencies of the shipped files",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32134",
+      "updated": "2026-12-07T07:00:11Z",
+      "score": 25
+    },
+    {
+      "ref": "s17",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "[sycl] XMX enablement 1/4 - XMX Compat layer ",
       "url": "https://github.com/ggml-org/llama.cpp/pull/32728",
@@ -42,26 +138,42 @@
       "score": 25
     },
     {
-      "ref": "s6",
+      "ref": "s18",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "[SYCL] Convert the bat,ps1 script files to windows CRLF",
       "url": "https://github.com/ggml-org/llama.cpp/pull/32457",
       "updated": "2026-12-06T20:03:53Z",
       "score": 25
+    },
+    {
+      "ref": "s19",
+      "source": "上游合入: Transformers (XPU)",
+      "title": "Extend accelerator test coverage to XPU",
+      "url": "https://github.com/huggingface/transformers/pull/51719",
+      "updated": "2026-12-07T04:22:42Z",
+      "score": 25
+    },
+    {
+      "ref": "s20",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Doc] [Intel] Cookbook: Update the XPU&CPU Docker version to v1.0.0",
+      "url": "https://github.com/sgl-project/sglang/pull/55853",
+      "updated": "2026-12-07T03:02:12Z",
+      "score": 23
     }
   ],
   "output": {
     "overview": [
       {
         "status": "Workaround",
-        "title": "Triton Intel 后端移除 llvm.assume 规避 BMG 自动调优挂起",
+        "title": "Triton Intel 后端移除 llvm.intr.assume 规避 BMG 挂起",
         "refs": [
           "s1"
         ]
       },
       {
         "status": "Merged",
-        "title": "Triton Intel 后端支持无 fp8 DPAS 的 block scale DPAS 路径",
+        "title": "llama.cpp SYCL 修复大上下文 Inkling 崩溃",
         "refs": [
           "s2"
         ]
@@ -72,27 +184,27 @@
         "refs": [
           "s1"
         ],
-        "title": "移除 llvm.assume 规避 BMG 挂起",
-        "analysis": "该补丁在将内核交给 LLVM 前丢弃 llvm.intr.assume，作为对 #9084 的规避。该问题导致 BMG 上自动调优 Inductor bmm 模板时挂起。自 #8579 起，tl.assume 事实会保留到 LLVM，触发此问题。",
-        "impact": "使用 BMG 且自动调优 bmm 模板的用户可避免挂起，但属于规避，根因未解决。",
-        "brief": "移除 llvm.assume 规避 BMG 自动调优挂起",
+        "title": "移除 llvm.intr.assume 规避 BMG 挂起",
+        "analysis": "该提交在将内核交给 LLVM 前移除 llvm.intr.assume，作为对 #9084 的规避。该问题导致 BMG 在自动调优 Inductor bmm 模板时挂起。由于 #8579 后 tl.assume 事实会保留到 LLVM，此改动属于上层绕行，根因未解决。",
+        "impact": "使用 BMG 且涉及 bmm 模板自动调优的用户可能受益，但根本问题仍在。",
+        "brief": "移除 llvm.intr.assume 规避 BMG 挂起",
         "tier": "major",
         "changeType": "workaround",
         "isTrueFix": false,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
+        "rootCauseConfirmed": false,
         "threadId": null
       },
       {
         "refs": [
           "s2"
         ],
-        "title": "fp8 dot_scaled 降级到 block scale DPAS",
-        "analysis": "该补丁修复 #8986，在目标支持 block scale DPAS 但不支持 fp8 DPAS 时，将 fp8 tt.dot_scaled 降级到 block scale DPAS。这扩展了 fp8 点积的硬件兼容性。",
-        "impact": "使用支持 block scale DPAS 但不支持 fp8 DPAS 的 Intel GPU 用户可获得 fp8 点积支持。",
-        "brief": "fp8 dot_scaled 降级到 block scale DPAS",
+        "title": "修复 SYCL 大上下文 Inkling 崩溃",
+        "analysis": "Inkling 模型的查找步骤构建位置偏置表，表大小随上下文和批次增长，16k+ 提示和 512+ ubatch 时导致崩溃。该提交修复了此问题。",
+        "impact": "使用 SYCL 后端运行 Inkling 模型且上下文较大或批次较大的用户。",
+        "brief": "修复 SYCL 大上下文 Inkling 崩溃",
         "tier": "major",
-        "changeType": "feature",
+        "changeType": "bugfix",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -102,10 +214,10 @@
         "refs": [
           "s3"
         ],
-        "title": "ReassociateDotScale 跳过 fp8 操作数",
-        "analysis": "该补丁在 fast math 下跳过 fp8 操作数的 ReassociateDotScale 重写，避免因拓宽操作数导致的问题。属于对特定场景的修复。",
-        "impact": "使用 fast math 且涉及 fp8 点积的用户可避免潜在错误。",
-        "brief": "ReassociateDotScale 跳过 fp8 操作数",
+        "title": "恢复描述符块形状验证并保留转置 2D 加载",
+        "analysis": "重新合入上游描述符块形状验证器，并调整 Intel 转置描述符加载以符合更严格的形状检查。此前的 #9046 回退了该验证器。",
+        "impact": "使用转置 2D 块加载的 Triton Intel 后端用户。",
+        "brief": "恢复描述符形状验证并适配转置加载",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -117,26 +229,41 @@
         "refs": [
           "s4"
         ],
-        "title": "Wildcat Lake R 首个 Linux 补丁出现",
-        "analysis": "Linux 内核邮件列表出现首个针对 Wildcat Lake R 的补丁，该产品预计 2027 年发布，基于 Intel 18A-P 工艺，是 Wildcat Lake 的刷新版。",
-        "impact": "Linux 内核开发者可关注后续支持，普通用户暂无直接影响。",
-        "brief": "Wildcat Lake R 首个 Linux 补丁出现",
-        "tier": "minor",
-        "changeType": "feature",
-        "isTrueFix": false,
+        "title": "fp8 dot_scaled 降级到块缩放 DPAS",
+        "analysis": "修复 #8986：当目标支持块缩放 DPAS 但不支持 fp8 DPAS 时，将 fp8 tt.dot_scaled 降级到块缩放 DPAS。",
+        "impact": "使用 fp8 且目标不支持 fp8 DPAS 的 Triton Intel 后端用户。",
+        "brief": "fp8 dot_scaled 降级到块缩放 DPAS",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s5"
         ],
-        "title": "llama.cpp SYCL 后端引入 XMX 兼容层",
-        "analysis": "该补丁为 llama.cpp 的 SYCL 后端引入 XMX 兼容层，以简化针对不同 Intel Xe 硬件（Xe、Xe2、Xe3p）的 XMX 内核编写和调优。",
-        "impact": "使用 llama.cpp 的 Intel GPU 用户可期待更好的 XMX 性能，但需等待后续集成。",
-        "brief": "llama.cpp SYCL 后端引入 XMX 兼容层",
+        "title": "ReassociateDotScale 跳过 fp8 操作数",
+        "analysis": "在快速数学下，ReassociateDotScale 将 tl.dot(a, b) * s 重写为 tl.dot(a * s, b)，但会加宽操作数。此提交跳过 fp8 操作数以避免问题。",
+        "impact": "使用 fp8 且启用快速数学的 Triton Intel 后端用户。",
+        "brief": "ReassociateDotScale 跳过 fp8 操作数",
         "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "Wildcat Lake R 首个 Linux 补丁出现",
+        "analysis": "Linux 内核邮件列表出现 Wildcat Lake R 的首个补丁，该产品预计 2027 年发布，基于 Intel 18A-P 工艺。",
+        "impact": null,
+        "brief": "Wildcat Lake R 首个 Linux 补丁",
+        "tier": "minor",
         "changeType": "feature",
         "isTrueFix": false,
         "claimOwner": "maintainer",
@@ -145,17 +272,212 @@
       },
       {
         "refs": [
-          "s6"
+          "s7"
         ],
-        "title": "llama.cpp 脚本文件转换为 CRLF 格式",
-        "analysis": "该补丁将 bat/ps1 脚本文件转换为 Windows CRLF 行尾，以修复在 Windows 上无法运行的问题，并更新 .editconfig 以检查行尾。",
+        "title": "ReduceKernel 迁移到 SYCL 自由函数",
+        "analysis": "将 Reduce.h 中的 ReduceKernel 迁移到 reduce_kernel SYCL 自由函数，使用工作组 scratch 内存，并更新 group_reduce 等函数以接受 scratch 指针。",
         "impact": null,
-        "brief": "llama.cpp 脚本文件转换为 CRLF 格式",
+        "brief": "ReduceKernel 迁移到 SYCL 自由函数",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "容忍 top-k 近似平局",
+        "analysis": "修复 test_fp32_cache_state 在 XPU 上的失败，通过容忍 top-k 近似平局。属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "容忍 top-k 近似平局",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "启用回调序列化测试",
+        "analysis": "设置 VLLM_ALLOW_INSECURE_SERIALIZATION 环境变量使 test_tp_sp_generation 通过 CI。属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "启用回调序列化测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "发布 vllm-xpu-kernels wheel 并统一索引",
+        "analysis": "将 vllm-xpu-kernels 发布到 wheels.vllm.ai/xpu，并统一 xpu 索引。",
+        "impact": null,
+        "brief": "发布 vllm-xpu-kernels wheel",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "升级 auto-round-lib 到 0.17.0",
+        "analysis": "将 requirements/xpu.txt 中的 auto_round_lib 从 0.16.0 升级到 0.17.0。",
+        "impact": null,
+        "brief": "升级 auto-round-lib 到 0.17.0",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "实现 pyzes 平台并启用自动 NUMA 绑定",
+        "analysis": "实现基于 Level Zero Sysman 的 ZesXPUPlatform，并启用 Intel XPU 上的自动 NUMA 绑定检测。",
+        "impact": null,
+        "brief": "实现 pyzes 平台并启用自动 NUMA 绑定",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "接受 bfloat16/float16 作为未量化缓存类型",
+        "analysis": "vLLM 将 --kv-cache-dtype 直接传递给缓存写操作，CUDA 操作将 bfloat16 和 float16 视为未量化缓存，但 XPU 内核只接受 auto。此提交使其接受 bfloat16 和 float16。",
+        "impact": null,
+        "brief": "接受 bfloat16/float16 作为未量化缓存类型",
         "tier": "minor",
         "changeType": "bugfix",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "重打包 AWQ MoE 权重以匹配 fused_moe 布局",
+        "analysis": "将 AWQ 重打包函数移到自定义操作，以对齐 CUDA 路径。",
+        "impact": null,
+        "brief": "重打包 AWQ MoE 权重",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "SYCL 后端支持 GGML_OP_TOP_K_MASK",
+        "analysis": "为 SYCL 后端添加 GGML_OP_TOP_K_MASK 支持，融合 -inf 填充和选择单元散射，有利于稀疏注意力模型。",
+        "impact": null,
+        "brief": "SYCL 后端支持 GGML_OP_TOP_K_MASK",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "添加 DLL 依赖检查脚本",
+        "analysis": "添加 examples/sycl/win-check-dlls.bat 和 PowerShell 脚本，用于检查发布包中 DLL 的运行时依赖。",
+        "impact": null,
+        "brief": "添加 DLL 依赖检查脚本",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "XMX 兼容层第一部分",
+        "analysis": "为 XMX 内核实现兼容层，以应对不同 Xe 硬件配置的差异。",
+        "impact": null,
+        "brief": "XMX 兼容层第一部分",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "转换脚本文件为 Windows CRLF",
+        "analysis": "将 bat/ps1 脚本文件转换为 Windows CRLF 格式，以使其能在 Windows 上运行。",
+        "impact": null,
+        "brief": "转换脚本文件为 Windows CRLF",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "扩展加速器测试覆盖到 XPU",
+        "analysis": "扩展 Transformers 的加速器测试覆盖到 XPU。",
+        "impact": null,
+        "brief": "扩展加速器测试覆盖到 XPU",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s20"
+        ],
+        "title": "更新 XPU 和 CPU Docker 版本到 v1.0.0",
+        "analysis": "更新 SGLang cookbook 中的 Docker 命令，使用 v1.0.0-xpu 和 v1.0.0-xeon 镜像。",
+        "impact": null,
+        "brief": "更新 XPU 和 CPU Docker 版本",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
         "threadId": null
       }
     ]
