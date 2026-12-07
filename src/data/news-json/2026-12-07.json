@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-07",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Drop llvm.intr.assume before handing the kernel to LLVM (#9084) (#9155)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/a1d3c4c7ae54f9e6c06598dd529921f4cfdc0a30",
+      "updated": "2026-12-06T21:55:40Z",
+      "score": 57
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[TritonIntelGPU] Lower fp8 tt.dot_scaled to block scale DPAS without fp8 DPAS (#9055)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/6bb72047a66d9305769ec381bedef6af471a6f2d",
+      "updated": "2026-12-06T13:10:04Z",
+      "score": 25
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Skip fp8 operands in ReassociateDotScale (#9113)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/e4596b383a605a14ca983dfe8b9a808ef81c8cfb",
+      "updated": "2026-12-06T09:08:23Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "First Linux Patch Appears For Intel Wildcat Lake R",
+      "url": "https://www.phoronix.com/news/Intel-Wildcat-Lake-R-Linux",
+      "updated": "2026-12-06T16:15:16.000Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "[sycl] XMX enablement 1/4 - XMX Compat layer ",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32728",
+      "updated": "2026-12-06T20:05:05Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "[SYCL] Convert the bat,ps1 script files to windows CRLF",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32457",
+      "updated": "2026-12-06T20:03:53Z",
+      "score": 25
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Workaround",
+        "title": "Triton Intel 后端移除 llvm.assume 规避 BMG 自动调优挂起",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "Triton Intel 后端支持无 fp8 DPAS 的 block scale DPAS 路径",
+        "refs": [
+          "s2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "移除 llvm.assume 规避 BMG 挂起",
+        "analysis": "该补丁在将内核交给 LLVM 前丢弃 llvm.intr.assume，作为对 #9084 的规避。该问题导致 BMG 上自动调优 Inductor bmm 模板时挂起。自 #8579 起，tl.assume 事实会保留到 LLVM，触发此问题。",
+        "impact": "使用 BMG 且自动调优 bmm 模板的用户可避免挂起，但属于规避，根因未解决。",
+        "brief": "移除 llvm.assume 规避 BMG 自动调优挂起",
+        "tier": "major",
+        "changeType": "workaround",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "fp8 dot_scaled 降级到 block scale DPAS",
+        "analysis": "该补丁修复 #8986，在目标支持 block scale DPAS 但不支持 fp8 DPAS 时，将 fp8 tt.dot_scaled 降级到 block scale DPAS。这扩展了 fp8 点积的硬件兼容性。",
+        "impact": "使用支持 block scale DPAS 但不支持 fp8 DPAS 的 Intel GPU 用户可获得 fp8 点积支持。",
+        "brief": "fp8 dot_scaled 降级到 block scale DPAS",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "ReassociateDotScale 跳过 fp8 操作数",
+        "analysis": "该补丁在 fast math 下跳过 fp8 操作数的 ReassociateDotScale 重写，避免因拓宽操作数导致的问题。属于对特定场景的修复。",
+        "impact": "使用 fast math 且涉及 fp8 点积的用户可避免潜在错误。",
+        "brief": "ReassociateDotScale 跳过 fp8 操作数",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "Wildcat Lake R 首个 Linux 补丁出现",
+        "analysis": "Linux 内核邮件列表出现首个针对 Wildcat Lake R 的补丁，该产品预计 2027 年发布，基于 Intel 18A-P 工艺，是 Wildcat Lake 的刷新版。",
+        "impact": "Linux 内核开发者可关注后续支持，普通用户暂无直接影响。",
+        "brief": "Wildcat Lake R 首个 Linux 补丁出现",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "llama.cpp SYCL 后端引入 XMX 兼容层",
+        "analysis": "该补丁为 llama.cpp 的 SYCL 后端引入 XMX 兼容层，以简化针对不同 Intel Xe 硬件（Xe、Xe2、Xe3p）的 XMX 内核编写和调优。",
+        "impact": "使用 llama.cpp 的 Intel GPU 用户可期待更好的 XMX 性能，但需等待后续集成。",
+        "brief": "llama.cpp SYCL 后端引入 XMX 兼容层",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "llama.cpp 脚本文件转换为 CRLF 格式",
+        "analysis": "该补丁将 bat/ps1 脚本文件转换为 Windows CRLF 行尾，以修复在 Windows 上无法运行的问题，并更新 .editconfig 以检查行尾。",
+        "impact": null,
+        "brief": "llama.cpp 脚本文件转换为 CRLF 格式",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
