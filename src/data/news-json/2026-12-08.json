@@ -4,13 +4,29 @@
     {
       "ref": "s1",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[TritonIntelGPU] Reland fp8 tt.dot_scaled lowering to block scale DPAS without fp8 DPAS (#9196)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/873e21dfbb6f23d395f4fa572d3166d5042b310f",
+      "updated": "2026-12-08T09:46:38Z",
+      "score": 57
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "[Intel][TritonGEN] Fix attr translation for constant folded ops. (#9127)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/72699162f89a2eab94f3e7af2800cb23629578c3",
       "updated": "2026-12-07T14:27:15Z",
       "score": 43
     },
     {
-      "ref": "s2",
+      "ref": "s3",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][Attention] Add XPU_ATTN backend",
+      "url": "https://github.com/vllm-project/vllm/pull/69588",
+      "updated": "2026-12-08T08:33:50Z",
+      "score": 43
+    },
+    {
+      "ref": "s4",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "Revert \"[TritonIntelGPU] Lower fp8 tt.dot_scaled to block scale DPAS without fp8 DPAS (#9055)\" (#9186)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/3a675e2a5683900feed1334667ac2278a13d4f5b",
@@ -18,31 +34,23 @@
       "score": 39
     },
     {
-      "ref": "s3",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[RemoveLayoutConversions] Push a store's layout only into operands rewriteOp can retype (#8896) (#9081)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/8a002c8c3ee0c85931c30411afddb05e921f4fc9",
-      "updated": "2026-12-07T19:15:18Z",
-      "score": 25
-    },
-    {
-      "ref": "s4",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[XPU] Split `find_sycl_icpx` into one finder per SYCL source (#9054)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/9f46e3fd7ec8c188ccc19112a9165608732bf15a",
-      "updated": "2026-12-07T18:58:40Z",
-      "score": 25
-    },
-    {
       "ref": "s5",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[vLLM] Unskip hybrid chunked-prefill test on PVC (#9154)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/219b0f10d50989f81aeaeae99cf15e0f5c0a424d",
-      "updated": "2026-12-07T16:00:00Z",
+      "title": "[Intel] test_store_boundary_clamp: expect 2D block asserts in the IR only when alignment compensation is emitted (#9187)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/56a50ce90b9dfd4d90f1cf6dc5405e9aceeadd4b",
+      "updated": "2026-12-08T09:54:28Z",
       "score": 25
     },
     {
       "ref": "s6",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Move Intel env vars, triton-opt registrations, Gluon DPAS builder and `is_xpu` out of core (#9160)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/a4b5554dc6c5ed09b2f7c21b7c30364781f9a452",
+      "updated": "2026-12-08T07:37:26Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
       "source": "IntelLabs/Xe-Forge (Commit/Patch)",
       "title": "Codex fixes: recovered retries are not failures, a default deadline for kernel sessions, quoted launch commands (#84)",
       "url": "https://github.com/IntelLabs/X-Forge/commit/1344ccdf7089df16ecce239222a09d77f54b106f",
@@ -50,7 +58,63 @@
       "score": 25
     },
     {
-      "ref": "s7",
+      "ref": "s8",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Reuse a Single Reference for XPU Kernel Rules",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6547",
+      "updated": "2026-12-08T08:53:36Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[Skill] Update release-branching skill for xpu.txt release-branch pinning",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6500",
+      "updated": "2026-12-08T08:18:51Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Add build and package checklist",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6543",
+      "updated": "2026-12-08T06:28:12Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Clean up dead code about codegen",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6542",
+      "updated": "2026-12-08T05:39:54Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Vectorize conflicting-layout binary ops with SLM transposition",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6115",
+      "updated": "2026-12-08T03:24:41Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][CI/Release] Remove find-links for vllm-xpu-kernels",
+      "url": "https://github.com/vllm-project/vllm/pull/71720",
+      "updated": "2026-12-08T09:34:59Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Kimi-Linear/K3][XPU] Isolate Kimi implementations from ROCm",
+      "url": "https://github.com/vllm-project/vllm/pull/71469",
+      "updated": "2026-12-08T06:17:44Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
       "source": "上游合入: vLLM (upstream XPU)",
       "title": "[XPU][Attention] Enable per-sequence causal masking with FA2",
       "url": "https://github.com/vllm-project/vllm/pull/57747",
@@ -58,15 +122,23 @@
       "score": 25
     },
     {
-      "ref": "s8",
-      "source": "上游合入: vLLM (upstream XPU)",
-      "title": "[Qwen3.5][XPU] Support sequence parallelism with fused all-gather/reduce-scatter GEMMs",
-      "url": "https://github.com/vllm-project/vllm/pull/61644",
-      "updated": "2026-12-07T02:45:50Z",
+      "ref": "s16",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[Cache] Honor kv_cache block stride in indexer_k_quant_and_cache",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/749",
+      "updated": "2026-12-08T01:03:00Z",
       "score": 25
     },
     {
-      "ref": "s9",
+      "ref": "s17",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "[sycl] XMX enablement 2/4 - Complete type support",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32730",
+      "updated": "2026-12-08T10:10:35Z",
+      "score": 25
+    },
+    {
+      "ref": "s18",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "sycl : support weight scales in MUL_MAT and MUL_MAT_ID",
       "url": "https://github.com/ggml-org/llama.cpp/pull/33385",
@@ -74,7 +146,23 @@
       "score": 25
     },
     {
-      "ref": "s10",
+      "ref": "s19",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Feat] [Intel] HiCache: Support unified-memory HiCache on XPU",
+      "url": "https://github.com/sgl-project/sglang/pull/48600",
+      "updated": "2026-12-08T09:44:28Z",
+      "score": 25
+    },
+    {
+      "ref": "s20",
+      "source": "上游合入: Transformers (XPU)",
+      "title": "Install xpu-smi from the existing Intel graphics PPA.",
+      "url": "https://github.com/huggingface/transformers/pull/51819",
+      "updated": "2026-12-08T06:15:46Z",
+      "score": 25
+    },
+    {
+      "ref": "s21",
       "source": "上游合入: Transformers (XPU)",
       "title": "Restore MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU",
       "url": "https://github.com/huggingface/transformers/pull/51614",
@@ -82,58 +170,44 @@
       "score": 25
     },
     {
-      "ref": "s11",
-      "source": "Phoronix (Linux Graphics/Driver)",
-      "title": "LLVM Changes Arrow Lake & Panther Lake To Using Lunar Lake Scheduling Model",
-      "url": "https://www.phoronix.com/news/LLVM-Model-Arrow-Panther-Lake",
-      "updated": "2026-12-07T14:00:44.000Z",
-      "score": 18
-    },
-    {
-      "ref": "s12",
-      "source": "GitHub Release: oneapi-src/level-zero",
-      "title": "oneAPI Level Zero Loader v1.37.0",
-      "url": "https://github.com/oneapi-src/level-zero/releases/tag/v1.37.0",
-      "updated": "2026-12-07T22:59:19.000Z",
-      "score": 15
-    },
-    {
-      "ref": "s13",
-      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
-      "title": "Compare: a runtime field that differs between an arm's repeats is a measurement (#80)",
-      "url": "https://github.com/IntelLabs/X-Forge/commit/431d9680b091fbfd08292974e81738fb5f497dd2",
-      "updated": "2026-12-07T21:50:58Z",
-      "score": 15
+      "ref": "s22",
+      "source": "Guru3D (Windows 驱动与硬件)",
+      "title": "Download Intel Wireless (WIFI WLAN) driver package 24.90.0",
+      "url": "https://www.guru3d.com/download/download-intel-wireless-drivers-package/",
+      "updated": "2026-12-08T08:35:00.000Z",
+      "score": 20
     }
   ],
   "output": {
     "overview": [
       {
         "status": "Merged",
-        "title": "Triton Intel 后端修复常量折叠导致的编译崩溃",
+        "title": "fp8 dot_scaled 块缩放 DPAS 降级重新合入，修复 BMG 挂起",
         "refs": [
-          "s1"
+          "s1",
+          "s4"
         ]
       },
       {
         "status": "Merged",
-        "title": "vLLM XPU 启用 FA2 逐序列因果掩码，支持 DiffusionGemma",
+        "title": "vLLM 新增 XPU_ATTN 后端，基于 vllm-xpu-kernels",
         "refs": [
-          "s7"
+          "s3"
         ]
       }
     ],
     "items": [
       {
         "refs": [
-          "s1"
+          "s1",
+          "s4"
         ],
-        "title": "修复常量折叠操作的属性翻译崩溃",
-        "analysis": "常量折叠导致编译时崩溃，因为代码假设每个操作只生成单条 LLVM 指令。通过为常量折叠路径添加专门处理来修复。",
-        "impact": "使用 Triton Intel 后端且触发常量折叠的用户将不再遇到编译崩溃。",
-        "brief": "修复常量折叠导致的编译崩溃",
+        "title": "重新合入 fp8 dot_scaled 块缩放 DPAS 降级",
+        "analysis": "重新合入此前因测试破坏 LTS CI 而被回滚的 #9055，修复 #8986。该改动将 fp8 tt.dot_scaled 降级为块缩放 DPAS，避免使用 fp8 DPAS。",
+        "impact": "Triton Intel 后端用户可获得 fp8 点积缩放支持，但需注意 CI 稳定性。",
+        "brief": "fp8 dot_scaled 块缩放 DPAS 重新合入",
         "tier": "major",
-        "changeType": "bugfix",
+        "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -143,25 +217,10 @@
         "refs": [
           "s2"
         ],
-        "title": "回退 fp8 dot_scaled 块缩放 DPAS 降低",
-        "analysis": "回退 #9055，因为新测试在 zebin 阶段为假 cri 目标编译，LTS 运行失败。属于回退，根因未解决。",
-        "impact": "依赖该降低的用户将回退到旧行为。",
-        "brief": "回退 fp8 dot_scaled 降低",
-        "tier": "major",
-        "changeType": "bugfix",
-        "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s3"
-        ],
-        "title": "修复 store 布局转换仅重类型化操作数",
-        "analysis": "当 DPAS 派生的布局到达 tt.store 的操作数时，pass 会移动所有操作数（指针、值和掩码）的布局，但只有部分操作数可以被重类型化。修复为仅将布局推入可重类型化的操作数。",
-        "impact": "修复了 RemoveLayoutConversions pass 中可能的错误布局传播。",
-        "brief": "修复 store 布局转换",
+        "title": "修复常量折叠操作的属性翻译崩溃",
+        "analysis": "常量折叠导致编译时崩溃，因为检查了单个 LLVM 指令。通过添加常量折叠路径修复 TritonGEN 中的崩溃。",
+        "impact": "Triton Intel 后端用户，涉及常量折叠操作的编译不再崩溃。",
+        "brief": "修复常量折叠属性翻译崩溃",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -171,27 +230,27 @@
       },
       {
         "refs": [
-          "s4"
+          "s3"
         ],
-        "title": "拆分 SYCL 查找器按来源",
-        "analysis": "将 find_sycl_icpx 拆分为每个 SYCL 来源一个查找器，以便 driver.py 的 diff 主要是新代码。属于重构，无功能变化。",
-        "impact": null,
-        "brief": "拆分 SYCL 查找器",
-        "tier": "minor",
+        "title": "vLLM 新增 XPU_ATTN 注意力后端",
+        "analysis": "新增 XPU_ATTN 后端，基于 vllm-xpu-kernels 的 flash attention 操作，可选启用，默认后端不变。",
+        "impact": "vLLM 用户可在 Intel GPU 上使用 XPU_ATTN 后端。",
+        "brief": "vLLM 新增 XPU_ATTN 后端",
+        "tier": "major",
         "changeType": "feature",
-        "isTrueFix": false,
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s5"
         ],
-        "title": "取消跳过 PVC 上的混合 chunked-prefill 测试",
-        "analysis": "取消跳过 test_hybrid_chunked_prefill.py::test_qwen_mtp_mamba_prefix_cache_hit_is_bounded，该测试因等待进程内引擎留下的设备内存而超时。属于测试调整，根因未解决。",
+        "title": "调整 store_boundary_clamp 测试断言条件",
+        "analysis": "测试调整：仅在对齐补偿生成时才期望 IR 中的 2D 块断言，属于测试调整，根因未解决。",
         "impact": null,
-        "brief": "取消跳过 PVC 测试",
+        "brief": "调整 store_boundary_clamp 测试断言",
         "tier": "minor",
         "changeType": "test_fix",
         "isTrueFix": false,
@@ -203,10 +262,25 @@
         "refs": [
           "s6"
         ],
-        "title": "Codex 修复重试计数和默认截止时间",
-        "analysis": "修复 Codex 的错误计数逻辑，仅当错误后没有完成的回合才计为失败；为内核会话添加默认截止时间；引用启动命令。",
-        "impact": null,
-        "brief": "Codex 修复重试和截止时间",
+        "title": "将 Intel 环境变量等移出核心代码",
+        "analysis": "将 Intel 环境变量、triton-opt 注册、Gluon DPAS 构建器和 is_xpu 移出核心文件到 Intel 后端，属于代码重构。",
+        "impact": "Triton 核心代码更干净，Intel 后端独立维护。",
+        "brief": "Intel 定义移出核心代码",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "Xe-Forge 修复 Codex 重试计数和默认截止时间",
+        "analysis": "修复 Codex 重试计数逻辑，增加内核会话默认截止时间，并引用启动命令。",
+        "impact": "Xe-Forge 用户，Codex 会话更稳定。",
+        "brief": "Xe-Forge 修复 Codex 重试逻辑",
         "tier": "minor",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -216,72 +290,57 @@
       },
       {
         "refs": [
-          "s7"
-        ],
-        "title": "XPU FA2 启用逐序列因果掩码",
-        "analysis": "在 XPU FlashAttention 2 路径上启用 dynamic_causal，使 DiffusionGemma 能在 Intel GPU 上使用 FLASH_ATTN。依赖 vllm_xpu_kernels==0.1.18。",
-        "impact": "DiffusionGemma 用户可在 Intel GPU 上使用 FlashAttention。",
-        "brief": "XPU FA2 支持逐序列因果掩码",
-        "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
           "s8"
         ],
-        "title": "Qwen3.5 XPU 支持序列并行",
-        "analysis": "为 eager 模式序列并行（SP）启用融合通信+GEMM，支持密集 Qwen3.5 在 XPU 上的残差 SP。属于系列 PR 的第一个。",
-        "impact": "Qwen3.5 用户可在 XPU 上使用序列并行。",
-        "brief": "Qwen3.5 XPU 序列并行",
-        "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": true,
+        "title": "合并 XPU 内核规则为单一清单",
+        "analysis": "将 XPU 内核规则合并为单一清单，便于人类和代理遵循。",
+        "impact": "torch-xpu-ops 开发者，规则更清晰。",
+        "brief": "合并 XPU 内核规则清单",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
+        "rootCauseConfirmed": false,
         "threadId": null
       },
       {
         "refs": [
           "s9"
         ],
-        "title": "SYCL 后端支持 MUL_MAT 权重缩放",
-        "analysis": "为 GGML_OP_MUL_MAT 和 MUL_MAT_ID 添加设备端权重后缩放，作为 #28898 的后续。之前设备支持检查会拒绝任何带有缩放的 op。",
-        "impact": "llama.cpp SYCL 用户可使用权重缩放。",
-        "brief": "SYCL 支持权重缩放",
-        "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": true,
+        "title": "更新 release-branching 技能以支持 xpu.txt 固定",
+        "analysis": "更新 release-branching 技能，适应 PyTorch 新发布流程中 xpu.txt 固定方式。",
+        "impact": "torch-xpu-ops 发布流程维护者。",
+        "brief": "更新 release-branching 技能",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
+        "rootCauseConfirmed": false,
         "threadId": null
       },
       {
         "refs": [
           "s10"
         ],
-        "title": "恢复 CPU/XPU 上 MXFP4 GPT-OSS 的 MegaBlocks MoE 内核",
-        "analysis": "恢复 MegaBlocks MoE 内核用于 MXFP4 GPT-OSS 在 CPU 和 XPU 上，修复 #47773 和 #... 的问题。",
-        "impact": "CPU/XPU 上 MXFP4 GPT-OSS 用户恢复 MoE 内核。",
-        "brief": "恢复 MegaBlocks MoE 内核",
-        "tier": "major",
-        "changeType": "bugfix",
-        "isTrueFix": true,
+        "title": "添加构建和打包清单",
+        "analysis": "添加构建和打包清单以守护构建和打包问题。",
+        "impact": null,
+        "brief": "添加构建打包清单",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
+        "rootCauseConfirmed": false,
         "threadId": null
       },
       {
         "refs": [
           "s11"
         ],
-        "title": "LLVM 为 Arrow Lake 等改用 Lunar Lake 调度模型",
-        "analysis": "LLVM 将 Arrow Lake、Panther Lake 和 Wildcat Lake 的调度模型从 Alder Lake 改为 Lunar Lake，可能影响性能调优。",
-        "impact": "使用这些 CPU 的 LLVM 用户可能看到调度变化。",
-        "brief": "LLVM 调度模型更新",
+        "title": "清理 codegen 死代码",
+        "analysis": "移除 torch-xpu-ops 中已迁移到 PyTorch 的 codegen 死代码。",
+        "impact": null,
+        "brief": "清理 codegen 死代码",
         "tier": "minor",
         "changeType": "sync",
         "isTrueFix": false,
@@ -293,12 +352,27 @@
         "refs": [
           "s12"
         ],
-        "title": "Level Zero Loader v1.37.0 发布",
-        "analysis": "发布基于 oneAPI Level Zero Specification v1.22.20 的 API 头文件、加载器和验证层。",
-        "impact": "使用 Level Zero 的用户应更新加载器。",
-        "brief": "Level Zero Loader 更新",
+        "title": "向量化冲突布局二元运算并支持 SLM 转置",
+        "analysis": "引入 SLM 辅助的向量化内核，用于 FP16/BF16 二元逐元素运算，处理冲突输入布局。",
+        "impact": "torch-xpu-ops 用户，冲突布局二元运算性能提升。",
+        "brief": "向量化冲突布局二元运算",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "移除 vllm-xpu-kernels 的 find-links",
+        "analysis": "移除 vllm-xpu-kernels 的 find-links，因为已发布到 PyPI。",
+        "impact": "vLLM XPU 构建简化。",
+        "brief": "移除 vllm-xpu-kernels find-links",
         "tier": "minor",
-        "changeType": "driver_update",
+        "changeType": "ci",
         "isTrueFix": false,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": false,
@@ -306,17 +380,137 @@
       },
       {
         "refs": [
-          "s13"
+          "s14"
         ],
-        "title": "比较运行时字段差异视为测量",
-        "analysis": "在 Compare 中，如果运行时字段在 arm 的重复之间不同，则视为测量，要求每个捕获共享框架/模型/配置/运行时。",
-        "impact": null,
-        "brief": "比较运行时字段差异",
-        "tier": "minor",
+        "title": "隔离 Kimi 实现与 ROCm",
+        "analysis": "XPU 不再复用 AMD 的 Triton Kimi 实现，避免无条件 ROCm 导入导致启动失败。",
+        "impact": "vLLM XPU 用户，Kimi-Linear 启动不再崩溃。",
+        "brief": "隔离 Kimi 实现与 ROCm",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "启用 FA2 每序列因果掩码",
+        "analysis": "在 XPU FlashAttention 2 路径启用 dynamic_causal，使 DiffusionGemma 可在 Intel GPU 上运行。",
+        "impact": "vLLM XPU 用户，DiffusionGemma 支持 FLASH_ATTN。",
+        "brief": "启用 FA2 每序列因果掩码",
+        "tier": "major",
         "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "修复 kv_cache 块步幅处理",
+        "analysis": "修复 indexer_k_quant_and_cache 在 kv_cache 块非连续时写入错误块的问题。",
+        "impact": "vllm-xpu-kernels 用户，使用非连续 kv_cache 时正确性提升。",
+        "brief": "修复 kv_cache 块步幅处理",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "SYCL XMX 启用系列第二部分：完整类型支持",
+        "analysis": "为 SYCL 后端添加 XMX 类型支持，性能提升显著。",
+        "impact": "llama.cpp SYCL 用户，XMX 性能提升。",
+        "brief": "SYCL XMX 类型支持",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "SYCL 支持 MUL_MAT 权重缩放",
+        "analysis": "为 SYCL 后端添加设备端权重后缩放支持，此前拒绝带缩放的 op。",
+        "impact": "llama.cpp SYCL 用户，支持带缩放的 MUL_MAT。",
+        "brief": "SYCL 支持权重缩放",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "SGLang 支持 XPU 统一内存 HiCache",
+        "analysis": "为 XPU 添加统一内存 HiCache 支持，修复 CUDA 假设。",
+        "impact": "SGLang XPU 用户，可使用统一内存 HiCache。",
+        "brief": "SGLang 支持 XPU 统一内存 HiCache",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s20"
+        ],
+        "title": "从 Intel PPA 安装 xpu-smi",
+        "analysis": "从 Intel 图形 PPA 安装 xpu-smi，并固定 GPTQModel 版本避免依赖问题。",
+        "impact": "Transformers XPU CI 依赖更稳定。",
+        "brief": "从 PPA 安装 xpu-smi",
+        "tier": "minor",
+        "changeType": "ci",
         "isTrueFix": false,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s21"
+        ],
+        "title": "恢复 CPU/XPU 的 MegaBlocks MoE 内核",
+        "analysis": "恢复 MegaBlocks MoE 内核用于 MXFP4 GPT-OSS，修复之前的问题。",
+        "impact": "Transformers 用户，CPU/XPU 上 MXFP4 GPT-OSS 可用。",
+        "brief": "恢复 MegaBlocks MoE 内核",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s22"
+        ],
+        "title": "Intel 无线驱动 24.90.0 发布",
+        "analysis": "Intel 发布无线驱动包 24.90.0，支持 Windows 10/11。",
+        "impact": "Intel 无线网卡用户可更新驱动。",
+        "brief": "Intel 无线驱动 24.90.0 发布",
+        "tier": "minor",
+        "changeType": "driver_update",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
         "threadId": null
       }
     ]
