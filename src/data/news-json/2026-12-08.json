@@ -1,0 +1,324 @@
+{
+  "date": "2026-12-08",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel][TritonGEN] Fix attr translation for constant folded ops. (#9127)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/72699162f89a2eab94f3e7af2800cb23629578c3",
+      "updated": "2026-12-07T14:27:15Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Revert \"[TritonIntelGPU] Lower fp8 tt.dot_scaled to block scale DPAS without fp8 DPAS (#9055)\" (#9186)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/3a675e2a5683900feed1334667ac2278a13d4f5b",
+      "updated": "2026-12-07T21:00:22Z",
+      "score": 39
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[RemoveLayoutConversions] Push a store's layout only into operands rewriteOp can retype (#8896) (#9081)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/8a002c8c3ee0c85931c30411afddb05e921f4fc9",
+      "updated": "2026-12-07T19:15:18Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[XPU] Split `find_sycl_icpx` into one finder per SYCL source (#9054)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/9f46e3fd7ec8c188ccc19112a9165608732bf15a",
+      "updated": "2026-12-07T18:58:40Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[vLLM] Unskip hybrid chunked-prefill test on PVC (#9154)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/219b0f10d50989f81aeaeae99cf15e0f5c0a424d",
+      "updated": "2026-12-07T16:00:00Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Codex fixes: recovered retries are not failures, a default deadline for kernel sessions, quoted launch commands (#84)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/1344ccdf7089df16ecce239222a09d77f54b106f",
+      "updated": "2026-12-07T18:59:40Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][Attention] Enable per-sequence causal masking with FA2",
+      "url": "https://github.com/vllm-project/vllm/pull/57747",
+      "updated": "2026-12-08T00:11:13Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Qwen3.5][XPU] Support sequence parallelism with fused all-gather/reduce-scatter GEMMs",
+      "url": "https://github.com/vllm-project/vllm/pull/61644",
+      "updated": "2026-12-07T02:45:50Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : support weight scales in MUL_MAT and MUL_MAT_ID",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33385",
+      "updated": "2026-12-07T14:00:52Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: Transformers (XPU)",
+      "title": "Restore MegaBlocks MoE kernel for MXFP4 GPT-OSS on CPU and XPU",
+      "url": "https://github.com/huggingface/transformers/pull/51614",
+      "updated": "2026-12-07T15:42:08Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "LLVM Changes Arrow Lake & Panther Lake To Using Lunar Lake Scheduling Model",
+      "url": "https://www.phoronix.com/news/LLVM-Model-Arrow-Panther-Lake",
+      "updated": "2026-12-07T14:00:44.000Z",
+      "score": 18
+    },
+    {
+      "ref": "s12",
+      "source": "GitHub Release: oneapi-src/level-zero",
+      "title": "oneAPI Level Zero Loader v1.37.0",
+      "url": "https://github.com/oneapi-src/level-zero/releases/tag/v1.37.0",
+      "updated": "2026-12-07T22:59:19.000Z",
+      "score": 15
+    },
+    {
+      "ref": "s13",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Compare: a runtime field that differs between an arm's repeats is a measurement (#80)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/431d9680b091fbfd08292974e81738fb5f497dd2",
+      "updated": "2026-12-07T21:50:58Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Triton Intel 后端修复常量折叠导致的编译崩溃",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "vLLM XPU 启用 FA2 逐序列因果掩码，支持 DiffusionGemma",
+        "refs": [
+          "s7"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "修复常量折叠操作的属性翻译崩溃",
+        "analysis": "常量折叠导致编译时崩溃，因为代码假设每个操作只生成单条 LLVM 指令。通过为常量折叠路径添加专门处理来修复。",
+        "impact": "使用 Triton Intel 后端且触发常量折叠的用户将不再遇到编译崩溃。",
+        "brief": "修复常量折叠导致的编译崩溃",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "回退 fp8 dot_scaled 块缩放 DPAS 降低",
+        "analysis": "回退 #9055，因为新测试在 zebin 阶段为假 cri 目标编译，LTS 运行失败。属于回退，根因未解决。",
+        "impact": "依赖该降低的用户将回退到旧行为。",
+        "brief": "回退 fp8 dot_scaled 降低",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "修复 store 布局转换仅重类型化操作数",
+        "analysis": "当 DPAS 派生的布局到达 tt.store 的操作数时，pass 会移动所有操作数（指针、值和掩码）的布局，但只有部分操作数可以被重类型化。修复为仅将布局推入可重类型化的操作数。",
+        "impact": "修复了 RemoveLayoutConversions pass 中可能的错误布局传播。",
+        "brief": "修复 store 布局转换",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "拆分 SYCL 查找器按来源",
+        "analysis": "将 find_sycl_icpx 拆分为每个 SYCL 来源一个查找器，以便 driver.py 的 diff 主要是新代码。属于重构，无功能变化。",
+        "impact": null,
+        "brief": "拆分 SYCL 查找器",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "取消跳过 PVC 上的混合 chunked-prefill 测试",
+        "analysis": "取消跳过 test_hybrid_chunked_prefill.py::test_qwen_mtp_mamba_prefix_cache_hit_is_bounded，该测试因等待进程内引擎留下的设备内存而超时。属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "取消跳过 PVC 测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "Codex 修复重试计数和默认截止时间",
+        "analysis": "修复 Codex 的错误计数逻辑，仅当错误后没有完成的回合才计为失败；为内核会话添加默认截止时间；引用启动命令。",
+        "impact": null,
+        "brief": "Codex 修复重试和截止时间",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "XPU FA2 启用逐序列因果掩码",
+        "analysis": "在 XPU FlashAttention 2 路径上启用 dynamic_causal，使 DiffusionGemma 能在 Intel GPU 上使用 FLASH_ATTN。依赖 vllm_xpu_kernels==0.1.18。",
+        "impact": "DiffusionGemma 用户可在 Intel GPU 上使用 FlashAttention。",
+        "brief": "XPU FA2 支持逐序列因果掩码",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "Qwen3.5 XPU 支持序列并行",
+        "analysis": "为 eager 模式序列并行（SP）启用融合通信+GEMM，支持密集 Qwen3.5 在 XPU 上的残差 SP。属于系列 PR 的第一个。",
+        "impact": "Qwen3.5 用户可在 XPU 上使用序列并行。",
+        "brief": "Qwen3.5 XPU 序列并行",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "SYCL 后端支持 MUL_MAT 权重缩放",
+        "analysis": "为 GGML_OP_MUL_MAT 和 MUL_MAT_ID 添加设备端权重后缩放，作为 #28898 的后续。之前设备支持检查会拒绝任何带有缩放的 op。",
+        "impact": "llama.cpp SYCL 用户可使用权重缩放。",
+        "brief": "SYCL 支持权重缩放",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "恢复 CPU/XPU 上 MXFP4 GPT-OSS 的 MegaBlocks MoE 内核",
+        "analysis": "恢复 MegaBlocks MoE 内核用于 MXFP4 GPT-OSS 在 CPU 和 XPU 上，修复 #47773 和 #... 的问题。",
+        "impact": "CPU/XPU 上 MXFP4 GPT-OSS 用户恢复 MoE 内核。",
+        "brief": "恢复 MegaBlocks MoE 内核",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "LLVM 为 Arrow Lake 等改用 Lunar Lake 调度模型",
+        "analysis": "LLVM 将 Arrow Lake、Panther Lake 和 Wildcat Lake 的调度模型从 Alder Lake 改为 Lunar Lake，可能影响性能调优。",
+        "impact": "使用这些 CPU 的 LLVM 用户可能看到调度变化。",
+        "brief": "LLVM 调度模型更新",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "Level Zero Loader v1.37.0 发布",
+        "analysis": "发布基于 oneAPI Level Zero Specification v1.22.20 的 API 头文件、加载器和验证层。",
+        "impact": "使用 Level Zero 的用户应更新加载器。",
+        "brief": "Level Zero Loader 更新",
+        "tier": "minor",
+        "changeType": "driver_update",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "比较运行时字段差异视为测量",
+        "analysis": "在 Compare 中，如果运行时字段在 arm 的重复之间不同，则视为测量，要求每个捕获共享框架/模型/配置/运行时。",
+        "impact": null,
+        "brief": "比较运行时字段差异",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
