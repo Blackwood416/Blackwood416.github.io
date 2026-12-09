@@ -12,69 +12,93 @@
     {
       "ref": "s2",
       "source": "上游合入: intel/torch-xpu-ops",
-      "title": "[27/N] Synchronize test files with upstream generalization changes",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6516",
-      "updated": "2026-12-08T16:02:39Z",
+      "title": "[UT] Copy the upstream zero_ tests into test_zero_xpu.py",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6289",
+      "updated": "2026-12-09T08:31:02Z",
       "score": 43
     },
     {
       "ref": "s3",
-      "source": "上游合入: intel/torch-xpu-ops",
-      "title": "[26/N] Synchronize test files with upstream generalization changes",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6507",
-      "updated": "2026-12-08T15:24:02Z",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: optimize NVFP4 decode-only by decoding UE4M3 scale from its bits and vec_dot optimisation",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32981",
+      "updated": "2026-12-09T01:05:37Z",
       "score": 43
     },
     {
       "ref": "s4",
-      "source": "上游合入: intel/torch-xpu-ops",
-      "title": "Fix Windows XPU complex exp special values",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6470",
-      "updated": "2026-12-08T13:16:18Z",
-      "score": 43
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[SGLANG] Update pin to `9dc135a` (#9206)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/9386e92b57a194ad2b63810f658916cabe5cc1ce",
+      "updated": "2026-12-09T11:13:29Z",
+      "score": 25
     },
     {
       "ref": "s5",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[BENCHMARKS] Build sycl_tla_kernel for bmg_g31 only if ocloc supports it (#9182)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/71eb9a0ecbcc47bb11c5f3cd594098fa195d1e41",
-      "updated": "2026-12-08T23:53:08Z",
+      "title": "[BlockIO] Keep 2D block reads for descriptor loads of unaligned width (#8961)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/429505463ccaafcc6b5052e0f2b088fd8abd5f40",
+      "updated": "2026-12-09T10:18:33Z",
       "score": 25
     },
     {
       "ref": "s6",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[BLOCKIO] Cap 2D block loads at 2 blocks of 32-bit and 1 block of 64-bit elements (#9204)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/50c2254af4b277c3a70eb623f950c18e2cfee664",
-      "updated": "2026-12-08T20:59:36Z",
+      "title": "Move the Intel launcher build out of core `runtime/build.py` (#9091)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/1509616e5456d8902396740e84970debc7941bf9",
+      "updated": "2026-12-09T07:51:54Z",
       "score": 25
     },
     {
       "ref": "s7",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[Intel] Widen pointer loads to match the descriptor loads they're combined with (#9120)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/1719f588e2eae4c664afbb4060a26b0c57141f4b",
-      "updated": "2026-12-08T20:31:23Z",
+      "title": "Enable the float8e4b15 to FP8 and FP8 selection reduction tests on XPU (#9158)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/60d1e5126de36ef52c01083436f84bc8052a1182",
+      "updated": "2026-12-09T07:31:21Z",
       "score": 25
     },
     {
       "ref": "s8",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[RemoveLayoutConversions] Fix loop rewriting when the for-loop flag is on (#9100)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/d1f8e35e9be46041728a4be8af3a58f31a051f88",
-      "updated": "2026-12-08T20:30:08Z",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Low-bit weights: int8 activations quantized per block, not fp32-accurate splits (#82)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/bb59d68d642b0ea9b83962d31c154086b6c978d0",
+      "updated": "2026-12-09T07:32:26Z",
       "score": 25
     },
     {
       "ref": "s9",
       "source": "上游合入: intel/torch-xpu-ops",
-      "title": "[SYCL free func] Migrate JaggedDenseDenseElementwiseJaggedOutputFunctor to sycl free function",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6381",
-      "updated": "2026-12-08T03:03:45Z",
+      "title": "[SYCLTLA] Enable FA2 forward pass for varlen variant",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6022",
+      "updated": "2026-12-09T08:58:47Z",
       "score": 25
     },
     {
       "ref": "s10",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Add AT_PER_OPERATOR_HEADERS check in pr review checklist",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6565",
+      "updated": "2026-12-09T08:15:01Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[Skills] Move domain-knowledge/ to .claude/knowledge/domain/ and wire skill-writer (PR 2)",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6566",
+      "updated": "2026-12-09T08:14:00Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[Skills] Flatten nested action/ skills and consolidate tool-* skills (PR 1)",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6564",
+      "updated": "2026-12-09T08:06:53Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
       "source": "上游合入: vLLM (upstream XPU)",
       "title": "[XPU][Qwen4] NVFP4 KV cache, BLOCK_N 8 QSA launch config, pinned PLE and bf16 KV fixes, kernel tests",
       "url": "https://github.com/vllm-project/vllm/pull/71939",
@@ -82,7 +106,15 @@
       "score": 25
     },
     {
-      "ref": "s11",
+      "ref": "s14",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "openvino: CI fixes, NPU embeddings, GPU GDN and gemma-3 fixes",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34158",
+      "updated": "2026-12-09T02:32:29Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
       "source": "Guru3D (Windows 驱动与硬件)",
       "title": "Intel 11th-14th gen Graphics Driver 32.0.101.7095 download",
       "url": "https://www.guru3d.com/download/intel-hd-graphics-driver-download-4590/",
@@ -90,7 +122,7 @@
       "score": 20
     },
     {
-      "ref": "s12",
+      "ref": "s16",
       "source": "Guru3D (Windows 驱动与硬件)",
       "title": "Download Intel ARC graphics driver 32.0.101.9261",
       "url": "https://www.guru3d.com/download/intel-arc-graphics-driver-download-version-30-101-1325/",
@@ -98,27 +130,27 @@
       "score": 20
     },
     {
-      "ref": "s13",
+      "ref": "s17",
+      "source": "GitHub Release: intel/intel-graphics-compiler",
+      "title": "v2.44.3:  MemOpt: allow sub-DWORD load merges at DWORD offsets",
+      "url": "https://github.com/intel/intel-graphics-compiler/releases/tag/v2.44.3",
+      "updated": "2026-12-09T11:34:05.000Z",
+      "score": 15
+    },
+    {
+      "ref": "s18",
+      "source": "GitHub Release: intel/intel-graphics-compiler",
+      "title": "v2.44.2:  Keep mul/mac RS WA across instructions that may be shot down",
+      "url": "https://github.com/intel/intel-graphics-compiler/releases/tag/v2.44.2",
+      "updated": "2026-12-09T11:23:30.000Z",
+      "score": 15
+    },
+    {
+      "ref": "s19",
       "source": "GitHub Release: intel/llvm",
       "title": "v7.2.1",
       "url": "https://github.com/intel/llvm/releases/tag/v7.2.1",
       "updated": "2026-12-08T12:19:32.000Z",
-      "score": 15
-    },
-    {
-      "ref": "s14",
-      "source": "GitHub Release: oneapi-src/level-zero",
-      "title": "oneAPI Level Zero Loader v1.37.0",
-      "url": "https://github.com/oneapi-src/level-zero/releases/tag/v1.37.0",
-      "updated": "2026-12-07T22:59:19.000Z",
-      "score": 15
-    },
-    {
-      "ref": "s15",
-      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
-      "title": "Compare: a runtime field that differs between an arm's repeats is a measurement (#80)",
-      "url": "https://github.com/IntelLabs/X-Forge/commit/431d9680b091fbfd08292974e81738fb5f497dd2",
-      "updated": "2026-12-07T21:50:58Z",
       "score": 15
     }
   ],
@@ -126,31 +158,58 @@
     "overview": [
       {
         "status": "Merged",
-        "title": "vLLM 更新至 vllm-xpu-kernels 0.1.18，新增 Qwen4 XPU 支持",
+        "title": "vLLM 更新至 vllm-xpu-kernels 0.1.18，新增 SYCL Qwen decode 测试的 xfail",
         "refs": [
-          "s1",
-          "s10"
+          "s1"
         ]
       },
       {
         "status": "Merged",
-        "title": "Triton 修复 2D 块加载越界与 NVFP4 性能问题",
+        "title": "llama.cpp SYCL 优化 NVFP4 decode，避免逐元素 pow 计算",
         "refs": [
-          "s6",
-          "s7"
+          "s3"
         ]
       }
     ],
     "items": [
       {
         "refs": [
-          "s1",
-          "s10"
+          "s1"
         ],
-        "title": "vLLM 更新 XPU 内核并新增 Qwen4 支持",
-        "analysis": "vLLM 将 vllm-xpu-kernels 固定版本更新至 0.1.18，以引入 Qwen4 的 XPU 支持，包括 NVFP4 KV cache、BLOCK_N 8 QSA 启动配置、pinned PLE 和 bf16 KV 修复。同时为新的 SYCL Qwen decode 测试创建 xfail 文件，该测试与 Triton 无关且不支持当前 CI 配置。",
-        "impact": "使用 vLLM 的 XPU 用户可获得 Qwen4 模型支持及性能修复；CI 中相关测试被标记为预期失败。",
-        "brief": "vLLM 更新 XPU 内核，新增 Qwen4 支持",
+        "title": "更新 vllm pin 至 0.1.18",
+        "analysis": "将 vLLM 的 vllm-xpu-kernels 依赖更新到 0.1.18，以修复 #9153。同时为新的 SYCL Qwen decode 测试创建 moe/tdesc xfail 文件，该测试与 Triton 无关且不支持当前 CI 配置。属于测试调整，根因未解决。",
+        "impact": "vLLM XPU 用户获得内核修复；CI 测试调整。",
+        "brief": "更新 vllm pin 并添加 xfail 测试",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "复制上游 zero_ 测试到 XPU 测试文件",
+        "analysis": "将上游的 zero_ 测试复制到 test_zero_xpu.py，替换原先使用 load_inline C++ shim 直接调用 at::native::zero_xpu_ 的方式，改为通过 aten::zero_ 分发器测试，更贴近真实调用路径。",
+        "impact": "torch-xpu-ops 的测试覆盖更准确。",
+        "brief": "改进 zero_ 测试覆盖",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "优化 NVFP4 decode 的 UE4M3 缩放",
+        "analysis": "在 SYCL 后端，NVFP4 MoE 权重的 decode 速度慢，原实现中 ggml_sycl_ue4m3_to_fp32 对每个 scale 调用 sycl::pow()。现在改为从位中直接构建 scale，并优化 vec_dot 辅助函数，避免逐元素 pow 计算，提升 decode 性能。",
+        "impact": "llama.cpp SYCL 用户受益于 NVFP4 decode 性能提升。",
+        "brief": "SYCL NVFP4 decode 性能优化",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
@@ -160,31 +219,15 @@
       },
       {
         "refs": [
-          "s2",
-          "s3"
+          "s4"
         ],
-        "title": "torch-xpu-ops 测试文件与上游同步",
-        "analysis": "torch-xpu-ops 将多个测试文件与上游 PyTorch 泛化变更同步，使用 XPUImportCtx 包装器替代 XPUPatchForImport，并替换本地测试文件为上游版本。同步后测试数量大幅增加，但仍有 9 个失败。",
-        "impact": "测试覆盖范围扩大，但存在未解决的失败用例。",
-        "brief": "测试文件同步上游，覆盖增加",
+        "title": "更新 SGLANG pin 至 9dc135a",
+        "analysis": "将 SGLANG 的依赖 pin 更新到 9dc135a，以关闭 #9200。属于常规依赖同步。",
+        "impact": null,
+        "brief": "更新 SGLANG pin",
         "tier": "minor",
         "changeType": "sync",
         "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s4"
-        ],
-        "title": "修复 Windows XPU 复数指数特殊值",
-        "analysis": "修复 Windows 上 XPU 复数指数函数在无穷虚部欠流时返回零而非 NaN 的问题。根因是 MSVC 编译器行为，改用 SYCL 实验性复数指数函数规避，并添加回归测试。",
-        "impact": "Windows 上使用 torch-xpu-ops 的用户获得正确的复数指数结果。",
-        "brief": "修复 Windows 复数指数 NaN 问题",
-        "tier": "major",
-        "changeType": "bugfix",
-        "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
         "threadId": null
@@ -193,12 +236,12 @@
         "refs": [
           "s5"
         ],
-        "title": "基准测试构建条件检查 ocloc 支持",
-        "analysis": "sycl_tla_kernel 的 bmg_g31 目标仅根据 SYCL 编译器版本构建，但系统 ocloc 可能不支持 bmg_g31，导致构建失败。现在增加 ocloc 支持检查，仅在支持时构建。",
-        "impact": "修复 LTS 驱动栈上基准测试构建失败。",
-        "brief": "基准测试构建增加 ocloc 检查",
-        "tier": "minor",
-        "changeType": "ci",
+        "title": "保留非对齐宽度的 2D 块读取",
+        "analysis": "在 MaterializeBlockPointer 之前新增 TTGIR pass，当描述符加载的常量宽度不是 2D 块粒度的整数倍时，通过调整描述符来保留 2D 块读取，避免降级为性能较差的标量加载。",
+        "impact": "Triton XPU 后端对非对齐描述符加载的性能提升。",
+        "brief": "非对齐描述符加载优化",
+        "tier": "major",
+        "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -208,13 +251,13 @@
         "refs": [
           "s6"
         ],
-        "title": "限制 2D 块加载大小防止越界",
-        "analysis": "getBlockIOLoadTileSize 未按元素大小限制 vBlocks，导致 2D 块加载可能超出 GRF 边界。现在将 vBlocks 限制为每行 64 字节、最大 4，且对于小于 GRF 的 tile 限制为 1。",
-        "impact": "修复潜在的越界访问，影响使用 2D 块加载的 Triton 内核。",
-        "brief": "修复 2D 块加载越界问题",
-        "tier": "major",
-        "changeType": "bugfix",
-        "isTrueFix": true,
+        "title": "将 Intel launcher 构建移出核心 build.py",
+        "analysis": "将 Intel launcher 的构建逻辑从核心 runtime/build.py 中移出，改为由 Intel 驱动模块自行构建，避免核心构建脚本中的 Intel 特定分支。",
+        "impact": "Triton 核心构建更干净，Intel 驱动维护更独立。",
+        "brief": "重构 Intel launcher 构建",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
         "threadId": null
@@ -223,12 +266,12 @@
         "refs": [
           "s7"
         ],
-        "title": "加宽指针加载以匹配描述符加载",
-        "analysis": "在 B580 上，NVFP4 MoE 内核通过张量描述符加载权重时性能慢 1.6-1.7 倍。原因是合并共享向量宽度时未考虑指针加载的宽度，导致加载不匹配。通过加宽指针加载以匹配描述符加载，提升性能。",
-        "impact": "提升 B580 上 NVFP4 MoE 内核性能。",
-        "brief": "修复 NVFP4 MoE 性能下降",
-        "tier": "major",
-        "changeType": "bugfix",
+        "title": "在 XPU 上启用 float8e4b15 相关测试",
+        "analysis": "作为 #9142 的后续，启用 test_typeconvert_e4b15_to_fp8 和 FP8 selection reduction 测试在 XPU 上运行，因为 #9142 已允许 Intel convert_custom_float 处理该类型。",
+        "impact": null,
+        "brief": "启用 e4b15 测试",
+        "tier": "minor",
+        "changeType": "test_fix",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -238,12 +281,12 @@
         "refs": [
           "s8"
         ],
-        "title": "修复循环重写时的布局转换移除",
-        "analysis": "当启用 TRITON_INTEL_REMOVELAYOUTCONVERSION_SUPPORT_FOR_LOOP 时，RemoveLayoutConversions 传递可能通过 scf.for 结果重写计算，但添加新的循环携带值时可能出错。修复循环重写逻辑。",
-        "impact": "影响使用该标志的 Triton 编译，修复潜在错误。",
-        "brief": "修复循环重写布局转换问题",
-        "tier": "minor",
-        "changeType": "bugfix",
+        "title": "低比特权重：int8 激活按块量化",
+        "analysis": "在 Xe-Forge 中，低比特权重预填充阶段原本将激活拆分为 hi/lo 两个 bf16 块，现在改为按块量化 int8 激活，避免 fp32 精度的拆分，可能提升性能或精度。",
+        "impact": "Xe-Forge 的低比特推理用户。",
+        "brief": "int8 激活按块量化",
+        "tier": "major",
+        "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -253,76 +296,165 @@
         "refs": [
           "s9"
         ],
-        "title": "迁移 JaggedDense 算子到 SYCL 自由函数",
-        "analysis": "将 NestedTensorTransformerFunctionKernels.cpp 中的 JaggedDenseDenseElementwiseJaggedOutputFunctor 迁移为 SYCL 自由函数，以改善编译和性能。",
-        "impact": "影响嵌套张量变换的 XPU 实现。",
-        "brief": "迁移算子到 SYCL 自由函数",
-        "tier": "minor",
-        "changeType": "feature",
-        "isTrueFix": false,
+        "title": "启用 FA2 varlen 前向传播",
+        "analysis": "修复 varlen Q/K/V/O 偏移中 head 被应用两次的问题，并编写 varlen 前向传播的测试。",
+        "impact": "torch-xpu-ops 的 FlashAttention2 varlen 支持。",
+        "brief": "修复 FA2 varlen 偏移",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
-          "s11",
-          "s12"
+          "s10"
         ],
-        "title": "Intel 发布新版 Windows 图形驱动",
-        "analysis": "Intel 发布 11-14 代酷睿的通用图形驱动 32.0.101.7095 和 Arc 系列 Beta 驱动 32.0.101.9261，后者支持 Arc A/B 系列及 Core Ultra 集成显卡。",
-        "impact": "Windows 用户可更新驱动以获取新特性与修复。",
-        "brief": "发布新版 Windows 图形驱动",
-        "tier": "major",
-        "changeType": "driver_update",
+        "title": "PR 检查清单增加 AT_PER_OPERATOR_HEADERS 检查",
+        "analysis": "在 PR 审查清单中添加 AT_PER_OPERATOR_HEADERS 检查，以减少增量构建时间。",
+        "impact": null,
+        "brief": "增加构建时间检查",
+        "tier": "minor",
+        "changeType": "ci",
         "isTrueFix": false,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "移动 domain-knowledge 目录并接入 skill-writer",
+        "analysis": "将 .claude/skills/domain-knowledge/ 移动到 .claude/knowledge/domain/，移除临时 CI 豁免，并接入 skill-writer 到 skill-conventions.md。",
+        "impact": null,
+        "brief": "重组 Claude 技能目录",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "扁平化 action/ 技能并合并 tool-* 技能",
+        "analysis": "将嵌套的 .claude/skills/action/* 技能扁平化，并将 11 个 tool-layer 技能合并为 5 个扁平 tool-* 技能，移除 action/ CI 豁免。",
+        "impact": null,
+        "brief": "扁平化 Claude 技能",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s13"
         ],
-        "title": "oneAPI DPC++ 编译器发布 v7.2.1",
-        "analysis": "Intel 发布 oneAPI DPC++ 编译器 v7.2.1，包含修复和改进。",
-        "impact": "使用 DPC++ 的开发者可升级获取修复。",
-        "brief": "发布 DPC++ 编译器 v7.2.1",
-        "tier": "minor",
-        "changeType": "driver_update",
-        "isTrueFix": false,
+        "title": "Qwen4 XPU 支持 NVFP4 KV cache 等修复",
+        "analysis": "为 Qwen4 在 XPU 上添加 NVFP4 KV cache、BLOCK_N 8 QSA launch config、pinned PLE 和 bf16 KV 修复，并添加内核测试。",
+        "impact": "vLLM XPU 用户使用 Qwen4 模型时获得性能与正确性改进。",
+        "brief": "Qwen4 XPU 增强",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s14"
         ],
-        "title": "Level Zero Loader 发布 v1.37.0",
-        "analysis": "oneAPI Level Zero Loader v1.37.0 发布，基于规范 v1.22.20，包含 API 头文件、加载器和验证层更新。",
-        "impact": "使用 Level Zero 的开发者可更新加载器。",
-        "brief": "发布 Level Zero Loader v1.37.0",
-        "tier": "minor",
-        "changeType": "driver_update",
-        "isTrueFix": false,
+        "title": "OpenVINO 后端 CI 修复与模型支持",
+        "analysis": "修复 CUMSUM、GDN、CONV state 和 RoPE 操作测试，新增 NPU 上的 Embedding 和 reranker 模型支持，修复 gemma-3 在 GPU 上的 NaN 困惑度问题，并让 GDN 以 PagedGatedDeltaNet 运行。",
+        "impact": "llama.cpp OpenVINO 用户获得更多模型支持和稳定性修复。",
+        "brief": "OpenVINO 后端修复与增强",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s15"
         ],
-        "title": "Xe-Forge 比较逻辑改进",
-        "analysis": "Xe-Forge 的比较逻辑现在将运行时字段视为测量值，要求同一 arm 的每次捕获共享框架/模型/配置/运行时。",
-        "impact": "影响使用 Xe-Forge 进行基准测试的用户。",
-        "brief": "改进 Xe-Forge 比较逻辑",
-        "tier": "minor",
-        "changeType": "feature",
-        "isTrueFix": false,
+        "title": "发布 11-14 代核显驱动 32.0.101.7095",
+        "analysis": "Intel 发布适用于 11 至 14 代 Core 处理器的通用显卡驱动 32.0.101.7095，支持 Windows 10 22H2 和 Windows 11。",
+        "impact": "使用 11-14 代核显的 Windows 用户可更新驱动。",
+        "brief": "发布核显驱动 7095",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "发布 Arc 显卡 Beta 驱动 32.0.101.9261",
+        "analysis": "Intel 发布 Arc A 系列、B 系列及支持的 Core Ultra 核显的 Beta 功能驱动 32.0.101.9261，构建日期为 11 月 27 日。",
+        "impact": "Arc 显卡用户可获取 Beta 功能驱动。",
+        "brief": "发布 Arc Beta 驱动 9261",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "IGC v2.44.3 允许子 DWORD 加载合并",
+        "analysis": "在 IGC v2.44.3 中，EnableSubDWordMergeAlignmentCheck 之前阻止了 i16+i16 到 d32 的加载合并，当地址对齐低于 DWORD 时。现在跳过该检查，当地址是统一基址加上 4 的倍数偏移时，所有通道具有相同对齐，因此合并被认为是有益的。",
+        "impact": "Intel GPU 编译器生成更优的加载指令。",
+        "brief": "IGC 优化子 DWORD 加载合并",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "IGC v2.44.2 保留 mul/mac 读抑制 WA",
+        "analysis": "在 IGC v2.44.2 中，检查 mul/mac 读抑制 WA 时，考虑中间可能被关闭的整数管道指令，确保 WA 正确应用。",
+        "impact": "Intel GPU 编译器正确性修复。",
+        "brief": "IGC 修复 mul/mac WA",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "发布 oneAPI DPC++ 编译器 v7.2.1",
+        "analysis": "Intel 发布 oneAPI DPC++ 编译器 v7.2.1，包含修复和改进。",
+        "impact": "使用 DPC++ 的开发者可更新编译器。",
+        "brief": "发布 DPC++ v7.2.1",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
         "threadId": null
       }
     ]

@@ -1,6 +1,6 @@
 ---
 title: "Intel GPU 技术生态日报 (2026-12-09)"
-description: "vLLM 更新至 vllm-xpu-kernels 0.1.18，新增 Qwen4 XPU 支持；Triton 修复 2D 块加载越界与 NVFP4 性能问题"
+description: "vLLM 更新至 vllm-xpu-kernels 0.1.18，新增 SYCL Qwen decode 测试的 xfail；llama.cpp SYCL 优化 NVFP4 decode，避免逐元素 pow 计算"
 pubDate: "2026-12-09T08:30:00.000Z"
 tags:
   - Intel
@@ -17,78 +17,94 @@ draft: false
 
 ## 核心速览
 
-- <span class="news-badge news-badge--merged">Merged</span> **vLLM 更新至 vllm-xpu-kernels 0.1.18，新增 Qwen4 XPU 支持** [详情 →](#triton-xpu-后端)
-- <span class="news-badge news-badge--merged">Merged</span> **Triton 修复 2D 块加载越界与 NVFP4 性能问题** [详情 →](#triton-xpu-后端)
+- <span class="news-badge news-badge--merged">Merged</span> **vLLM 更新至 vllm-xpu-kernels 0.1.18，新增 SYCL Qwen decode 测试的 xfail** [详情 →](#triton-xpu-后端)
+- <span class="news-badge news-badge--merged">Merged</span> **llama.cpp SYCL 优化 NVFP4 decode，避免逐元素 pow 计算** [详情 →](#llamacpp-sycl)
+
+## 主流框架与上游集成
+
+### llama.cpp SYCL
+
+- **优化 NVFP4 decode 的 UE4M3 缩放**：在 SYCL 后端，NVFP4 MoE 权重的 decode 速度慢，原实现中 ggml_sycl_ue4m3_to_fp32 对每个 scale 调用 sycl::pow()。现在改为从位中直接构建 scale，并优化 vec_dot 辅助函数，避免逐元素 pow 计算，提升 decode 性能。 [PR #32981](https://github.com/ggml-org/llama.cpp/pull/32981)
+
+  > **影响：** llama.cpp SYCL 用户受益于 NVFP4 decode 性能提升。
+
+<details class="news-minor">
+<summary>其他 1 项小改动</summary>
+
+- OpenVINO 后端 CI 修复与模型支持：OpenVINO 后端修复与增强 [PR #34158](https://github.com/ggml-org/llama.cpp/pull/34158)
+
+</details>
+
+### vLLM XPU
+
+- **Qwen4 XPU 支持 NVFP4 KV cache 等修复**：为 Qwen4 在 XPU 上添加 NVFP4 KV cache、BLOCK_N 8 QSA launch config、pinned PLE 和 bf16 KV 修复，并添加内核测试。 [PR #71939](https://github.com/vllm-project/vllm/pull/71939)
+
+  > **影响：** vLLM XPU 用户使用 Qwen4 模型时获得性能与正确性改进。
 
 ## 编译器与加速库
 
 ### Triton XPU 后端
 
-- **vLLM 更新 XPU 内核并新增 Qwen4 支持**：vLLM 将 vllm-xpu-kernels 固定版本更新至 0.1.18，以引入 Qwen4 的 XPU 支持，包括 NVFP4 KV cache、BLOCK_N 8 QSA 启动配置、pinned PLE 和 bf16 KV 修复。同时为新的 SYCL Qwen decode 测试创建 xfail 文件，该测试与 Triton 无关且不支持当前 CI 配置。 [commit 566577a](https://github.com/intel/intel-xpu-backend-for-triton/commit/566577a12cbb5c91978a90c911cc80ec4b2a0ce1) · [PR #71939](https://github.com/vllm-project/vllm/pull/71939)
+- **保留非对齐宽度的 2D 块读取**：在 MaterializeBlockPointer 之前新增 TTGIR pass，当描述符加载的常量宽度不是 2D 块粒度的整数倍时，通过调整描述符来保留 2D 块读取，避免降级为性能较差的标量加载。 [commit 4295054](https://github.com/intel/intel-xpu-backend-for-triton/commit/429505463ccaafcc6b5052e0f2b088fd8abd5f40)
 
-  > **影响：** 使用 vLLM 的 XPU 用户可获得 Qwen4 模型支持及性能修复；CI 中相关测试被标记为预期失败。
-
-- **限制 2D 块加载大小防止越界**：getBlockIOLoadTileSize 未按元素大小限制 vBlocks，导致 2D 块加载可能超出 GRF 边界。现在将 vBlocks 限制为每行 64 字节、最大 4，且对于小于 GRF 的 tile 限制为 1。 [commit 50c2254](https://github.com/intel/intel-xpu-backend-for-triton/commit/50c2254af4b277c3a70eb623f950c18e2cfee664)
-
-  > **影响：** 修复潜在的越界访问，影响使用 2D 块加载的 Triton 内核。
-
-- **加宽指针加载以匹配描述符加载**：在 B580 上，NVFP4 MoE 内核通过张量描述符加载权重时性能慢 1.6-1.7 倍。原因是合并共享向量宽度时未考虑指针加载的宽度，导致加载不匹配。通过加宽指针加载以匹配描述符加载，提升性能。 [commit 1719f58](https://github.com/intel/intel-xpu-backend-for-triton/commit/1719f588e2eae4c664afbb4060a26b0c57141f4b)
-
-  > **影响：** 提升 B580 上 NVFP4 MoE 内核性能。
+  > **影响：** Triton XPU 后端对非对齐描述符加载的性能提升。
 
 <details class="news-minor">
-<summary>其他 2 项小改动</summary>
+<summary>其他 4 项小改动</summary>
 
-- 基准测试构建条件检查 ocloc 支持：基准测试构建增加 ocloc 检查 [commit 71eb9a0](https://github.com/intel/intel-xpu-backend-for-triton/commit/71eb9a0ecbcc47bb11c5f3cd594098fa195d1e41)
-- 修复循环重写时的布局转换移除：修复循环重写布局转换问题 [commit d1f8e35](https://github.com/intel/intel-xpu-backend-for-triton/commit/d1f8e35e9be46041728a4be8af3a58f31a051f88)
+- 更新 vllm pin 至 0.1.18：更新 vllm pin 并添加 xfail 测试 [commit 566577a](https://github.com/intel/intel-xpu-backend-for-triton/commit/566577a12cbb5c91978a90c911cc80ec4b2a0ce1)
+- 更新 SGLANG pin 至 9dc135a：更新 SGLANG pin [commit 9386e92](https://github.com/intel/intel-xpu-backend-for-triton/commit/9386e92b57a194ad2b63810f658916cabe5cc1ce)
+- 将 Intel launcher 构建移出核心 build.py：重构 Intel launcher 构建 [commit 1509616](https://github.com/intel/intel-xpu-backend-for-triton/commit/1509616e5456d8902396740e84970debc7941bf9)
+- 在 XPU 上启用 float8e4b15 相关测试：启用 e4b15 测试 [commit 60d1e51](https://github.com/intel/intel-xpu-backend-for-triton/commit/60d1e5126de36ef52c01083436f84bc8052a1182)
 
 </details>
 
 ### torch-xpu-ops
 
-- **修复 Windows XPU 复数指数特殊值**：修复 Windows 上 XPU 复数指数函数在无穷虚部欠流时返回零而非 NaN 的问题。根因是 MSVC 编译器行为，改用 SYCL 实验性复数指数函数规避，并添加回归测试。 [PR #6470](https://github.com/intel/torch-xpu-ops/pull/6470)
+- **启用 FA2 varlen 前向传播**：修复 varlen Q/K/V/O 偏移中 head 被应用两次的问题，并编写 varlen 前向传播的测试。 [PR #6022](https://github.com/intel/torch-xpu-ops/pull/6022)
 
-  > **影响：** Windows 上使用 torch-xpu-ops 的用户获得正确的复数指数结果。
-
-<details class="news-minor">
-<summary>其他 2 项小改动</summary>
-
-- torch-xpu-ops 测试文件与上游同步：测试文件同步上游，覆盖增加 [PR #6516](https://github.com/intel/torch-xpu-ops/pull/6516) · [PR #6507](https://github.com/intel/torch-xpu-ops/pull/6507)
-- 迁移 JaggedDense 算子到 SYCL 自由函数：迁移算子到 SYCL 自由函数 [PR #6381](https://github.com/intel/torch-xpu-ops/pull/6381)
-
-</details>
-
-### SYCL 编译器
+  > **影响：** torch-xpu-ops 的 FlashAttention2 varlen 支持。
 
 <details class="news-minor">
-<summary>1 项小改动</summary>
+<summary>其他 4 项小改动</summary>
 
-- oneAPI DPC++ 编译器发布 v7.2.1：发布 DPC++ 编译器 v7.2.1 [v7.2.1](https://github.com/intel/llvm/releases/tag/v7.2.1)
+- 复制上游 zero_ 测试到 XPU 测试文件：改进 zero_ 测试覆盖 [PR #6289](https://github.com/intel/torch-xpu-ops/pull/6289)
+- PR 检查清单增加 AT_PER_OPERATOR_HEADERS 检查：增加构建时间检查 [PR #6565](https://github.com/intel/torch-xpu-ops/pull/6565)
+- 移动 domain-knowledge 目录并接入 skill-writer：重组 Claude 技能目录 [PR #6566](https://github.com/intel/torch-xpu-ops/pull/6566)
+- 扁平化 action/ 技能并合并 tool-* 技能：扁平化 Claude 技能 [PR #6564](https://github.com/intel/torch-xpu-ops/pull/6564)
 
 </details>
 
 ### IntelLabs/Xe-Forge
 
-<details class="news-minor">
-<summary>1 项小改动</summary>
+- **低比特权重：int8 激活按块量化**：在 Xe-Forge 中，低比特权重预填充阶段原本将激活拆分为 hi/lo 两个 bf16 块，现在改为按块量化 int8 激活，避免 fp32 精度的拆分，可能提升性能或精度。 [commit bb59d68](https://github.com/IntelLabs/X-Forge/commit/bb59d68d642b0ea9b83962d31c154086b6c978d0)
 
-- Xe-Forge 比较逻辑改进：改进 Xe-Forge 比较逻辑 [commit 431d968](https://github.com/IntelLabs/X-Forge/commit/431d9680b091fbfd08292974e81738fb5f497dd2)
+  > **影响：** Xe-Forge 的低比特推理用户。
 
-</details>
+### SYCL 编译器
+
+- **发布 oneAPI DPC++ 编译器 v7.2.1**：Intel 发布 oneAPI DPC++ 编译器 v7.2.1，包含修复和改进。 [v7.2.1](https://github.com/intel/llvm/releases/tag/v7.2.1)
+
+  > **影响：** 使用 DPC++ 的开发者可更新编译器。
 
 ## 驱动、内核与图形栈
 
 ### Windows 驱动
 
-- **Intel 发布新版 Windows 图形驱动**：Intel 发布 11-14 代酷睿的通用图形驱动 32.0.101.7095 和 Arc 系列 Beta 驱动 32.0.101.9261，后者支持 Arc A/B 系列及 Core Ultra 集成显卡。 [Guru3D](https://www.guru3d.com/download/intel-hd-graphics-driver-download-4590/) · [Guru3D](https://www.guru3d.com/download/intel-arc-graphics-driver-download-version-30-101-1325/)
+- **发布 11-14 代核显驱动 32.0.101.7095**：Intel 发布适用于 11 至 14 代 Core 处理器的通用显卡驱动 32.0.101.7095，支持 Windows 10 22H2 和 Windows 11。 [Guru3D](https://www.guru3d.com/download/intel-hd-graphics-driver-download-4590/)
 
-  > **影响：** Windows 用户可更新驱动以获取新特性与修复。
+  > **影响：** 使用 11-14 代核显的 Windows 用户可更新驱动。
 
-### Level Zero
+- **发布 Arc 显卡 Beta 驱动 32.0.101.9261**：Intel 发布 Arc A 系列、B 系列及支持的 Core Ultra 核显的 Beta 功能驱动 32.0.101.9261，构建日期为 11 月 27 日。 [Guru3D](https://www.guru3d.com/download/intel-arc-graphics-driver-download-version-30-101-1325/)
 
-<details class="news-minor">
-<summary>1 项小改动</summary>
+  > **影响：** Arc 显卡用户可获取 Beta 功能驱动。
 
-- Level Zero Loader 发布 v1.37.0：发布 Level Zero Loader v1.37.0 [v1.37.0](https://github.com/oneapi-src/level-zero/releases/tag/v1.37.0)
+### IGC 图形编译器
 
-</details>
+- **IGC v2.44.3 允许子 DWORD 加载合并**：在 IGC v2.44.3 中，EnableSubDWordMergeAlignmentCheck 之前阻止了 i16+i16 到 d32 的加载合并，当地址对齐低于 DWORD 时。现在跳过该检查，当地址是统一基址加上 4 的倍数偏移时，所有通道具有相同对齐，因此合并被认为是有益的。 [v2.44.3](https://github.com/intel/intel-graphics-compiler/releases/tag/v2.44.3)
+
+  > **影响：** Intel GPU 编译器生成更优的加载指令。
+
+- **IGC v2.44.2 保留 mul/mac 读抑制 WA**：在 IGC v2.44.2 中，检查 mul/mac 读抑制 WA 时，考虑中间可能被关闭的整数管道指令，确保 WA 正确应用。 [v2.44.2](https://github.com/intel/intel-graphics-compiler/releases/tag/v2.44.2)
+
+  > **影响：** Intel GPU 编译器正确性修复。
