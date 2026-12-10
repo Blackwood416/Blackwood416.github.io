@@ -11,6 +11,30 @@
     },
     {
       "ref": "s2",
+      "source": "GitHub Release: openvinotoolkit/openvino.genai",
+      "title": "2026.5.1.0",
+      "url": "https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.5.1.0",
+      "updated": "2026-12-10T08:27:10.000Z",
+      "score": 33
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[XE2] Fix flash_attn bf16 sink non-causal perf regression",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/764",
+      "updated": "2026-12-10T04:45:43Z",
+      "score": 32
+    },
+    {
+      "ref": "s4",
+      "source": "GitHub Release: MistVVK/XeStrata",
+      "title": "XeStrata xe0.2.23-3",
+      "url": "https://github.com/MistVVK/XeStrata/releases/tag/xe0.2.23-3",
+      "updated": "2026-12-10T10:46:23.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s5",
       "source": "GitHub Release: openvinotoolkit/openvino",
       "title": "2026.5.1",
       "url": "https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1",
@@ -18,7 +42,7 @@
       "score": 25
     },
     {
-      "ref": "s3",
+      "ref": "s6",
       "source": "GitHub Release: huggingface/optimum-intel",
       "title": "v2.4.0",
       "url": "https://github.com/huggingface/optimum-intel/releases/tag/v2.4.0",
@@ -26,7 +50,23 @@
       "score": 25
     },
     {
-      "ref": "s4",
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Move Intel knobs out of core `knobs.py` into the backend (#9216)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/03560330a4b57659c6b282d938526280ce7ba350",
+      "updated": "2026-12-10T09:25:57Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[TritonGEN] Share the 2D block load v_blocks limits between the verifier and the lowering (#9212)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/e45bdeb68ede3eee7fe7f4c514fb88796c9b8b6a",
+      "updated": "2026-12-10T07:32:29Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "Use upstream's four-argument `load_binary` call in core `_init_handles` (#8954)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/eda251a92fdbbf3cb1f8c9038b5f15c53f0cbd73",
@@ -34,71 +74,95 @@
       "score": 25
     },
     {
-      "ref": "s5",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "Take the kernel's cache directory from the cache manager (#9088)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/17027180326a785739d595c5d618e65f4eb275c5",
-      "updated": "2026-12-09T00:30:59Z",
-      "score": 25
-    },
-    {
-      "ref": "s6",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[BENCHMARKS] Build sycl_tla_kernel for bmg_g31 only if ocloc supports it (#9182)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/71eb9a0ecbcc47bb11c5f3cd594098fa195d1e41",
-      "updated": "2026-12-08T23:53:08Z",
-      "score": 25
-    },
-    {
-      "ref": "s7",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[BLOCKIO] Cap 2D block loads at 2 blocks of 32-bit and 1 block of 64-bit elements (#9204)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/50c2254af4b277c3a70eb623f950c18e2cfee664",
-      "updated": "2026-12-08T20:59:36Z",
-      "score": 25
-    },
-    {
-      "ref": "s8",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[Intel] Widen pointer loads to match the descriptor loads they're combined with (#9120)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/1719f588e2eae4c664afbb4060a26b0c57141f4b",
-      "updated": "2026-12-08T20:31:23Z",
-      "score": 25
-    },
-    {
-      "ref": "s9",
-      "source": "上游合入: intel/torch-xpu-ops",
-      "title": "Vectorize and refactor LayerNorm backward Gamma/Beta reduction",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6487",
-      "updated": "2026-12-09T11:54:53Z",
-      "score": 25
-    },
-    {
       "ref": "s10",
       "source": "上游合入: intel/torch-xpu-ops",
-      "title": "Compute sigmoid_backward in opmath_type for reduced floating types",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6545",
-      "updated": "2026-12-09T07:39:17Z",
+      "title": "Preserve FP32 precision in bicubic interpolation",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6573",
+      "updated": "2026-12-10T10:02:36Z",
       "score": 25
     },
     {
       "ref": "s11",
       "source": "上游合入: intel/torch-xpu-ops",
-      "title": "Remove xpu_aten.h",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6562",
-      "updated": "2026-12-09T05:45:00Z",
+      "title": "[xpu] Add shape checks to XPU batch_norm_gather_stats (#6108)",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6445",
+      "updated": "2026-12-10T06:31:44Z",
       "score": 25
     },
     {
       "ref": "s12",
       "source": "上游合入: intel/torch-xpu-ops",
-      "title": "[xccl] Raise on failed oneCCL calls instead of silently dropping them",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6544",
-      "updated": "2026-12-09T05:12:25Z",
+      "title": "[Skills] Fold issue-triage and fix-* stages into issue-handler/references/ (PR 4)",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6582",
+      "updated": "2026-12-10T05:40:00Z",
       "score": 25
     },
     {
       "ref": "s13",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[SYCLTLA] Enable FA2 backward pass for varlen variant",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6340",
+      "updated": "2026-12-10T02:54:25Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Make the torch.cuda.Event shim a class so Event annotations evaluate",
+      "url": "https://github.com/vllm-project/vllm/pull/72604",
+      "updated": "2026-12-10T07:40:04Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Recipes Tool][XPU] Enable Intel Arc Pro B70 with extensible hardware detection backends and sweep tuning",
+      "url": "https://github.com/vllm-project/vllm/pull/69091",
+      "updated": "2026-12-10T07:01:31Z",
+      "score": 25
+    },
+    {
+      "ref": "s16",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Honor explicit ViT attention backend for float32",
+      "url": "https://github.com/vllm-project/vllm/pull/73004",
+      "updated": "2026-12-10T01:30:23Z",
+      "score": 25
+    },
+    {
+      "ref": "s17",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "Support exportable VMM memory for the vLLM weight cache on XPU",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/760",
+      "updated": "2026-12-10T06:06:56Z",
+      "score": 25
+    },
+    {
+      "ref": "s18",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : fix convert_unary_nc range overflow with large ne01",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33696",
+      "updated": "2026-12-10T09:44:54Z",
+      "score": 25
+    },
+    {
+      "ref": "s19",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : reject unsupported GQA ratios for DKQ=576/DV=512 flash attention",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33323",
+      "updated": "2026-12-10T07:55:04Z",
+      "score": 25
+    },
+    {
+      "ref": "s20",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl + Inkling 2 Mini: support non-contiguous src0 in SCALE",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32784",
+      "updated": "2026-12-10T03:05:52Z",
+      "score": 25
+    },
+    {
+      "ref": "s21",
       "source": "GitHub Release: intel/intel-graphics-compiler",
       "title": "v2.44.5:  Wait for live-in dpas before ARF access in any block",
       "url": "https://github.com/intel/intel-graphics-compiler/releases/tag/v2.44.5",
@@ -106,7 +170,7 @@
       "score": 15
     },
     {
-      "ref": "s14",
+      "ref": "s22",
       "source": "GitHub Release: intel/intel-graphics-compiler",
       "title": "v2.44.4:  IGCVectorizer: new uniformsplat intrinsic supported",
       "url": "https://github.com/intel/intel-graphics-compiler/releases/tag/v2.44.4",
@@ -118,28 +182,28 @@
     "overview": [
       {
         "status": "Merged",
-        "title": "Triton XPU 修复 NVFP4 MoE 权重加载性能问题",
+        "title": "XE2 flash_attn bf16 sink 非因果性能回归已修复",
         "refs": [
-          "s8"
+          "s3"
         ]
       },
       {
-        "status": "Merged",
-        "title": "IGC 修复 dpas 后 ARF 访问挂起问题",
+        "status": "Released",
+        "title": "IGC 2.44.5 修复 dpas 后 ARF 访问挂起问题",
         "refs": [
-          "s13"
+          "s21"
         ]
       }
     ],
     "items": [
       {
         "refs": [
-          "s8"
+          "s3"
         ],
-        "title": "加宽指针加载以匹配描述符加载",
-        "analysis": "在 B580 上，NVFP4 MoE 内核通过张量描述符加载权重瓦片时性能慢 1.6-1.7 倍。原因是合并时指针加载的向量宽度未与描述符加载对齐，导致额外开销。通过加宽指针加载使其与描述符加载匹配，修复了性能回退。",
-        "impact": "使用 NVFP4 MoE 内核的 B580 用户将获得性能提升。",
-        "brief": "修复 NVFP4 MoE 权重加载性能回退",
+        "title": "修复 XE2 flash_attn bf16 sink 非因果性能回归",
+        "analysis": "修复了 XE2 (BMG) 上 flash_attn_varlen_func chunk-prefill 内核在 bf16 + sink + 非因果 + 非分页场景下约 12% 的吞吐量回归。根因是 #747 为 XE2 chunk 内核添加了 bidir_range/bidir_clamp 导致性能下降。",
+        "impact": "使用 XE2 且启用 sink 非因果注意力的 vLLM 用户将恢复吞吐量。",
+        "brief": "修复 XE2 flash_attn bf16 sink 非因果性能回归",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -149,42 +213,12 @@
       },
       {
         "refs": [
-          "s13"
+          "s21"
         ],
-        "title": "等待 live-in dpas 后再访问 ARF",
-        "analysis": "当 dpas 执行时，cr0 不能被更新，SWSB 使架构寄存器访问等待在途的 dpas。但在跨块时，如果块未触及 live-in dpas 的寄存器，则跳过等待，导致分支后舍入模式切换挂起 GPU。现在收集所有 live-in dpas，使现有机制生效。",
-        "impact": "修复了特定分支场景下 GPU 挂起问题，影响使用 dpas 指令的图形和计算负载。",
-        "brief": "修复 dpas 后 ARF 访问挂起问题",
-        "tier": "major",
-        "changeType": "bugfix",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s7"
-        ],
-        "title": "限制 2D 块加载的块数上限",
-        "analysis": "getBlockIOLoadTileSize 将 vBlocks 限制为每行 64 字节、最大 4，以及小于 GRF 的瓦片限制为 1，但未按元素大小限制。2D 块加载可能超过硬件限制，导致问题。现在根据元素大小限制块数，修复了 #9083。",
-        "impact": "修复了 2D 块加载可能超出硬件限制的问题，影响使用块加载的 Triton 内核。",
-        "brief": "修复 2D 块加载超限问题",
-        "tier": "major",
-        "changeType": "bugfix",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s12"
-        ],
-        "title": "oneCCL 调用失败时抛出异常",
-        "analysis": "oneCCL 的 C API 从不抛出异常，__safe_call_impl 捕获所有异常并返回非成功状态码，导致错误被静默丢弃。现在 xccl::oneccl* 包装器在 oneCCL 调用失败时抛出异常，确保错误可见。",
-        "impact": "使用 xccl 的分布式训练用户将能及时捕获通信错误，避免静默失败。",
-        "brief": "oneCCL 失败时抛出异常",
+        "title": "IGC 2.44.5 修复 dpas 后 ARF 访问挂起",
+        "analysis": "修复了跨块时跳过 live-in dpas 导致舍入模式切换后 GPU 挂起的问题。现在收集所有 live-in dpas 以确保 ARF 访问等待在执行的 dpas。",
+        "impact": "使用 IGC 编译的 GPU 代码在特定分支场景下避免挂起。",
+        "brief": "IGC 2.44.5 修复 dpas 后 ARF 访问挂起",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -196,10 +230,10 @@
         "refs": [
           "s10"
         ],
-        "title": "sigmoid_backward 使用 opmath_type 计算",
-        "analysis": "sigmoid_backward 在 reduced floating types（如 bf16）下使用较低精度计算，导致精度问题。现在改为在 opmath_type 中计算，提高数值稳定性，修复了多个相关 issue。",
-        "impact": "修复了 bf16 等低精度下 sigmoid_backward 的精度问题，影响使用这些类型的模型训练。",
-        "brief": "修复 sigmoid_backward 低精度问题",
+        "title": "修复 bicubic 插值 FP32 精度丢失",
+        "analysis": "垂直插值阶段将 FP32 水平累加器系数窄化为输入标量类型，导致 FP16 bicubic 上采样在单个样本处返回错误结果。修复为保持系数在 accscalar_t 中。",
+        "impact": "使用 FP16 bicubic 上采样的 PyTorch XPU 用户将获得正确结果。",
+        "brief": "修复 bicubic 插值 FP32 精度丢失",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -209,104 +243,14 @@
       },
       {
         "refs": [
-          "s9"
-        ],
-        "title": "向量化 LayerNorm 反向 Gamma/Beta 归约",
-        "analysis": "LayerNorm 反向的 gamma/beta 归约实现未向量化，每个工作项逐列加载，效率低。现在向量化加载，每个工作项加载连续列向量，提高内存访问效率。",
-        "impact": "提升 LayerNorm 反向在 XPU 上的性能，影响使用 LayerNorm 的模型训练。",
-        "brief": "向量化 LayerNorm 反向归约",
-        "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s4"
-        ],
-        "title": "使用上游四参数 load_binary 调用",
-        "analysis": "核心 _init_handles 现在使用上游的四参数 load_binary 调用，移除了 fork 中的 Intel 分支，简化了代码并保持与上游同步。",
-        "impact": null,
-        "brief": "移除 fork 的 Intel 分支",
-        "tier": "minor",
-        "changeType": "sync",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s5"
-        ],
-        "title": "从缓存管理器获取内核缓存目录",
-        "analysis": "内核参数转储和 IGC shader 转储之前从 metadata[\"cache_dir\"] 获取缓存目录，该字段仅 fork 的核心在 compile() 中添加。现在改为从缓存管理器获取，避免依赖 fork 特定字段。",
-        "impact": null,
-        "brief": "缓存目录获取方式调整",
-        "tier": "minor",
-        "changeType": "sync",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s6"
-        ],
-        "title": "仅当 ocloc 支持时构建 bmg_g31 内核",
-        "analysis": "sycl_tla_kernel 的 bmg_g31 目标仅根据 SYCL 编译器版本门控，但在 LTS 驱动栈上系统 ocloc 不支持 bmg_g31，导致构建失败。现在增加 ocloc 支持检查，避免构建错误。",
-        "impact": null,
-        "brief": "构建门控增加 ocloc 检查",
-        "tier": "minor",
-        "changeType": "ci",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s1"
-        ],
-        "title": "同步测试文件以匹配上游泛化",
-        "analysis": "上游泛化更改后，可以直接运行 test/test_fx.py 而不是本地包装器。此 PR 同步测试文件，移除本地包装器，简化测试流程。",
-        "impact": null,
-        "brief": "测试文件同步上游",
-        "tier": "minor",
-        "changeType": "test_fix",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
           "s11"
         ],
-        "title": "移除 xpu_aten.h",
-        "analysis": "移除 xpu_aten.h 以解决构建和打包阻塞问题。该头文件可能不再需要，移除后简化构建。",
-        "impact": null,
-        "brief": "移除 xpu_aten.h",
-        "tier": "minor",
-        "changeType": "sync",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s2"
-        ],
-        "title": "OpenVINO 2026.5.1 发布",
-        "analysis": "OpenVINO 2026.5.1 预览版新增 CPU 和 GPU 上的 DFlash 2 推测解码，并修复了多个 NPU 上的性能与精度问题，包括 llama-3.2-3b-instruct INT4 权重性能慢和 lfm3 模型精度问题。",
-        "impact": "使用 OpenVINO 的开发者可升级到 2026.5.1 获得新功能和修复。",
-        "brief": "OpenVINO 发布 2026.5.1",
+        "title": "为 XPU batch_norm_gather_stats 添加形状检查",
+        "analysis": "XPU 的 batch_norm_gather_stats 和 batch_norm_gather_stats_with_counts 未验证输入，无效形状可能导致越界设备访问和设备丢失。移植了输入检查并报错。",
+        "impact": "避免无效形状导致的设备丢失，提升稳定性。",
+        "brief": "为 XPU batch_norm_gather_stats 添加形状检查",
         "tier": "major",
-        "changeType": "driver_update",
+        "changeType": "bugfix",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -314,12 +258,12 @@
       },
       {
         "refs": [
-          "s3"
+          "s13"
         ],
-        "title": "optimum-intel v2.4.0 发布",
-        "analysis": "optimum-intel v2.4.0 新增 NemotronH 模型支持、DFlash v2 和 DSpark 草稿模型导出，以及 LTX-2.* 视频到视频的 OVLTX2ConditionPipeline，并包含多项改进和修复。",
-        "impact": "使用 HuggingFace Optimum Intel 的用户可升级到 v2.4.0 获得新模型支持和功能。",
-        "brief": "optimum-intel 发布 v2.4.0",
+        "title": "SYCLTLA 启用 FA2 varlen 反向传播",
+        "analysis": "为 FA2 的 varlen 变体启用反向传播，每个序列通过 cu_seqlens 定位，每个内核条目使用自己的长度，并为 dqaccum/pb 暂存缓冲区预留额外行。",
+        "impact": "支持 varlen 注意力反向传播，扩展功能。",
+        "brief": "SYCLTLA 启用 FA2 varlen 反向传播",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
@@ -331,12 +275,252 @@
         "refs": [
           "s14"
         ],
-        "title": "IGC 支持 uniformsplat 内建函数",
-        "analysis": "IGC v2.44.4 在 IGCVectorizer 中支持新的 uniformsplat 内建函数，该函数可能用于优化向量化代码生成。",
+        "title": "将 torch.cuda.Event shim 改为类",
+        "analysis": "XPU 上 _torch_cuda_wrapper() 用函数替换 torch.cuda.Event 以丢弃不支持的 kwargs，但函数不能用于类型注解。改为类以支持注解求值。",
+        "impact": "修复 XPU 上类型注解相关错误。",
+        "brief": "将 torch.cuda.Event shim 改为类",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "Recipes 工具支持 Intel Arc Pro B70",
+        "analysis": "扩展 vLLM Recipes 工具以支持 Intel Arc Pro B70 (XPU) 部署，包括自动硬件检测、GPU 感知并行布局扫描、运行时调优和结构化验证结果。",
+        "impact": "使用 Arc Pro B70 的用户可通过 Recipes 工具自动调优。",
+        "brief": "Recipes 工具支持 Intel Arc Pro B70",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "修复 float32 下 ViT 注意力后端选择",
+        "analysis": "修复了 float32 下显式 ViT 注意力后端未被尊重的问题，导致 Intel CI 上测试失败。",
+        "impact": "修复 float32 多模态模型测试失败。",
+        "brief": "修复 float32 下 ViT 注意力后端选择",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "支持 XPU 权重缓存的导出 VMM 内存",
+        "analysis": "vLLM 的 vmm_ipc 权重缓存通过可导出 VMM 分配在进程间共享权重。SYCL VMM 扩展无法导出物理内存，因此添加 Level Zero 路径：vmm_create(exportable=True) 使用 d 创建物理内存。",
+        "impact": "支持 XPU 上的多进程权重共享。",
+        "brief": "支持 XPU 权重缓存的导出 VMM 内存",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "修复 convert_unary_nc 大 ne01 范围溢出",
+        "analysis": "convert_unary_nc_sycl 仅根据维度 0 的块数调整工作组大小，导致完整发射范围超过 INT_MAX 时抛出范围错误。修复为考虑所有维度。",
+        "impact": "修复大 ne01 时的范围溢出错误。",
+        "brief": "修复 convert_unary_nc 大 ne01 范围溢出",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "拒绝不支持的 GQA 比率 flash attention",
+        "analysis": "拒绝 DKQ=576, DV=512 且 gqa_ratio 不是 4 的倍数的 FLASH_ATTN_EXT 情况，修复 MLA nr2=2 和 nr2=3 测试中的 SIGABRT。",
+        "impact": "避免不支持的 GQA 比率导致崩溃。",
+        "brief": "拒绝不支持的 GQA 比率 flash attention",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s20"
+        ],
+        "title": "支持 SCALE 非连续 src0",
+        "analysis": "SYCL 后端拒绝非连续的 src0 的 GGML_OP_SCALE，导致 strided 视图的 scale 回退到 CPU。在 Inkling 2 上每层出现两次，96 个 CPU SCALE 操作拖慢性能。修复为支持非连续 src0。",
+        "impact": "Inkling 2 上 MoE 门控路径性能提升。",
+        "brief": "支持 SCALE 非连续 src0",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s22"
+        ],
+        "title": "IGC 2.44.4 支持 uniformsplat 内在函数",
+        "analysis": "IGCVectorizer 支持新的 uniformsplat 内在函数，从提交 9cf555c 挑选。",
         "impact": null,
-        "brief": "IGC 支持 uniformsplat",
+        "brief": "IGC 2.44.4 支持 uniformsplat 内在函数",
         "tier": "minor",
         "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "同步测试文件与上游泛化更改",
+        "analysis": "上游泛化更改后，可以直接运行 test/test_fx.py 而不是本地包装器。测试结果从 267 通过。",
+        "impact": null,
+        "brief": "同步测试文件与上游泛化更改",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "OpenVINO GenAI 2026.5.1.0 发布",
+        "analysis": "发布 2026.5.1.0，包含版本号提升、示例修正、数据集限制和 pcre2 Tokenizers 修复。",
+        "impact": null,
+        "brief": "OpenVINO GenAI 2026.5.1.0 发布",
+        "tier": "minor",
+        "changeType": "release",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "XeStrata 0.2.23-3 发布",
+        "analysis": "XeStrata 是一个开源项目，针对 Intel Arc B 系列、Lunar Lake 和 Panther Lake 在 Linux 上的 IGC 2.27-2.30 误编译问题，自动关闭受影响的优化，代价是短解码性能最多下降 10%。",
+        "impact": "受 IGC 误编译影响的用户可使用 XeStrata 规避。",
+        "brief": "XeStrata 0.2.23-3 发布",
+        "tier": "major",
+        "changeType": "workaround",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "OpenVINO 2026.5.1 发布",
+        "analysis": "发布 2026.5.1，预览版添加 DFlash 2 推测解码，修复 NPU 上 INT4 权重性能慢和精度问题。",
+        "impact": null,
+        "brief": "OpenVINO 2026.5.1 发布",
+        "tier": "minor",
+        "changeType": "release",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "optimum-intel v2.4.0 发布",
+        "analysis": "发布 v2.4.0，新增 NemotronH 模型支持、DFlash v2 和 DSpark 草稿模型导出、OVLTX2ConditionPipeline 等。",
+        "impact": null,
+        "brief": "optimum-intel v2.4.0 发布",
+        "tier": "minor",
+        "changeType": "release",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "将 Intel knobs 移出核心 knobs.py",
+        "analysis": "将 intel_knobs 及其辅助函数从核心 python/triton/knobs.py 移到 third_party/intel/backend/knobs.py，并在后端导入时附加 triton.knobs.intel。",
+        "impact": null,
+        "brief": "将 Intel knobs 移出核心 knobs.py",
+        "tier": "minor",
+        "changeType": "refactor",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "共享 2D block load v_blocks 限制",
+        "analysis": "修复 #9211，getBlockIOLoadTileSize 对 triton_gen.2Dblockload 的 v_blocks 限制与验证器检查不一致，现在共享限制。",
+        "impact": null,
+        "brief": "共享 2D block load v_blocks 限制",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "使用上游四参数 load_binary 调用",
+        "analysis": "核心 _init_handles 现在使用上游的四参数 load_binary(name, kernel, shared, device) 调用，移除 fork 中的 Intel 分支。",
+        "impact": null,
+        "brief": "使用上游四参数 load_binary 调用",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "折叠 issue-triage 和 fix-* 阶段",
+        "analysis": "将 issue-triage 和四个内部修复流水线技能折叠到 issue-handler/references/ 中，属于内部重构。",
+        "impact": null,
+        "brief": "折叠 issue-triage 和 fix-* 阶段",
+        "tier": "minor",
+        "changeType": "refactor",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
