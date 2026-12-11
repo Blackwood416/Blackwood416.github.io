@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-11",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[SGLANG] Unskip the GDN tests skipped for #9105 (#9174)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/32e3138e148b55ef575fbb83f34155630aaa0fea",
+      "updated": "2026-12-10T19:38:08Z",
+      "score": 25
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Keep SIMD32 sub-group block IO off 32-byte GRF platforms (#9183)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/8e5858c22ae8058fff51d67a33f0927c0bc742ef",
+      "updated": "2026-12-10T18:15:59Z",
+      "score": 25
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Skip failing BMG quantization accuracy cases (#9210)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/d6ce3a86d5149c1013576d49001fe629a5856565",
+      "updated": "2026-12-10T16:20:32Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[MaterializeBlockPointer] Skip loop fusion when a block load's row stride is defined in the outer loop (#8946)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/140a98a5b52779d6f71f897fdccd4f2efb533abf",
+      "updated": "2026-12-10T16:00:33Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[DPAS] Pad tt.dot_scaled with M < 8 to 8-row block scaled DPAS (#8966)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/7ea56b1f636ee37f0c73456345c2b38eb140c839",
+      "updated": "2026-12-10T15:39:53Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Knowledge base: CPU recipes for AI operators, micro-kernels and LLM inference (#87)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/0f9bb7c4c232339097f36ff733ccf5bdb81d4ab6",
+      "updated": "2026-12-10T19:11:32Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Linux 7.5 To Treat Intel GPU D Series \"Crescent Island\" Driver Support As Stable",
+      "url": "https://www.phoronix.com/news/Linux-7.5-Intel-CRI-Stable",
+      "updated": "2026-12-10T18:42:04.000Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[Skills] Add skills README, concise PR description rules, and finish #6157 fixes (PR 3)",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6568",
+      "updated": "2026-12-10T02:48:27Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Fix dtype promotion in XPU max/min elementwise kernel (#5900)",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6099",
+      "updated": "2026-12-10T02:03:33Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Replace ATen umbrella headers with per-operator includes",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6569",
+      "updated": "2026-12-10T02:15:20Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "draft_head: publish the mapped id with a relaxed store ordered by the release fence (NVPTX refuses a release atomic store for sm_60 and older, which stopped the cuda12.4 device link)",
+      "url": "https://github.com/MistVVK/XeStrata/commit/d2094def00b2ff1dd1b433ce472461d8b8f12565",
+      "updated": "2026-12-10T22:20:25Z",
+      "score": 15
+    },
+    {
+      "ref": "s12",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "版を xe0.2.23-3 にする",
+      "url": "https://github.com/MistVVK/XeStrata/commit/4fab388cd5e079c6ccffe350fe75d619b9bd83bd",
+      "updated": "2026-12-10T09:04:52Z",
+      "score": 15
+    },
+    {
+      "ref": "s13",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "リリーススキルを復元し Sync-M・Qwen3.8-27B を外して Qwen4-35B-A3B MIX1 単独計測へ更新",
+      "url": "https://github.com/MistVVK/XeStrata/commit/ff73e3070b819ef5f7950df60fde147accfe61ff",
+      "updated": "2026-12-10T09:04:42Z",
+      "score": 15
+    },
+    {
+      "ref": "s14",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "setup.py の自動モデル選定を Qwen4-35B-A3B MIX1 中心に刷新",
+      "url": "https://github.com/MistVVK/XeStrata/commit/68eb6fe8db8f9554276916f7325df4ae40fb6ae8",
+      "updated": "2026-12-10T07:30:33Z",
+      "score": 15
+    },
+    {
+      "ref": "s15",
+      "source": "MistVVK/XeStrata (Commit/Patch)",
+      "title": "両エンジンとserver.pyに会話キャッシュの非同期ディスク退避を統合",
+      "url": "https://github.com/MistVVK/XeStrata/commit/63a651bb78a475e4527355c78c440634fc72f742",
+      "updated": "2026-12-10T07:22:56Z",
+      "score": 15
+    },
+    {
+      "ref": "s16",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Native engine: one parallel region per decode step on the host by default (#85)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/229577e56241da97c86f03fd481fca1285e46373",
+      "updated": "2026-12-10T15:33:09Z",
+      "score": 15
+    },
+    {
+      "ref": "s17",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "KB: host decode patterns for the native engine, bf16 and low-bit weights (#86)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/d63a1230df5c9088a60ff8df9350453593891388",
+      "updated": "2026-12-10T15:32:45Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "XPU 恢复 SGLang GDN 多项目评分测试",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "修复 XPU max/min 混合 dtype 类型提升错误",
+        "refs": [
+          "s9"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "恢复 SGLang GDN 多项目评分测试",
+        "analysis": "上游 SGLang 在 XPU 上关闭了 GDN 多项目评分路径，此补丁重新启用相关测试。XPU 已使用上游的 chunk_fwd_o，映射输出可正常工作。",
+        "impact": "SGLang 用户可在 XPU 上使用 GDN 多项目评分功能。",
+        "brief": "重新启用 XPU 上 GDN 多项目评分测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "SIMD32 子组块 IO 在 32 字节 GRF 平台禁用",
+        "analysis": "IGC 在 32 字节 GRF 的 GPU（如 DG1、TGL、ADL、DG2/A770、MTL）上拒绝 SIMD32 子组块读写，此补丁确保 Triton 在这些平台不生成 SIMD32 块 IO，避免运行时错误。",
+        "impact": "使用这些 GPU 的 Triton 用户不再遇到块读取不支持的错误。",
+        "brief": "禁用 32 字节 GRF 平台上的 SIMD32 块 IO",
+        "tier": "major",
+        "changeType": "workaround",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "跳过 BMG 量化精度失败测试",
+        "analysis": "三个 INT8 scaled_mm vllm-quant 测试在 BMG 上因精度失败被跳过，属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "跳过 BMG 上三个量化精度测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "块指针循环融合跳过条件扩展",
+        "analysis": "当块加载的行步幅在外层循环定义时，跳过循环融合以避免错误。此补丁扩展了 MaterializeBlockPointer 的跳过条件，处理 flatten=True 的 tl.range 场景。",
+        "impact": "修复特定循环结构下块指针可能产生的错误代码。",
+        "brief": "修复外层循环定义行步幅时的循环融合问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "DPAS 支持 M<8 的块缩放点积",
+        "analysis": "tl.dot_scaled 在 BLOCK_M 为 1、2、4 时在支持块缩放 DPAS 的目标上中止。此补丁将 M 填充到 8 行，使块缩放 DPAS 能处理小 M 值。",
+        "impact": "使用小 BLOCK_M 的 tl.dot_scaled 用户不再遇到中止。",
+        "brief": "填充 M 到 8 以支持小规模块缩放 DPAS",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "Xe-Forge 新增 CPU 算子知识库",
+        "analysis": "Xe-Forge 新增 CPU 算子知识库，包含 BRGEMM 分解、blocked/VNNI 布局、融合等配方，面向 AI 算子、微内核和 LLM 推理。",
+        "impact": "开发者可参考 CPU 优化配方。",
+        "brief": "Xe-Forge 知识库新增 CPU 算子配方",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "Linux 7.5 将 Crescent Island 驱动视为稳定",
+        "analysis": "Linux 7.5 内核的 Xe 驱动将不再隐藏 Intel GPU D 系列 Crescent Island 硬件，视为稳定支持，该硬件面向企业 AI 加速器，预计 2027 年可用。",
+        "impact": "Crescent Island 用户可在 Linux 7.5 上直接使用驱动。",
+        "brief": "Linux 7.5 稳定支持 Crescent Island",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "torch-xpu-ops 完善 PR 描述规则",
+        "analysis": "此 PR 完成 #6157 剩余修复，并在 CLAUDE.md 中添加简洁 PR 描述规则，属于流程改进。",
+        "impact": null,
+        "brief": "torch-xpu-ops 添加 PR 描述规则",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "修复 XPU max/min 混合 dtype 类型提升",
+        "analysis": "maximum_kernel 和 minimum_kernel 错误地使用输出 dtype 而非 common_dtype 进行分发，导致混合 dtype 输入（如 float 与 int）结果错误。此补丁改用 common_dtype。",
+        "impact": "XPU 上混合 dtype 的 max/min 操作结果正确。",
+        "brief": "修复 XPU max/min 混合 dtype 错误",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "替换 ATen 伞头文件为按算子包含",
+        "analysis": "为满足构建检查规则，将 ATen 伞头文件替换为按算子包含，属于代码风格调整。",
+        "impact": null,
+        "brief": "替换 ATen 伞头文件为按算子包含",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "XeStrata 修复 NVPTX 旧架构原子存储问题",
+        "analysis": "NVPTX 在 sm_60 及更老架构上拒绝 release 原子存储，导致 cuda12.4 设备链接失败。此补丁改用 relaxed 存储配合 release fence 发布映射 id。",
+        "impact": "修复旧 NVIDIA GPU 上的设备链接问题。",
+        "brief": "修复 NVPTX 旧架构原子存储问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "XeStrata 版本更新至 xe0.2.23-3",
+        "analysis": "版本号更新，无具体内容说明。",
+        "impact": null,
+        "brief": "XeStrata 版本更新至 xe0.2.23-3",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "XeStrata 更新基准测试模型",
+        "analysis": "恢复发布技能，移除 Sync-M 和 Qwen3.8-27B 对比，改为 Qwen4-35B-A3B MIX1 单独测量。",
+        "impact": null,
+        "brief": "XeStrata 基准测试改为 Qwen4-35B-A3B MIX1",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "XeStrata 自动模型选型更新",
+        "analysis": "setup.py 自动模型选型改为以 Qwen4-35B-A3B MIX1 为中心，移除多 GPU 特殊处理，统一使用 MIX1。",
+        "impact": null,
+        "brief": "XeStrata 自动模型选型更新",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "XeStrata 集成异步磁盘缓存退避",
+        "analysis": "为两个引擎和 server.py 集成会话缓存的异步磁盘退避，实现 RAM 溢出时直接磁盘卸载、零 I/O 队列重新获取和退出时全量刷新。",
+        "impact": "提升长会话场景下的内存管理效率。",
+        "brief": "XeStrata 集成异步磁盘缓存退避",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "Xe-Forge 原生引擎默认每解码步一个并行区域",
+        "analysis": "原生引擎默认在主机端每个解码步使用一个并行区域，以优化性能。",
+        "impact": null,
+        "brief": "Xe-Forge 原生引擎默认每步一个并行区域",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "Xe-Forge 知识库新增主机解码模式",
+        "analysis": "知识库新增主机解码模式，涵盖 bf16 和低比特权重，并尝试在步内窃取行片段。",
+        "impact": null,
+        "brief": "Xe-Forge 知识库新增主机解码模式",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
