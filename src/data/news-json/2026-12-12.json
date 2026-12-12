@@ -3,6 +3,38 @@
   "sources": [
     {
       "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[XPU] Build the SYCL helpers against the runtime PyTorch has loaded (#8289)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/2a5d614b7bad381527edbf65a4a30ff3e5f5a693",
+      "updated": "2026-12-12T12:07:55Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Reject interleaved lane mappings in the block I/O tile. (#9245)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/a8bfa1733696383b14df80b531ac9f5559a09c74",
+      "updated": "2026-12-12T01:36:49Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[RemoveLayoutConversions] Only forward-propagate into users with available operands (#9205)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/2bd47cd5560a767fd380c6253bd16347f0a88ec5",
+      "updated": "2026-12-12T13:44:09Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Enable the fastEnable fast path of descriptor gathering by unify the lowering for both fast path and default path. (#9214)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/b4e46d343fb3ec932c729949b434900bda49529a",
+      "updated": "2026-12-12T01:48:49Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
       "source": "上游合入: intel/torch-xpu-ops",
       "title": "Make XPU median(dim) deterministic among tied values",
       "url": "https://github.com/intel/torch-xpu-ops/pull/6196",
@@ -10,7 +42,7 @@
       "score": 25
     },
     {
-      "ref": "s2",
+      "ref": "s6",
       "source": "上游合入: intel/torch-xpu-ops",
       "title": "Compute polygamma in opmath to avoid fp16 overflow",
       "url": "https://github.com/intel/torch-xpu-ops/pull/6585",
@@ -18,7 +50,15 @@
       "score": 25
     },
     {
-      "ref": "s3",
+      "ref": "s7",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : support indexed bias in FLASH_ATTN_EXT",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34061",
+      "updated": "2026-12-12T06:35:41Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "openvino: update to OpenVINO 2026.5.1, CI fixes, GPU and NPU improvements",
       "url": "https://github.com/ggml-org/llama.cpp/pull/34374",
@@ -26,15 +66,15 @@
       "score": 25
     },
     {
-      "ref": "s4",
+      "ref": "s9",
       "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
       "title": "[Resident Evil 6 / Steam] igd9trinity32.dll profile regex matches \\\\RE6\\.exe$ instead of actual executable BH6.exe, causing 30-75s 1-FPS cutscene freezes",
       "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1661",
-      "updated": "2026-12-11T16:29:08Z",
+      "updated": "2026-12-12T08:52:52Z",
       "score": 18
     },
     {
-      "ref": "s5",
+      "ref": "s10",
       "source": "GitHub Release: oneapi-src/oneDNN",
       "title": "v3.15-rc",
       "url": "https://github.com/uxlfoundation/oneDNN/releases/tag/v3.15-rc",
@@ -42,7 +82,7 @@
       "score": 15
     },
     {
-      "ref": "s6",
+      "ref": "s11",
       "source": "Phoronix (Linux Graphics/Driver)",
       "title": "Intel Announces Open-Source Texture Set Neural Compression \"TSNC\"",
       "url": "https://www.phoronix.com/news/Intel-Texture-Set-Neural-TSNC",
@@ -54,16 +94,17 @@
     "overview": [
       {
         "status": "Merged",
-        "title": "XPU median 修复并列值竞态，确保确定性输出",
+        "title": "XPU Triton 修复 SYCL 助手构建与运行时 PyTorch 不匹配问题",
         "refs": [
           "s1"
         ]
       },
       {
         "status": "Merged",
-        "title": "polygamma 改用 opmath 计算，避免 fp16 溢出",
+        "title": "torch-xpu-ops 修复 median 确定性及 polygamma fp16 溢出",
         "refs": [
-          "s2"
+          "s5",
+          "s6"
         ]
       }
     ],
@@ -72,10 +113,10 @@
         "refs": [
           "s1"
         ],
-        "title": "修复 median 并列值竞态，保证确定性",
-        "analysis": "在 gather_median_kernel_func 中，多个 work-item 找到等于中位数的元素时直接写入全局内存，未做同步，导致并列值顺序不确定。修复通过同步机制确保写入顺序一致，使结果确定。",
-        "impact": "使用 XPU 后端且依赖 median 确定性的用户将受益，无需额外操作。",
-        "brief": "修复 median 并列值竞态，保证确定性",
+        "title": "SYCL 助手按运行时 PyTorch 构建",
+        "analysis": "修复 #8200，将 SYCL 助手构建为与运行时 PyTorch 加载的 SYCL 运行时一致，避免因版本不匹配导致的链接或运行错误。此前 find_sycl_icpx 已拆分为按 SYCL 源查找，本补丁新增 driver.py 逻辑。",
+        "impact": "使用 PyTorch 运行时加载 SYCL 的 XPU Triton 用户，需更新驱动以正确匹配运行时。",
+        "brief": "修复 SYCL 助手与运行时 PyTorch 不匹配",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -87,10 +128,55 @@
         "refs": [
           "s2"
         ],
-        "title": "polygamma 改用 opmath 避免 fp16 溢出",
-        "analysis": "calc_polygamma 在乘以 n! 前将 zeta 结果舍入到 fp16，导致 n=4 时溢出为 inf。修复改为在 opmath 精度下计算，避免中间舍入，结果正确。",
-        "impact": "使用 XPU 且调用 polygamma 的用户将获得正确结果，不再出现 inf。",
-        "brief": "polygamma 改用 opmath 避免 fp16 溢出",
+        "title": "拒绝交错 lane 映射的 block I/O tile",
+        "analysis": "在 block I/O tile 工具中，拒绝交错 lane 映射，仅支持先增长快变维度再增长行维度且不切换的映射。添加 lit 测试验证。",
+        "impact": "使用 block I/O tile 的开发者需确保 lane 映射符合要求，否则编译报错。",
+        "brief": "限制 lane 映射顺序，避免交错",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "仅向前传播到可用操作数的用户",
+        "analysis": "在 RemoveLayoutConversions 中，仅当用户操作数可用时才向前传播，避免因断言导致的工作组屏障开销。属于 #9094 的一部分，跟踪 #9228。",
+        "impact": null,
+        "brief": "优化布局转换传播条件",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "统一描述符收集快速路径与默认路径",
+        "analysis": "通过统一快速路径和默认路径的 lowering，启用描述符收集的快速路径，优化地址跨子组分配和加载。",
+        "impact": "使用 tensor 描述符收集的 XPU Triton 用户可能获得性能提升。",
+        "brief": "启用描述符收集快速路径",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "XPU median(dim) 对并列值确定性",
+        "analysis": "修复 gather_median_kernel_func 中多个 work-item 同时写入全局内存导致的不确定性，通过同步确保并列值结果一致。",
+        "impact": "使用 XPU median(dim) 的用户将获得确定性结果。",
+        "brief": "修复 median 并列值不确定性",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -100,12 +186,42 @@
       },
       {
         "refs": [
-          "s3"
+          "s6"
         ],
-        "title": "OpenVINO 后端更新至 2026.5.1 并修复 CI",
-        "analysis": "更新 OpenVINO 至 2026.5.1，修复 PAD、UPSCALE CONT 和 REL_BIAS 操作测试。量化权重 IQ4_XS 等改为加载时解包，IQ 类型默认重新量化为 int4，Q3_K 保持 int4 精确。",
-        "impact": "使用 llama.cpp OpenVINO 后端的用户将获得新版本支持和测试修复，量化行为有变化。",
-        "brief": "OpenVINO 后端更新至 2026.5.1 并修复 CI",
+        "title": "polygamma 使用 opmath 避免 fp16 溢出",
+        "analysis": "calc_polygamma 在乘以 n! 前将 zeta 舍入到半精度，导致 n=4 时溢出为 inf。改为在 opmath 精度下计算，避免溢出。",
+        "impact": "使用 polygamma 的 XPU 用户将获得正确结果。",
+        "brief": "修复 polygamma fp16 溢出",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "SYCL FLASH_ATTN_EXT 支持索引偏置",
+        "analysis": "为 SYCL FLASH_ATTN_EXT tile 内核添加索引相对位置偏置支持，关闭 #32757。此前所有带偏置的 flash-attention 操作被拒绝。",
+        "impact": "使用带偏置 flash-attention 的 llama.cpp SYCL 用户现在可用。",
+        "brief": "SYCL flash-attn 支持索引偏置",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "OpenVINO 更新至 2026.5.1 并修复 CI",
+        "analysis": "更新 OpenVINO 至 2026.5.1，修复 PAD、UPSCALE CONT 和 REL_BIAS 测试，改进量化处理，IQ 类型默认重量化为 int4。",
+        "impact": "使用 OpenVINO 后端的 llama.cpp 用户将获得更新版本和修复。",
+        "brief": "OpenVINO 更新至 2026.5.1",
         "tier": "minor",
         "changeType": "sync",
         "isTrueFix": false,
@@ -115,12 +231,12 @@
       },
       {
         "refs": [
-          "s4"
+          "s9"
         ],
-        "title": "驱动配置错误导致生化危机6卡顿",
-        "analysis": "报告者认为 igd9trinity32.dll 的 profile 正则匹配了 RE6.exe 而非实际可执行文件 BH6.exe，导致过场动画 1 FPS 卡顿 30-75 秒。属于驱动配置问题，根因未确认。",
-        "impact": "受影响的生化危机6玩家可尝试手动调整驱动配置或等待修复。",
-        "brief": "驱动配置错误导致生化危机6卡顿",
+        "title": "驱动配置正则错误导致生化危机6卡顿",
+        "analysis": "报告者认为 igd9trinity32.dll 的 profile 正则匹配 \\RE6\\.exe$ 而非实际可执行文件 BH6.exe，导致过场动画 30-75 秒 1 FPS 冻结。属于驱动配置问题。",
+        "impact": "生化危机6 玩家可能遇到卡顿，等待驱动更新。",
+        "brief": "驱动正则错误致游戏卡顿",
         "tier": "major",
         "changeType": "issue_report",
         "isTrueFix": false,
@@ -130,12 +246,12 @@
       },
       {
         "refs": [
-          "s5"
+          "s10"
         ],
-        "title": "oneDNN 发布 v3.15-rc 候选版",
-        "analysis": "oneDNN v3.15-rc 包含性能优化：未来 Intel Core Ultra (Nova Lake) 上 f8 卷积和反卷积性能提升，以及 u8/s8 和 bf16 matmul 与 u4/s4 权重在阻塞布局上的改进。",
-        "impact": "使用 oneDNN 的开发者可测试候选版，评估性能提升。",
-        "brief": "oneDNN 发布 v3.15-rc 候选版",
+        "title": "oneDNN v3.15-rc 发布",
+        "analysis": "oneDNN v3.15-rc 发布，包含针对未来 Intel Core Ultra (Nova Lake) 的 AVX10.2 优化，以及 u8/s8 和 bf16 matmul 的改进。",
+        "impact": "使用 oneDNN 的开发者可测试新版本。",
+        "brief": "oneDNN v3.15-rc 发布",
         "tier": "minor",
         "changeType": "driver_update",
         "isTrueFix": false,
@@ -145,13 +261,13 @@
       },
       {
         "refs": [
-          "s6"
+          "s11"
         ],
         "title": "Intel 开源纹理集神经压缩 TSNC",
-        "analysis": "Intel 宣布开源 Texture Set Neural Compression (TSNC)，用于实时渲染的神经压缩技术，旨在减少存储、流送、VRAM 和 GPU 内存带宽。属于新项目，具体技术栈未提及。",
-        "impact": "对实时渲染和纹理压缩感兴趣的开发者可关注和采用。",
-        "brief": "Intel 开源纹理集神经压缩 TSNC",
-        "tier": "minor",
+        "analysis": "Intel 宣布开源纹理集神经压缩 (TSNC)，用于实时渲染，减少存储、流送、VRAM 和 GPU 内存带宽。",
+        "impact": "游戏开发者可评估 TSNC 以降低纹理内存占用。",
+        "brief": "Intel 开源神经压缩技术 TSNC",
+        "tier": "major",
         "changeType": "feature",
         "isTrueFix": false,
         "claimOwner": "maintainer",
