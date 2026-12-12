@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-12",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Make XPU median(dim) deterministic among tied values",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6196",
+      "updated": "2026-12-11T16:24:35Z",
+      "score": 25
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Compute polygamma in opmath to avoid fp16 overflow",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6585",
+      "updated": "2026-12-11T15:45:20Z",
+      "score": 25
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "openvino: update to OpenVINO 2026.5.1, CI fixes, GPU and NPU improvements",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34374",
+      "updated": "2026-12-11T17:03:42Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
+      "title": "[Resident Evil 6 / Steam] igd9trinity32.dll profile regex matches \\\\RE6\\.exe$ instead of actual executable BH6.exe, causing 30-75s 1-FPS cutscene freezes",
+      "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1661",
+      "updated": "2026-12-11T16:29:08Z",
+      "score": 18
+    },
+    {
+      "ref": "s5",
+      "source": "GitHub Release: oneapi-src/oneDNN",
+      "title": "v3.15-rc",
+      "url": "https://github.com/uxlfoundation/oneDNN/releases/tag/v3.15-rc",
+      "updated": "2026-12-11T21:58:03.000Z",
+      "score": 15
+    },
+    {
+      "ref": "s6",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Intel Announces Open-Source Texture Set Neural Compression \"TSNC\"",
+      "url": "https://www.phoronix.com/news/Intel-Texture-Set-Neural-TSNC",
+      "updated": "2026-12-11T20:45:20.000Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "XPU median 修复并列值竞态，确保确定性输出",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "polygamma 改用 opmath 计算，避免 fp16 溢出",
+        "refs": [
+          "s2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "修复 median 并列值竞态，保证确定性",
+        "analysis": "在 gather_median_kernel_func 中，多个 work-item 找到等于中位数的元素时直接写入全局内存，未做同步，导致并列值顺序不确定。修复通过同步机制确保写入顺序一致，使结果确定。",
+        "impact": "使用 XPU 后端且依赖 median 确定性的用户将受益，无需额外操作。",
+        "brief": "修复 median 并列值竞态，保证确定性",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "polygamma 改用 opmath 避免 fp16 溢出",
+        "analysis": "calc_polygamma 在乘以 n! 前将 zeta 结果舍入到 fp16，导致 n=4 时溢出为 inf。修复改为在 opmath 精度下计算，避免中间舍入，结果正确。",
+        "impact": "使用 XPU 且调用 polygamma 的用户将获得正确结果，不再出现 inf。",
+        "brief": "polygamma 改用 opmath 避免 fp16 溢出",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "OpenVINO 后端更新至 2026.5.1 并修复 CI",
+        "analysis": "更新 OpenVINO 至 2026.5.1，修复 PAD、UPSCALE CONT 和 REL_BIAS 操作测试。量化权重 IQ4_XS 等改为加载时解包，IQ 类型默认重新量化为 int4，Q3_K 保持 int4 精确。",
+        "impact": "使用 llama.cpp OpenVINO 后端的用户将获得新版本支持和测试修复，量化行为有变化。",
+        "brief": "OpenVINO 后端更新至 2026.5.1 并修复 CI",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "驱动配置错误导致生化危机6卡顿",
+        "analysis": "报告者认为 igd9trinity32.dll 的 profile 正则匹配了 RE6.exe 而非实际可执行文件 BH6.exe，导致过场动画 1 FPS 卡顿 30-75 秒。属于驱动配置问题，根因未确认。",
+        "impact": "受影响的生化危机6玩家可尝试手动调整驱动配置或等待修复。",
+        "brief": "驱动配置错误导致生化危机6卡顿",
+        "tier": "major",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "oneDNN 发布 v3.15-rc 候选版",
+        "analysis": "oneDNN v3.15-rc 包含性能优化：未来 Intel Core Ultra (Nova Lake) 上 f8 卷积和反卷积性能提升，以及 u8/s8 和 bf16 matmul 与 u4/s4 权重在阻塞布局上的改进。",
+        "impact": "使用 oneDNN 的开发者可测试候选版，评估性能提升。",
+        "brief": "oneDNN 发布 v3.15-rc 候选版",
+        "tier": "minor",
+        "changeType": "driver_update",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "Intel 开源纹理集神经压缩 TSNC",
+        "analysis": "Intel 宣布开源 Texture Set Neural Compression (TSNC)，用于实时渲染的神经压缩技术，旨在减少存储、流送、VRAM 和 GPU 内存带宽。属于新项目，具体技术栈未提及。",
+        "impact": "对实时渲染和纹理压缩感兴趣的开发者可关注和采用。",
+        "brief": "Intel 开源纹理集神经压缩 TSNC",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
