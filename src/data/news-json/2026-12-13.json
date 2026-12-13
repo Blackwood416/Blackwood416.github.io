@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-13",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[XPU] Move the SYCL finders into sycl_runtime.py (#9227)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/4aefe1ce1fd5b09085fba045f06ea59ca8c08abb",
+      "updated": "2026-12-12T16:13:23Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Probe more device features instead of trusting target properties (#9150)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/ab28a9112467905aeaaf993df6f1cc6bee51e02e",
+      "updated": "2026-12-12T15:54:05Z",
+      "score": 25
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[A770] Skip FPSan split-K cases of test_matmul_mixed_fp8_matches_upcast (#9257)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/fef023c0ee0579bf166795b5681d19758691b6c4",
+      "updated": "2026-12-12T15:48:17Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Update pr review checklist",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6616",
+      "updated": "2026-12-12T16:56:49Z",
+      "score": 25
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "XPU Triton 探测更多设备特性，不再盲信目标属性",
+        "refs": [
+          "s2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "SYCL 查找逻辑移入 sycl_runtime.py",
+        "analysis": "将 find_sycl、find_sycl_icpx 等函数从原位置迁移到 sycl_runtime.py，作为 #8289 的后续整理，便于集中管理 SYCL 运行时查找逻辑。",
+        "impact": null,
+        "brief": "SYCL 查找函数集中到 sycl_runtime.py",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "探测更多设备特性替代目标属性",
+        "analysis": "当目标未报告特性时，parse_target 现在主动探测 16 位原子操作、缩放 DPA 等特性，避免依赖可能不准确的目标属性，提高特性检测的可靠性。",
+        "impact": "依赖目标属性判断特性的用户或后端可能受益，但无需特定操作。",
+        "brief": "主动探测设备特性，减少对目标属性的依赖",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "A770 跳过 FPSan split-K 测试用例",
+        "analysis": "在 A770 Windows 运行器上，test_matmul_mixed_fp8_matches_upcast 中 FPSan 且 split_k=3 的 40 个用例约 24 分钟后失败，因此跳过这些用例。属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "A770 跳过 FPSan split-K 测试，根因未解决",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "更新 PR 审查清单",
+        "analysis": "更新 PR 审查清单，新增 TORCH_ASSERT_* 守卫、无发散组函数、工作组屏障等检查项，以提升代码质量。",
+        "impact": null,
+        "brief": "PR 审查清单增加多项检查",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
