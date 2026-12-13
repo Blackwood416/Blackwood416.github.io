@@ -4,13 +4,37 @@
     {
       "ref": "s1",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[AliasAnalysis] Fix alias analysis for multi-pointer ops (#9068)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/52f653e86aaa36acc41a9dd868b9182a7f90bdff",
+      "updated": "2026-12-13T11:14:25Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Fix probe worker import-order test after worker CLI change (#9266)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/70b109c890a3ac12950df62378651aa5f34462e2",
+      "updated": "2026-12-13T09:24:21Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "[XPU] Move the SYCL finders into sycl_runtime.py (#9227)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/4aefe1ce1fd5b09085fba045f06ea59ca8c08abb",
       "updated": "2026-12-12T16:13:23Z",
       "score": 43
     },
     {
-      "ref": "s2",
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Analysis] Handle divui and signed overflow in symbolic bounds. (#9132)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/31c236fbc1dd23d73d51bb49fee288e10395675d",
+      "updated": "2026-12-13T09:03:19Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "[Intel] Probe more device features instead of trusting target properties (#9150)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/ab28a9112467905aeaaf993df6f1cc6bee51e02e",
@@ -18,19 +42,19 @@
       "score": 25
     },
     {
-      "ref": "s3",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[A770] Skip FPSan split-K cases of test_matmul_mixed_fp8_matches_upcast (#9257)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/fef023c0ee0579bf166795b5681d19758691b6c4",
-      "updated": "2026-12-12T15:48:17Z",
-      "score": 25
-    },
-    {
-      "ref": "s4",
+      "ref": "s6",
       "source": "上游合入: intel/torch-xpu-ops",
       "title": "Update pr review checklist",
       "url": "https://github.com/intel/torch-xpu-ops/pull/6616",
       "updated": "2026-12-12T16:56:49Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "SYCL: lightning indexer VEC and XMX optimization",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/31313",
+      "updated": "2026-12-13T09:58:14Z",
       "score": 25
     }
   ],
@@ -38,9 +62,16 @@
     "overview": [
       {
         "status": "Merged",
-        "title": "XPU Triton 探测更多设备特性，不再盲信目标属性",
+        "title": "Triton 别名分析修复多指针操作，提升正确性",
         "refs": [
-          "s2"
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "Triton 符号边界处理除法和溢出，优化 GEMM 循环",
+        "refs": [
+          "s4"
         ]
       }
     ],
@@ -49,25 +80,55 @@
         "refs": [
           "s1"
         ],
-        "title": "SYCL 查找逻辑移入 sycl_runtime.py",
-        "analysis": "将 find_sycl、find_sycl_icpx 等函数从原位置迁移到 sycl_runtime.py，作为 #8289 的后续整理，便于集中管理 SYCL 运行时查找逻辑。",
-        "impact": null,
-        "brief": "SYCL 查找函数集中到 sycl_runtime.py",
-        "tier": "minor",
-        "changeType": "feature",
-        "isTrueFix": false,
+        "title": "修复多指针操作的别名分析",
+        "analysis": "该提交修复了别名分析对多指针操作的支持，通过跟踪内存效应并忽略非全局内存效应，确保指针别名判断准确。这解决了之前可能存在的错误优化或内存访问冲突问题。",
+        "impact": "使用 Triton 编写涉及多指针操作的 kernel 的用户将受益，可能提升生成的代码正确性和性能。",
+        "brief": "修复多指针操作的别名分析",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s2"
         ],
-        "title": "探测更多设备特性替代目标属性",
-        "analysis": "当目标未报告特性时，parse_target 现在主动探测 16 位原子操作、缩放 DPA 等特性，避免依赖可能不准确的目标属性，提高特性检测的可靠性。",
-        "impact": "依赖目标属性判断特性的用户或后端可能受益，但无需特定操作。",
-        "brief": "主动探测设备特性，减少对目标属性的依赖",
+        "title": "修复探针 worker 导入顺序测试",
+        "analysis": "该提交修复了因 worker CLI 变更导致的导入顺序测试失败。测试原本期望单个参数引发 ValueError，但 CLI 变更后行为改变，因此调整测试以匹配新行为。属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "修复探针 worker 导入顺序测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "将 SYCL 查找器移入 sycl_runtime.py",
+        "analysis": "该提交将 find_sycl、find_sycl_icpx 等 SYCL 查找器函数移至 sycl_runtime.py 模块，作为 #8289 的后续重构。这有助于代码组织，但功能不变。",
+        "impact": null,
+        "brief": "SYCL 查找器移入 sycl_runtime.py",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "符号边界处理除法和有符号溢出",
+        "analysis": "该提交在符号边界分析中处理 divui 和有符号溢出，使得像 cdiv(K, BLOCK_K) 这样的循环上界在 K>0 的假设下能被证明至少执行一次。这有助于优化 GEMM 循环的循环展开和向量化。",
+        "impact": "使用 tl.assume 和 cdiv 的 GEMM kernel 可能获得更好的性能。",
+        "brief": "符号边界处理除法和溢出",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
@@ -77,32 +138,47 @@
       },
       {
         "refs": [
-          "s3"
+          "s5"
         ],
-        "title": "A770 跳过 FPSan split-K 测试用例",
-        "analysis": "在 A770 Windows 运行器上，test_matmul_mixed_fp8_matches_upcast 中 FPSan 且 split_k=3 的 40 个用例约 24 分钟后失败，因此跳过这些用例。属于测试调整，根因未解决。",
-        "impact": null,
-        "brief": "A770 跳过 FPSan split-K 测试，根因未解决",
-        "tier": "minor",
-        "changeType": "test_fix",
-        "isTrueFix": false,
+        "title": "探测更多设备特性而非信任目标属性",
+        "analysis": "该提交在目标未报告特性时，通过探测来获取 16 位原子操作、缩放 DPA 等设备特性，而不是盲目信任目标属性。这提高了特性检测的准确性，避免因错误假设导致的问题。",
+        "impact": "在目标属性不完整的设备上，Triton 将能正确启用或禁用相关特性，提升兼容性。",
+        "brief": "探测更多设备特性",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
-          "s4"
+          "s6"
         ],
         "title": "更新 PR 审查清单",
-        "analysis": "更新 PR 审查清单，新增 TORCH_ASSERT_* 守卫、无发散组函数、工作组屏障等检查项，以提升代码质量。",
+        "analysis": "该提交更新了 PR 审查清单，增加了对 TORCH_ASSERT_* 守卫、无分歧组函数和工作组屏障的检查要求。这是流程改进，不涉及代码功能。",
         "impact": null,
-        "brief": "PR 审查清单增加多项检查",
+        "brief": "更新 PR 审查清单",
         "tier": "minor",
         "changeType": "ci",
         "isTrueFix": false,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "SYCL Lightning Indexer 增加 VEC 和 XMX 优化",
+        "analysis": "该提交为 Lightning Indexer 引入了向量和 XMX 版本，通过 GGML_SYCL_LIGHTNING_INDEXER=1 启用。向量内核让每个工作组加载更多数据，XMX 版本利用硬件矩阵乘法加速，提升性能。",
+        "impact": "使用 SYCL 后端且启用该特性的 llama.cpp 用户可能获得性能提升。",
+        "brief": "SYCL Lightning Indexer 优化",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
         "threadId": null
       }
     ]
