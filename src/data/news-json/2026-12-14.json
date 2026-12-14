@@ -3,6 +3,94 @@
   "sources": [
     {
       "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Keep the shuffle scan for floating-point add (#9243)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/5fb6f34512b62612cba467554535a4e932a769e0",
+      "updated": "2026-12-14T12:49:41Z",
+      "score": 39
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Use shared SYCL complex sigmoid in foreach sigmoid",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6364",
+      "updated": "2026-12-14T10:58:00Z",
+      "score": 39
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Let isDivisible prove a nested loop's induction variable divisible (#9179)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/10846214ab2f0aa48c8494d936e3ee5387e03dae",
+      "updated": "2026-12-14T12:15:53Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[RemoveLayoutConversions] Keep a convert hoisted into a branch on its own yield operand (#9101)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/e46ff4859c209dcf35f9562af1fe8bfa80f9eda2",
+      "updated": "2026-12-14T09:31:53Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Linux Has Maintainers Again For The Intel coretemp CPU Temperature Driver",
+      "url": "https://www.phoronix.com/news/Intel-coretemp-New-Maintainers",
+      "updated": "2026-12-14T11:31:22.000Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Vectorize device-scalar and inner broadcasts with scalar reuse",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6095",
+      "updated": "2026-12-14T12:24:08Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Run `op_ut` on XPU only and drop CPU-only classes from test wrappers",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6517",
+      "updated": "2026-12-14T10:13:10Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[bot] Fix false NOT RUN for generated test variants in ut-check",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6493",
+      "updated": "2026-12-14T03:17:10Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Vectorize binary elementwise ops with aligned inner rows",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6309",
+      "updated": "2026-12-14T02:53:00Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[MoE] Use scalar accumulator in small-batch moe_align_block_size prefix sum",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/771",
+      "updated": "2026-12-14T05:42:38Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[SYCL] regular upstream the latest sycl kernel (norm, activation, quant)",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/767",
+      "updated": "2026-12-14T01:56:36Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
       "source": "上游合入: vllm-xpu-kernels",
       "title": "[oneDNN] Honor torch.use_deterministic_algorithms in matmul primitives",
       "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/769",
@@ -10,7 +98,23 @@
       "score": 25
     },
     {
-      "ref": "s2",
+      "ref": "s13",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : support multi-token (ne12 <= 8) in MoE MMVQ kernels",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33903",
+      "updated": "2026-12-14T05:58:37Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : support non-contiguous f32 src0 in OUT_PROD",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33544",
+      "updated": "2026-12-14T05:37:01Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "sycl : fix GROUP_NORM for batched inputs",
       "url": "https://github.com/ggml-org/llama.cpp/pull/33797",
@@ -18,7 +122,7 @@
       "score": 25
     },
     {
-      "ref": "s3",
+      "ref": "s16",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "sycl : build the ESIMD grouped GEMM per dpas width in its own device image",
       "url": "https://github.com/ggml-org/llama.cpp/pull/34190",
@@ -26,28 +130,68 @@
       "score": 25
     },
     {
-      "ref": "s4",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[CI] Xfail test_preshuffle_scale_mxfp_cdna4 on XPU without running it (#9267)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/edcb8e5433f25f827e08add7099c29763b1e4d1d",
-      "updated": "2026-12-13T22:01:20Z",
-      "score": 19
+      "ref": "s17",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Feat] [Intel] xpu_kernel: update sglang-kernel-xpu to 0.8.0",
+      "url": "https://github.com/sgl-project/sglang/pull/57970",
+      "updated": "2026-12-14T08:34:37Z",
+      "score": 25
+    },
+    {
+      "ref": "s18",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Fix] [Intel] deps: Pin compressed-tensors to 0.18.0 for XPU",
+      "url": "https://github.com/sgl-project/sglang/pull/56910",
+      "updated": "2026-12-14T07:47:18Z",
+      "score": 25
+    },
+    {
+      "ref": "s19",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[TUI] Reuse the installed tokenizer during Qwen4 v3 updates",
+      "url": "https://github.com/Niko1221/Strata/pull/9575",
+      "updated": "2026-12-14T10:37:42Z",
+      "score": 25
+    },
+    {
+      "ref": "s20",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "qwen4: add UkisAI's Swift GSQ-RCO builds as Qwen4 sizes",
+      "url": "https://github.com/Niko1221/Strata/pull/9455",
+      "updated": "2026-12-14T10:37:41Z",
+      "score": 25
+    },
+    {
+      "ref": "s21",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Other] Add SC117's uncensored (abliterated) Qwen4-35B-A3B GSQ-RCO builds",
+      "url": "https://github.com/Niko1221/Strata/pull/9579",
+      "updated": "2026-12-14T10:37:41Z",
+      "score": 25
+    },
+    {
+      "ref": "s22",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[TUI] Fix has_vision() for standalone Qwen4 (strata-q4-lite)",
+      "url": "https://github.com/Niko1221/Strata/pull/8952",
+      "updated": "2026-12-14T10:37:41Z",
+      "score": 25
     }
   ],
   "output": {
     "overview": [
       {
         "status": "Merged",
-        "title": "oneDNN matmul 遵循确定性算法设置，提升可复现性",
+        "title": "Triton XPU 后端修复浮点扫描累加 -0.0 问题",
         "refs": [
           "s1"
         ]
       },
       {
         "status": "Merged",
-        "title": "SYCL GROUP_NORM 修复批处理输入，输出不再未初始化",
+        "title": "llama.cpp SYCL 后端修复批量 GROUP_NORM 只写首元素问题",
         "refs": [
-          "s2"
+          "s15"
         ]
       }
     ],
@@ -56,13 +200,13 @@
         "refs": [
           "s1"
         ],
-        "title": "oneDNN matmul 遵循确定性算法设置",
-        "analysis": "当启用 torch.use_deterministic_algorithms 时，XPU 上的 oneDNN matmul 现在会设置确定性标志，确保结果可复现。这是对之前相关 PR 的跟进，补全了 matmul 原语的确定性支持。",
-        "impact": "使用 vLLM 或 PyTorch 在 Intel XPU 上启用确定性算法的用户将获得一致的 matmul 结果。",
-        "brief": "oneDNN matmul 支持确定性算法设置",
+        "title": "保留浮点加法 shuffle scan 规避 -0.0 问题",
+        "analysis": "针对 #9237，tl.associative_scan 在 XPU 上对浮点 -0.0 累加返回 +0.0，CUDA 和 torch 行为不同。此改动保留 shuffle scan 作为规避，属于条件规避，根因未解决。",
+        "impact": "使用 tl.cumsum 或 associative_scan 的浮点累加用户可能受影响，需注意结果差异。",
+        "brief": "规避浮点扫描 -0.0 问题",
         "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": true,
+        "changeType": "workaround",
+        "isTrueFix": false,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
         "threadId": null
@@ -71,10 +215,10 @@
         "refs": [
           "s2"
         ],
-        "title": "SYCL GROUP_NORM 修复批处理输入",
-        "analysis": "旧内核只处理第一个 batch 元素，导致其余输出未初始化。修复后每个 batch 元素独立执行 GROUP_NORM，确保所有输出正确。",
-        "impact": "使用 SYCL 后端运行批处理 GROUP_NORM 的用户（如 stable-diffusion.cpp）将获得正确结果。",
-        "brief": "修复 GROUP_NORM 批处理输出未初始化",
+        "title": "foreach sigmoid 改用共享 SYCL 复数实现",
+        "analysis": "修复 Windows 上 complex64 的 foreach_sigmoid 测试失败，根因是 #4412 切换复数分支导致。改用共享 SYCL 复数 sigmoid 实现。",
+        "impact": "Windows XPU 上 complex64 的 foreach_sigmoid 用户受益。",
+        "brief": "修复复数 sigmoid 测试失败",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -86,10 +230,10 @@
         "refs": [
           "s3"
         ],
-        "title": "ESIMD 分组 GEMM 按 dpas 宽度独立编译",
-        "analysis": "IGC 为每个翻译单元生成一个设备镜像，导致不同 dpas 宽度的 GEMM 变体被合并，可能影响性能。此改动为每个 dpas 宽度构建独立的设备镜像，优化编译和加载。",
-        "impact": "使用 ESIMD 分组 GEMM 的 SYCL 应用可能获得更好的性能或更小的二进制体积。",
-        "brief": "ESIMD GEMM 按 dpas 宽度独立编译",
+        "title": "isDivisible 证明嵌套循环归纳变量可整除",
+        "analysis": "修复描述符加载在嵌套循环的 stride-one 维度上无法获得 ttig.block_io 的问题。增强 isDivisible 对嵌套循环归纳变量的整除性证明。",
+        "impact": "使用描述符加载的持久化 GEMM 内核可能获得更好的向量化。",
+        "brief": "增强整除性证明，优化 GEMM",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
@@ -101,15 +245,285 @@
         "refs": [
           "s4"
         ],
-        "title": "XPU 跳过 AMD 专属测试",
-        "analysis": "test_preshuffle_scale_mxfp_cdna4 是 AMD CDNA4 专属测试，不适用于 XPU。通过 pytest -k 排除，属于测试调整，根因未解决。",
+        "title": "保留分支内提升的 convert 在自身 yield 操作数上",
+        "analysis": "修复 RemoveLayoutConversions 在 scf.if 单分支回推布局转换时，新 convert 被放在错误位置的问题。",
+        "impact": "涉及布局转换的 Triton 内核可能受益。",
+        "brief": "修复布局转换提升位置",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "Intel coretemp 驱动重新获得维护者",
+        "analysis": "自 2025 年 8 月 Intel 裁员后，coretemp 驱动一直无人维护，现重新有维护者。",
+        "impact": "Linux 用户可期待 coretemp 驱动的持续维护。",
+        "brief": "coretemp 驱动恢复维护",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "向量化设备标量与内部广播并复用标量",
+        "analysis": "优化二元逐元素操作，当输入为单元素设备张量或 stride-zero 最内层时，使用共享向量化广播内核复用广播值。",
+        "impact": "涉及此类输入的 XPU 操作性能提升。",
+        "brief": "优化标量广播向量化",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "op_ut 测试仅限 XPU 并移除 CPU 类",
+        "analysis": "调整 CI 测试配置，使 op_ut 仅运行 XPU 测试，并排除 CPU 硬件分类，与上游一致。",
         "impact": null,
-        "brief": "XPU 跳过 AMD 专属测试",
+        "brief": "调整测试配置",
         "tier": "minor",
         "changeType": "test_fix",
         "isTrueFix": false,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "修复 ut-check 中生成测试变体的误报 NOT RUN",
+        "analysis": "bot_ut_check.py 按精确测试名匹配，导致生成名称的测试总是显示 NOT RUN。修复匹配逻辑。",
+        "impact": null,
+        "brief": "修复测试匹配误报",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "向量化对齐内部行的二元逐元素操作",
+        "analysis": "当两个输入内部行连续且对齐时，向量化加载输入、应用 functor、打包输出。",
+        "impact": "对齐输入的 XPU 二元操作性能提升。",
+        "brief": "向量化对齐行操作",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "MoE 小批量前缀和改用标量累加器",
+        "analysis": "升级构建栈后，moe_align_block_size 在 BMG 上小批量时静默返回 num_tokens_post_pad=0。改用标量累加器修复。",
+        "impact": "使用 MoE 小批量场景的 vLLM XPU 用户受益。",
+        "brief": "修复 MoE 前缀和返回零",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "同步上游 norm/activation/quant 内核",
+        "analysis": "将 norm、activation、quant 内核移植到 main，包括 fused_add_rms_norm 寄存器优化、e8m0 量化等。",
+        "impact": "vLLM XPU 内核功能与性能提升。",
+        "brief": "同步上游内核",
+        "tier": "major",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "oneDNN matmul 尊重确定性算法设置",
+        "analysis": "当 torch.use_deterministic_algorithms(True) 时，XPU 上的 matmul 设置 oneDNN primitive 的确定性属性。",
+        "impact": "需要确定性计算的 XPU 用户受益。",
+        "brief": "支持确定性 matmul",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "SYCL MoE MMVQ 支持多 token 批处理",
+        "analysis": "之前 MoE MMVQ 仅支持单 token，导致推测解码等批处理回退到更重的前缀路径。现支持 ne12<=8。",
+        "impact": "推测解码等场景性能提升。",
+        "brief": "支持多 token MoE MMVQ",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "SYCL OUT_PROD 支持非连续 f32 src0",
+        "analysis": "SYCL 后端报告支持非连续 f32 src0，但内核断言，导致 llama-finetune 在 Intel GPU 上中止。现先收集到连续缓冲区再调用 oneMKL GEMM。",
+        "impact": "llama-finetune 用户受益。",
+        "brief": "修复 OUT_PROD 非连续输入",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "SYCL GROUP_NORM 支持批量输入",
+        "analysis": "旧内核只写第一个元素，导致其余输出未初始化。现每个批次元素独立运行 GROUP_NORM。",
+        "impact": "使用批量 GROUP_NORM 的用户受益。",
+        "brief": "修复批量 GROUP_NORM",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "ESIMD 分组 GEMM 按 dpas 宽度独立设备镜像",
+        "analysis": "IGC 每个翻译单元编译一个设备镜像，导致不同 dpas 宽度的内核被包含在同一镜像中。现按 dpas 宽度构建独立镜像，可能减少二进制大小或提升性能。",
+        "impact": "可能影响编译时间和二进制大小。",
+        "brief": "优化 ESIMD GEMM 编译",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "更新 sglang-kernel-xpu 至 0.8.0",
+        "analysis": "将 sglang-kernel-xpu 依赖更新到 0.8.0，并运行测试。",
+        "impact": "SGLang XPU 用户获得新内核版本。",
+        "brief": "更新内核依赖",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "XPU 固定 compressed-tensors 版本为 0.18.0",
+        "analysis": "pyproject_xpu.toml 未固定版本，导致解析到 0.19.0，而 0.19.0 移除了 actorder=\"group\"，导致 XPU 上失败。现固定为 0.18.0。",
+        "impact": "SGLang XPU 用户避免版本不兼容。",
+        "brief": "固定依赖版本",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "TUI 更新 Qwen4 v3 时复用已安装 tokenizer",
+        "analysis": "Compact 或 Balanced v2 到 v3 更新可能因新 tier 需要主引擎而失败。现复用已存在的 tokenizer-hf 文件夹。",
+        "impact": "Strata 用户更新 Qwen4 时更顺畅。",
+        "brief": "复用 tokenizer 避免更新失败",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s20"
+        ],
+        "title": "添加 UkisAI 的 Swift Qwen4 GSQ-RCO 构建",
+        "analysis": "将 UkisAI 的四个 Swift-Qwen4-35B-A3B GSQ-RCO GGUFs 添加为 Qwen4 尺寸。",
+        "impact": "Strata 用户可选择更多 Qwen4 模型。",
+        "brief": "新增 Qwen4 模型选项",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s21"
+        ],
+        "title": "添加 SC117 的未审查 Qwen4 GSQ-RCO 构建",
+        "analysis": "用户请求未审查的 Qwen4-35B-A3B，现添加 SC117 的构建作为选项。",
+        "impact": "Strata 用户可直接使用未审查模型。",
+        "brief": "新增未审查模型选项",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s22"
+        ],
+        "title": "修复独立 Qwen4 的 has_vision() 判断",
+        "analysis": "独立 Qwen4 (strata-q4-lite) 已支持图像输入，但 has_vision() 可能未正确反映，导致某些功能受限。修复判断逻辑。",
+        "impact": "Strata 独立 Qwen4 用户图像功能正常。",
+        "brief": "修复视觉能力判断",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
         "threadId": null
       }
     ]
