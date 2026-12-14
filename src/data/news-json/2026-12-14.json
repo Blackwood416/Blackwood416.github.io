@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-14",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[oneDNN] Honor torch.use_deterministic_algorithms in matmul primitives",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/769",
+      "updated": "2026-12-13T13:55:59Z",
+      "score": 25
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : fix GROUP_NORM for batched inputs",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33797",
+      "updated": "2026-12-13T23:54:57Z",
+      "score": 25
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : build the ESIMD grouped GEMM per dpas width in its own device image",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34190",
+      "updated": "2026-12-13T23:46:01Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[CI] Xfail test_preshuffle_scale_mxfp_cdna4 on XPU without running it (#9267)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/edcb8e5433f25f827e08add7099c29763b1e4d1d",
+      "updated": "2026-12-13T22:01:20Z",
+      "score": 19
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "oneDNN matmul 遵循确定性算法设置，提升可复现性",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "SYCL GROUP_NORM 修复批处理输入，输出不再未初始化",
+        "refs": [
+          "s2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "oneDNN matmul 遵循确定性算法设置",
+        "analysis": "当启用 torch.use_deterministic_algorithms 时，XPU 上的 oneDNN matmul 现在会设置确定性标志，确保结果可复现。这是对之前相关 PR 的跟进，补全了 matmul 原语的确定性支持。",
+        "impact": "使用 vLLM 或 PyTorch 在 Intel XPU 上启用确定性算法的用户将获得一致的 matmul 结果。",
+        "brief": "oneDNN matmul 支持确定性算法设置",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "SYCL GROUP_NORM 修复批处理输入",
+        "analysis": "旧内核只处理第一个 batch 元素，导致其余输出未初始化。修复后每个 batch 元素独立执行 GROUP_NORM，确保所有输出正确。",
+        "impact": "使用 SYCL 后端运行批处理 GROUP_NORM 的用户（如 stable-diffusion.cpp）将获得正确结果。",
+        "brief": "修复 GROUP_NORM 批处理输出未初始化",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "ESIMD 分组 GEMM 按 dpas 宽度独立编译",
+        "analysis": "IGC 为每个翻译单元生成一个设备镜像，导致不同 dpas 宽度的 GEMM 变体被合并，可能影响性能。此改动为每个 dpas 宽度构建独立的设备镜像，优化编译和加载。",
+        "impact": "使用 ESIMD 分组 GEMM 的 SYCL 应用可能获得更好的性能或更小的二进制体积。",
+        "brief": "ESIMD GEMM 按 dpas 宽度独立编译",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "XPU 跳过 AMD 专属测试",
+        "analysis": "test_preshuffle_scale_mxfp_cdna4 是 AMD CDNA4 专属测试，不适用于 XPU。通过 pytest -k 排除，属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "XPU 跳过 AMD 专属测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
