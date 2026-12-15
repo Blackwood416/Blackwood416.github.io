@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-15",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Fix convertWithFunctionCall crash on block arguments (#9285)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/6439a0fd0551d0114bb28e50136a1f5d30c38c8d",
+      "updated": "2026-12-14T21:45:24Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: fix CONV_2D_DW crash for BF16 on SYCL",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34391",
+      "updated": "2026-12-14T17:09:28Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Bugfix][XPU][Quantization] Honour UE8M0 activation scales in XPU block-FP8 linears",
+      "url": "https://github.com/vllm-project/vllm/pull/71145",
+      "updated": "2026-12-15T00:11:23Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[GUI] Keep Qwen4 web-chat follow-ups cached",
+      "url": "https://github.com/Niko1221/Strata/pull/9728",
+      "updated": "2026-12-14T21:24:54Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Consolidated CUDA Tier-1 (0-ULP) / Tier-2 Performance, VRAM Reclamation & Serving Stack (+ #9128/#9067/#9073/#9072)",
+      "url": "https://github.com/Niko1221/Strata/pull/9141",
+      "updated": "2026-12-14T21:24:54Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[GUI] Keep the checked Qwen4 .strata file during local setup",
+      "url": "https://github.com/Niko1221/Strata/pull/9590",
+      "updated": "2026-12-14T10:37:41Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[CI] Skip PyTorch patches the tree already contains (#9268)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/23d5408b6ca9a0a3c24c260f672d87c46d507833",
+      "updated": "2026-12-14T07:12:22Z",
+      "score": 19
+    },
+    {
+      "ref": "s8",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[CI] Xfail test_preshuffle_scale_mxfp_cdna4 on XPU without running it (#9267)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/edcb8e5433f25f827e08add7099c29763b1e4d1d",
+      "updated": "2026-12-13T22:01:20Z",
+      "score": 19
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Triton XPU 修复 FP8 转换在 block 参数上的崩溃",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "llama.cpp SYCL 修复 BF16 深度卷积崩溃",
+        "refs": [
+          "s2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "修复 FP8 转换在 block 参数上的崩溃",
+        "analysis": "convertWithFunctionCall 从值的定义操作中获取模块，当参数是 block 参数时（如 reduce/scan 组合器中的 FP8 转换）会崩溃。该修复使函数能正确处理 block 参数，避免崩溃。",
+        "impact": "使用 Triton XPU 后端进行 FP8 reduce/scan 操作的用户将受益，不再遇到崩溃。",
+        "brief": "修复 FP8 转换在 block 参数上的崩溃",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "修复 BF16 深度卷积在 SYCL 上的崩溃",
+        "analysis": "CONV_2D_DW 操作在 SYCL 后端缺少 BF16 内核路径，导致 BF16 输入时崩溃。supports_op 之前对所有 CONV_2D_DW 返回 true，但内核只支持 F32/F16，现在添加了 BF16 内核并限制 supports_op 只接受内核支持的类型。",
+        "impact": "使用 llama.cpp SYCL 后端进行 BF16 深度卷积的用户将不再遇到崩溃。",
+        "brief": "修复 BF16 深度卷积在 SYCL 上的崩溃",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "XPU 块 FP8 线性层尊重 UE8M0 激活缩放",
+        "analysis": "vLLM 的 XPU 块 FP8 线性层之前忽略 UE8M0 激活缩放，导致使用 UE8M0 缩放的检查点（如 Mistral 格式）在 XPU 上结果错误。此修复使 XPU 路径尊重 UE8M0 激活缩放，与 CUDA 行为一致。",
+        "impact": "使用 UE8M0 激活缩放的块 FP8 检查点在 XPU 上运行的 vLLM 用户将获得正确结果。",
+        "brief": "XPU 块 FP8 线性层尊重 UE8M0 激活缩放",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "Strata 保持 Qwen4 网页聊天后续缓存",
+        "analysis": "Strata 的网页聊天在 Qwen4 回复同时包含推理内容和答案文本时，会丢失 reasoning_content，导致下一轮对话无法匹配内存中的内容而重新读取。此修复保持后续对话的缓存，避免重复读取。",
+        "impact": "使用 Strata 服务 Qwen4 模型的用户将获得更流畅的对话体验，减少重复读取。",
+        "brief": "Strata 保持 Qwen4 网页聊天后续缓存",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "Strata 整合 CUDA 性能与内存管理",
+        "analysis": "此 PR 整合了 CUDA prefill 和 decode 工作、内存管理、批处理服务及 Qwen4 草稿准备，合并了多个相关 PR，提升整体性能和内存回收。",
+        "impact": "使用 Strata 在 CUDA 上运行的用户将获得性能提升和更好的内存管理。",
+        "brief": "Strata 整合 CUDA 性能与内存管理",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "Strata 本地设置保留选中的 Qwen4 文件",
+        "analysis": "在本地模型文件设置中，选择包含 Qwen4-35B-A3B-Compact-v3.strata 的文件夹时，预览能正确识别，但准备和加载后设置会查找不同名称的文件。此修复保留选中的文件，避免设置失败。",
+        "impact": "使用 Strata 本地模型文件的用户将不再遇到文件识别错误。",
+        "brief": "Strata 本地设置保留选中的 Qwen4 文件",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "CI 跳过已包含的 PyTorch 补丁",
+        "analysis": "PyTorch-main 的 inductor 作业在 Setup PyTorch 阶段失败，因为 pytorch/pytorch#208545 已添加了 xpu 跳过，导致 skip-regional-fallback-xpu.patch 无法应用。此修复跳过已包含的补丁，避免 CI 失败。",
+        "impact": null,
+        "brief": "CI 跳过已包含的 PyTorch 补丁",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "CI 对 XPU 跳过 CDNA4 测试",
+        "analysis": "test_preshuffle_scale_mxfp_cdna4 是 AMD CDNA4 专属测试，不适用于 XPU。之前用 pytest -k 排除，但这是临时绕过。此修复改为 xfail，避免运行该测试。属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "CI 对 XPU 跳过 CDNA4 测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
