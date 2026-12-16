@@ -1,6 +1,6 @@
 ---
 title: "Intel GPU 技术生态日报 (2026-12-16)"
-description: "Triton XPU 修复 BF16 转换崩溃，改用硬件内建函数；vLLM XPU 修复 ARK int4 权重内存碎片问题"
+description: "Triton XPU 用 BF16 内建函数修复 block 参数崩溃；vLLM XPU 修复 MoE 配置缺失 GROUP_SIZE_M 并重调 B60/B70"
 pubDate: "2026-12-16T08:30:00.000Z"
 tags:
   - Intel
@@ -17,93 +17,117 @@ draft: false
 
 ## 核心速览
 
-- <span class="news-badge news-badge--merged">Merged</span> **Triton XPU 修复 BF16 转换崩溃，改用硬件内建函数** [详情 →](#triton-xpu-后端)
-- <span class="news-badge news-badge--merged">Merged</span> **vLLM XPU 修复 ARK int4 权重内存碎片问题** [详情 →](#vllm-xpu)
+- <span class="news-badge news-badge--merged">Merged</span> **Triton XPU 用 BF16 内建函数修复 block 参数崩溃** [详情 →](#triton-xpu-后端)
+- <span class="news-badge news-badge--merged">Merged</span> **vLLM XPU 修复 MoE 配置缺失 GROUP_SIZE_M 并重调 B60/B70** [详情 →](#vllm-xpu)
 
 ## 主流框架与上游集成
 
 ### vLLM XPU
 
-- **vLLM XPU 使用 Triton W4A16 内核处理 8 位层**：对于 XPU 上无法运行的 WNA16 层，改用 Triton W4A16 内核，解决 8 位层加载失败的问题。 [PR #72563](https://github.com/vllm-project/vllm/pull/72563)
+- **修复 MoE 配置缺失 GROUP_SIZE_M 并重调 B60/B70**：24 个 Intel Arc Pro B60/B70 fused-MoE 配置文件缺少必需的 GROUP_SIZE_M 常量，导致内核无法运行。本 PR 补充该常量并重新调优配置。 [PR #73080](https://github.com/vllm-project/vllm/pull/73080)
 
-  > **影响：** 使用混合精度 WNA16 检查点的 vLLM XPU 用户将能正常加载模型。
+  > **影响：** 使用 vLLM XPU 且依赖这些配置的用户将获得正确性和性能提升。
 
-- **vLLM XPU 支持 FP8 序列并行融合**：为 Qwen3.5 模型在 XPU 上支持 block FP8 的序列并行，融合 all-gather 与 GEMM，提升性能。 [PR #70557](https://github.com/vllm-project/vllm/pull/70557)
+- **XPU 使用 Triton W4A16 内核处理 8-bit 层**：XPU 上 compressed-tensors WNA16 检查点若包含 8-bit 对称 int 层（如 lm_head）则无法加载。本 PR 让这些层使用 Triton W4A16 内核。属于功能增强。 [PR #72563](https://github.com/vllm-project/vllm/pull/72563)
 
-  > **影响：** 使用 Qwen3.5 FP8 检查点的 vLLM XPU 用户将获得性能提升。
+  > **影响：** 使用 WNA16 检查点的 XPU 用户现在可以加载包含 8-bit 层的模型。
 
-- **修复 ARK int4 权重内存碎片问题**：修复了 ARK 后处理 AutoRound int4 检查点时导致缓存分配器碎片化的问题，通过重新打包权重到预分配存储中解决。 [PR #70446](https://github.com/vllm-project/vllm/pull/70446)
+- **Qwen3.5 XPU 支持序列并行融合 AG+GEMM**：为 block FP8 检查点（如 Qwen3.5-27B-FP8）启用序列并行中的融合 all-gather + GEMM，此前仅 BF16 线性层支持。属于性能优化。 [PR #70557](https://github.com/vllm-project/vllm/pull/70557)
 
-  > **影响：** 使用 AutoRound int4 模型的 vLLM XPU 用户将能正常启动模型，避免内存浪费。
+  > **影响：** 使用 Qwen3.5 FP8 模型的 XPU 用户可能获得性能提升。
+
+- **修复 ARK int4 权重重打包到预分配存储**：修复 #69377，ARK 后处理 AutoRound int4 检查点导致 XPU 缓存分配器碎片化（Qwen3.6-27B 上约 9.6 GiB 保留未用），模型无法在单卡 Arc Pro B70 启动。本 PR 将每层权重重打包到预分配存储。 [PR #70446](https://github.com/vllm-project/vllm/pull/70446)
+
+  > **影响：** 使用 AutoRound int4 模型的 XPU 用户可避免内存碎片问题。
 
 ### llama.cpp SYCL
 
-<details class="news-minor">
-<summary>1 项小改动</summary>
+- **SYCL 报告多 tile PVC 每 tile 内存并拒绝超限缓冲**：修复多 tile PVC 上每个 tile 报告全部内存的问题，仅统计本 tile 的内存模块，并对 PVC 和 BMG 应用 VRAM 检查。属于 bug 修复。 [PR #34435](https://github.com/ggml-org/llama.cpp/pull/34435)
 
-- llama.cpp SYCL 修复激活函数测试失败：llama.cpp SYCL 修复激活函数测试失败 [PR #34459](https://github.com/ggml-org/llama.cpp/pull/34459)
+  > **影响：** 多 tile PVC 用户将获得准确的内存报告和超限保护。
+
+<details class="news-minor">
+<summary>其他 2 项小改动</summary>
+
+- SYCL XMX 启用系列：共享核心：XMX 启用中间步骤，共享核心 [PR #32733](https://github.com/ggml-org/llama.cpp/pull/32733)
+- 修复 SYCL 激活函数测试失败：修复 SYCL 激活函数测试 [PR #34459](https://github.com/ggml-org/llama.cpp/pull/34459)
 
 </details>
 
 ### SGLang XPU
 
-- **SGLang XPU 支持 AutoRound MXFP 导出与加载**：为 SGLang 在 XPU 上支持 AutoRound MXFP 导出和加载，包括 W4A16 和 W4A4 格式。 [PR #35441](https://github.com/sgl-project/sglang/pull/35441)
+- **SGLang XPU 支持 AutoRound MXFP 导出和加载**：通过 compressed-tensors 方案在 Intel XPU 上加载 AutoRound MXFP 导出，支持 BMG 上的 W4A16 和 CRI 上的 W4A4。属于功能增强。 [PR #35441](https://github.com/sgl-project/sglang/pull/35441)
 
-  > **影响：** 使用 AutoRound MXFP 模型的 SGLang XPU 用户将能加载模型。
+  > **影响：** 使用 AutoRound MXFP 模型的 SGLang XPU 用户将获得支持。
+
+### HuggingFace Transformers
+
+<details class="news-minor">
+<summary>1 项小改动</summary>
+
+- 添加 XPU Gen 5 模型测试期望：添加 XPU Gen 5 测试期望 [PR #51668](https://github.com/huggingface/transformers/pull/51668)
+
+</details>
 
 ## 编译器与加速库
 
 ### Triton XPU 后端
 
-- **修复 BF16 转换崩溃并改用硬件内建函数**：该提交移除了之前为规避崩溃而添加的 getDefiningOp() 检查，现在 block 参数的 f32 到 bf16 转换直接使用 __spirv_ConvertFToBF16INTEL 硬件内建函数，而非软件实现。这解决了之前崩溃的根因，并提高了转换效率。 [commit fb42eda](https://github.com/intel/intel-xpu-backend-for-triton/commit/fb42eda89f4fec5c2c29f880f994d48a23fdd626)
+- **用 BF16 内建函数修复 block 参数崩溃**：移除了 #5935 中针对崩溃的 getDefiningOp() 规避，改用 __spirv_ConvertFToBF16INTEL 内建函数处理 block 参数的 RTNE f32 到 bf16 转换。该修复基于 #9285 的崩溃修复，属于真正的修复。 [commit fb42eda](https://github.com/intel/intel-xpu-backend-for-triton/commit/fb42eda89f4fec5c2c29f880f994d48a23fdd626)
 
-  > **影响：** 使用 Triton XPU 后端且涉及 block 参数 BF16 转换的用户将受益，崩溃问题得到修复。
+  > **影响：** 使用 Triton XPU 后端且涉及 block 参数 FP8 转换的用户受益。
+
+- **下沉单位维提升至降秩描述符存储**：扩展 foldReshapeIntoDescriptorStores 以处理通过 elementwise 操作的单位维提升，使 rank-2 累加器的提升能下沉到描述符存储中。属于优化。 [commit f6a3332](https://github.com/intel/intel-xpu-backend-for-triton/commit/f6a3332c83a4dc4ce806f1c2b17b51a9fc19f138)
+
+  > **影响：** 使用 Triton XPU 且涉及描述符存储的用户可能获得性能提升。
+
+- **按 IGC 线程表预算默认和自动 GRF**：修复 #9232，RegisterPressureAnalysis 对所有目标都使用 128 寄存器预算，现改为根据 IGC 的 threads-per-EU 表设置默认和自动 GRF 模式。属于 bug 修复。 [commit 17f7c4b](https://github.com/intel/intel-xpu-backend-for-triton/commit/17f7c4ba3400f2e1dcc4e60aa9c8c317d5594a2f)
+
+  > **影响：** Triton XPU 用户可能获得更准确的寄存器分配和性能。
 
 <details class="news-minor">
 <summary>其他 2 项小改动</summary>
 
-- 更新 PyTorch 固定版本并移除补丁：更新 PyTorch 固定版本并移除补丁 [commit 400b4f3](https://github.com/intel/intel-xpu-backend-for-triton/commit/400b4f3df8c9e2058034150c2e44d889f2b3ef1a)
-- benchmark_monitor 新增流水线与告警抑制：benchmark_monitor 新增流水线与告警抑制 [commit 3fe8733](https://github.com/intel/intel-xpu-backend-for-triton/commit/3fe87339d4b29ad7380b8b0cf0df89911a471ecd) · [commit 0d51784](https://github.com/intel/intel-xpu-backend-for-triton/commit/0d51784cbaa641257c564b6aa74c8e2445f3fbf9) · [commit d205917](https://github.com/intel/intel-xpu-backend-for-triton/commit/d20591788e93ac68b681abf50502a1b73abee403)
+- 更新 PyTorch pin 并移除补丁：更新 PyTorch pin 并移除补丁 [commit 400b4f3](https://github.com/intel/intel-xpu-backend-for-triton/commit/400b4f3df8c9e2058034150c2e44d889f2b3ef1a)
+- 使用上游 Membar 求解器放置屏障：改用上游 Membar 求解器 [commit 152ad57](https://github.com/intel/intel-xpu-backend-for-triton/commit/152ad57686cbc48180bc459db1722320bd3cef79)
 
 </details>
 
 ### torch-xpu-ops
 
-- **优化 unfold_backward XPU 内核**：优化了 unfold_backward_kernel，保留上游的 stride-aware TensorIterator 回退路径，支持所有数据类型。属于性能优化。 [PR #5958](https://github.com/intel/torch-xpu-ops/pull/5958)
+- **回滚 XPU heaviside NaN 传播改动**：回滚 #6650 的 NaN 传播改动，因为上游 pytorch/pytorch#209052 尚未合入，合并会导致 16 个 heaviside 单元测试失败。属于等待上游的临时回滚。 [PR #6674](https://github.com/intel/torch-xpu-ops/pull/6674)
 
-  > **影响：** 使用 unfold_backward 操作的 XPU 用户可能获得性能提升。
+  > **影响：** 依赖 XPU heaviside 行为的用户暂时回到旧行为。
+
+- **优化 unfold_backward XPU 内核**：优化 unfold_backward_kernel，保留上游 stride-aware TensorIterator 回退路径，支持所有数据类型。属于性能优化。 [PR #5958](https://github.com/intel/torch-xpu-ops/pull/5958)
+
+  > **影响：** 使用 unfold_backward 的 XPU 用户可能获得性能提升。
 
 - **优化 im2col XPU 内核并修复初始化**：优化 im2col_kernel，保留上游 per-image 实现作为回退，并修复初始输出分配问题。属于性能优化和 bug 修复。 [PR #5959](https://github.com/intel/torch-xpu-ops/pull/5959)
 
-  > **影响：** 使用 im2col 操作的 XPU 用户可能获得性能提升和正确性改进。
-
-- **修复无状态 Philox RNG 键错位问题**：修复了 XPU Philox 分布内核中因 16 字节向量加载导致的键错位问题，确保连续内存正确读取。 [PR #6657](https://github.com/intel/torch-xpu-ops/pull/6657)
-
-  > **影响：** 使用 Philox RNG 的 XPU 用户将获得正确的结果。
+  > **影响：** 使用 im2col 的 XPU 用户可能获得性能提升和正确性修复。
 
 <details class="news-minor">
 <summary>其他 2 项小改动</summary>
 
-- 同步测试文件至上游泛化变更：同步测试文件，调整测试选择逻辑 [PR #6651](https://github.com/intel/torch-xpu-ops/pull/6651)
+- 同步测试文件至上游泛化改动：测试文件同步，跳过改为取消选择 [PR #6651](https://github.com/intel/torch-xpu-ops/pull/6651)
 - BatchNorm 内核迁移至 SYCL 自由函数：BatchNorm 内核迁移至 SYCL 自由函数 [PR #5326](https://github.com/intel/torch-xpu-ops/pull/5326)
 
 </details>
 
 ### vllm-xpu-kernels
 
-<details class="news-minor">
-<summary>2 项小改动</summary>
+- **HiSparse 绑定状态行并消除槽失效竞争**：修复 HiSparse 中状态行索引可能越界的问题，并使槽失效操作无竞争。属于 bug 修复。 [PR #776](https://github.com/vllm-project/vllm-xpu-kernels/pull/776)
 
-- vllm-xpu-kernels 调整默认 AOT 目标：vllm-xpu-kernels 调整默认 AOT 目标 [PR #770](https://github.com/vllm-project/vllm-xpu-kernels/pull/770)
-- vllm-xpu-kernels 暴露 MoE 模块化 API：vllm-xpu-kernels 暴露 MoE 模块化 API [PR #758](https://github.com/vllm-project/vllm-xpu-kernels/pull/758)
+  > **影响：** 使用 HiSparse 的 vLLM XPU 用户可能获得稳定性和正确性提升。
 
-</details>
+- **暴露 XpuFusedMoe.apply_experts 和模块化 API**：公开 XpuFusedMoe.apply_experts 并模块化 GEMM/act/quant API，便于外部使用。属于功能增强。 [PR #758](https://github.com/vllm-project/vllm-xpu-kernels/pull/758)
 
-### IntelLabs/Xe-Forge
+  > **影响：** 开发者可更灵活地使用 MoE 内核。
 
 <details class="news-minor">
-<summary>1 项小改动</summary>
+<summary>其他 1 项小改动</summary>
 
-- unitrace 检查计数器读取权限：unitrace 检查计数器读取权限 [commit 9404db6](https://github.com/IntelLabs/X-Forge/commit/9404db6885b99c92f8f958f55573ca78b7ad8ba3)
+- 默认 Xe2 AOT 目标改为 pvc 和 bmg：调整 Xe2 AOT 目标减小库体积 [PR #770](https://github.com/vllm-project/vllm-xpu-kernels/pull/770)
 
 </details>
