@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-17",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[31/N] Synchronize test files with upstream generalization changes",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6575",
+      "updated": "2026-12-16T22:08:30Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[30/N] Synchronize test files with upstream generalization changes - `test_transformers`",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6656",
+      "updated": "2026-12-16T15:11:20Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Fix free function error on Xe arch",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6683",
+      "updated": "2026-12-16T12:08:41Z",
+      "score": 39
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] AliasAnalysis: a sound clobber query for load moves; distinct-args rule only for cache hints (#9146)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/97793c65eb32245f8ddee2e8634881eff7e759e5",
+      "updated": "2026-12-16T16:50:16Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[LLVMIR] Leave `and i1` out of the sub-byte `and` widening (#9302)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/d08cf5ec1ee124735cd82248c7cf8a7a3351ae3b",
+      "updated": "2026-12-16T14:58:11Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Keep sub-group transpose rows 16-byte aligned for the SLM block writes (#9264)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/536229e0a39a54d802e1c1fcfe6f32dd6f52a961",
+      "updated": "2026-12-16T14:52:00Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[benchmark_monitor] S4b: pipeline, suppression in the report and sinks, --nights (#8855)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/3fe87339d4b29ad7380b8b0cf0df89911a471ecd",
+      "updated": "2026-12-15T22:21:28Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[benchmark_monitor] S4a: alert suppression (#8854)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/0d51784cbaa641257c564b6aa74c8e2445f3fbf9",
+      "updated": "2026-12-15T22:21:28Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[bot] Fix 'Export fix patch' failing on dubious-ownership checkouts",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6649",
+      "updated": "2026-12-16T11:09:15Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Align `test_distributions_xpu.py` with device-generic upstream `test_distributions.py`",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6588",
+      "updated": "2026-12-16T09:01:01Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Integrate optional DeepKLOX op bindings for mHC, sparse MLA, and MXFP4 indexer",
+      "url": "https://github.com/vllm-project/vllm/pull/74575",
+      "updated": "2026-12-17T00:19:16Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: port CUDA's Inkling 2 fusions",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34401",
+      "updated": "2026-12-16T18:46:13Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "docs : [SYCL] clarify Windows build prerequisites and CMake steps",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34231",
+      "updated": "2026-12-16T17:31:04Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "GitHub Release: oneapi-src/level-zero",
+      "title": "oneAPI Level Zero Loader v1.37.0",
+      "url": "https://github.com/oneapi-src/level-zero/releases/tag/v1.37.0",
+      "updated": "2026-12-16T23:26:21.000Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Triton XPU 修复别名分析误判，提升加载移动正确性",
+        "refs": [
+          "s4"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "Level Zero Loader 发布 v1.37.0，更新 API 头文件",
+        "refs": [
+          "s14"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "修复别名分析对加载移动的误判",
+        "analysis": "AliasAnalysis 原先将不同内核参数视为非别名，但调用方可能传入同一张量或重叠视图，导致加载移动被错误优化。本次修改使 clobber 查询更严谨，仅对缓存提示应用 distinct-args 规则。",
+        "impact": "使用 Triton XPU 编译涉及指针别名的内核的用户，可能获得更正确的代码生成。",
+        "brief": "修复别名分析误判，提升加载移动正确性",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "修复布尔 and 被错误拓宽的问题",
+        "analysis": "expandSubByteBitwiseAnd 将窄于 8 位的 and 拓宽到 i32，但 getSubByteIntElement 将 i1 也计入，导致布尔 and 被错误拓宽。本次修改将 i1 排除在拓宽之外。",
+        "impact": "使用 Triton XPU 编译涉及布尔 and 运算的用户，可能获得更正确的代码生成。",
+        "brief": "修复布尔 and 被错误拓宽的问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "修复子组转置 SLM 写入对齐问题",
+        "analysis": "performSubGroupTranspose 使用 intel_sub_group_block_write* 写入 SLM，需要 16 字节对齐地址。填充行距计算错误导致未对齐，本次修复保持行 16 字节对齐。",
+        "impact": "使用 Triton XPU 且涉及子组转置的用户，可能避免潜在的崩溃或性能问题。",
+        "brief": "修复子组转置 SLM 写入对齐问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "修复 Xe 架构上自由函数错误",
+        "analysis": "自由函数 nd_launch 使用无事件提交，在 pre-BMG GPU 上触发 UR adapter v1 的 bug。本次修复针对该问题进行了调整。",
+        "impact": "在 pre-BMG GPU 上使用 torch-xpu-ops 的用户，可能避免相关错误。",
+        "brief": "修复 Xe 架构上自由函数错误",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "集成 DeepKLOX 可选算子绑定",
+        "analysis": "DeepKLOX 已开源，提供 Intel XPU 内核用于 mHC、稀疏 MLA、MXFP4 等。本次合入将其作为可选绑定集成到 vLLM XPU，支持 DeepSeek-V4 等模型。",
+        "impact": "使用 vLLM XPU 且需要这些算子的用户，可以启用相关功能。",
+        "brief": "集成 DeepKLOX 可选算子绑定",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "SYCL 移植 CUDA Inkling 2 融合",
+        "analysis": "将 CUDA 的 Inkling 2 融合（短卷积、深度混合等）移植到 SYCL，并包含两个后续修复以保持其生效。",
+        "impact": "使用 llama.cpp SYCL 后端的用户，可能获得性能提升。",
+        "brief": "SYCL 移植 CUDA Inkling 2 融合",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "Level Zero Loader 发布 v1.37.0",
+        "analysis": "基于 oneAPI Level Zero 规范 v1.22.20 生成 API 头文件、加载器和验证层。",
+        "impact": "使用 Level Zero 的开发者可以更新到新版本以获取最新 API。",
+        "brief": "Level Zero Loader 发布 v1.37.0",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "同步上游 test_streams 测试文件",
+        "analysis": "用上游 test/dynamo/test_streams.py 替换本地 test_streams_xpu.py，测试数量从 31 增至 146，覆盖更全面。",
+        "impact": null,
+        "brief": "同步上游 test_streams 测试文件",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "同步上游 test_transformers 测试文件",
+        "analysis": "用上游 test/test_transformers.py 替换本地 test_transformers_xpu.py，测试数量从 82933 减至 34118，失败数从 150 降至 1。",
+        "impact": null,
+        "brief": "同步上游 test_transformers 测试文件",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "对齐 test_distributions 测试文件",
+        "analysis": "将本地 test_distributions_xpu.py 与上游设备通用版本对齐，修复了测试方法无 device 参数的问题。",
+        "impact": null,
+        "brief": "对齐 test_distributions 测试文件",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "修复机器人导出补丁失败问题",
+        "analysis": "当机器人修复运行以 PASSED 结束时，不上传补丁，导致无法创建 Draft PR。本次修复处理了 dubious-ownership 检查失败的情况。",
+        "impact": null,
+        "brief": "修复机器人导出补丁失败问题",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "benchmark_monitor 增加流水线和抑制功能",
+        "analysis": "为 benchmark_monitor 添加流水线运行、报告抑制和 --nights 选项，属于监控工具的功能增强。",
+        "impact": null,
+        "brief": "benchmark_monitor 增加流水线和抑制功能",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "benchmark_monitor 增加告警抑制",
+        "analysis": "为 benchmark_monitor 添加告警抑制功能，基于每晚判定历史进行纯函数式抑制。",
+        "impact": null,
+        "brief": "benchmark_monitor 增加告警抑制",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "SYCL 文档澄清 Windows 构建步骤",
+        "analysis": "改进 SYCL.md 中 Windows 构建前提和 CMake 步骤，基于本地构建和推理测试。",
+        "impact": null,
+        "brief": "SYCL 文档澄清 Windows 构建步骤",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
