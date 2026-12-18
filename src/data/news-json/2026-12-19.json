@@ -1,0 +1,348 @@
+{
+  "date": "2026-12-19",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[35/N] Synchronize test files with upstream generalization changes",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6692",
+      "updated": "2026-12-18T13:39:55Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[33/N] Synchronize test files with upstream generalization changes - remove stale quantization/core copies",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6586",
+      "updated": "2026-12-18T13:02:25Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[FPSan] Revert i16 dot reconstruction to avoid spilling in MMA workers (#13306)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/97a0a288bf4f83e88bbb238c4ba1e4b404894664",
+      "updated": "2026-12-17T19:48:22Z",
+      "score": 39
+    },
+    {
+      "ref": "s4",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[bot] Require guilty PR in root cause for CI DISABLED issues",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6743",
+      "updated": "2026-12-18T06:59:31Z",
+      "score": 39
+    },
+    {
+      "ref": "s5",
+      "source": "GitHub Release: huggingface/optimum-intel",
+      "title": "v2.4.1",
+      "url": "https://github.com/huggingface/optimum-intel/releases/tag/v2.4.1",
+      "updated": "2026-12-18T17:40:58.000Z",
+      "score": 33
+    },
+    {
+      "ref": "s6",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[AMD][CDNA4] Use 32 effective LDS banks for <=32-bit ops (#13292)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/20016b874e911b3ceaae826dc492e24b44f53dd6",
+      "updated": "2026-12-17T20:40:44Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[AMD][GSan] Initial GSan support for gfx1250 (#13232)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/aafeec29255f150469c6c6eafc8e5857890a38d3",
+      "updated": "2026-12-17T19:14:20Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[GSan] Move target-specific lowering behind GSan target hooks (NFC) (#13226)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/02df39615382a3b378932a95be3906146f425106",
+      "updated": "2026-12-17T17:34:08Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Gluon] Add relaxed cluster-scope mbarrier arrivals and waits (#13300)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/bcee1eb1eca77520877ab1ff9178ccee98a6f455",
+      "updated": "2026-12-17T16:31:29Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Reduce: store a work-item's output_vec_size outputs as one vector",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6644",
+      "updated": "2026-12-18T07:49:31Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[xpu] Enable histogramdd tests in XPU test configuration",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6249",
+      "updated": "2026-12-18T07:38:58Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Perf][Qwen 3.5][XPU]  MXFP8 AG+GEMM for residual SP",
+      "url": "https://github.com/vllm-project/vllm/pull/74115",
+      "updated": "2026-12-18T12:56:39Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: leave the XMX mat-vec kernels out of AOT builds without Xe2 dpas",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34895",
+      "updated": "2026-12-18T06:47:59Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "[SYCL] Replace deprecated functions/forms with SYCL 2020 alternative",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34373",
+      "updated": "2026-12-18T08:20:16Z",
+      "score": 25
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "torch-xpu-ops 同步上游测试，覆盖大幅提升",
+        "refs": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "Triton 回退 i16 dot 重构修复 GB300 性能回退",
+        "refs": [
+          "s3"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "同步上游测试文件，覆盖提升",
+        "analysis": "将本地测试文件替换为上游通用版本，测试数量从 135 增至 273，覆盖更全面。",
+        "impact": null,
+        "brief": "测试同步，覆盖增加",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "移除冗余量化测试包装",
+        "analysis": "上游测试非设备通用，本地包装几乎全在 CPU 运行，与上游 CPU CI 重复，故移除。",
+        "impact": null,
+        "brief": "移除冗余测试包装",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "回退 i16 dot 重构避免寄存器溢出",
+        "analysis": "回退 #13111 的 i16 dot 重构，因在 GB300 上导致 warp-specialized NVFP4 matmul 性能回退，内部 MMA 循环寄存器溢出。",
+        "impact": "GB300 上使用 NVFP4 matmul 的用户性能恢复。",
+        "brief": "回退 i16 dot 重构修复性能",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "CI 禁用问题需记录责任 PR",
+        "analysis": "要求机器人根因阶段为所有 CI 禁用问题找到并记录导致失败的 PR。",
+        "impact": null,
+        "brief": "CI 根因流程加强",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "optimum-intel 发布 v2.4.1",
+        "analysis": "修复 SAM 校准的依赖版本固定、Mamba/FalconMamba 导出兼容性，并固定 torch<2.16。",
+        "impact": "使用 optimum-intel 的用户应升级以获取修复。",
+        "brief": "optimum-intel 补丁版本",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "CDNA4 使用 32 有效 LDS 银行",
+        "analysis": "在 AMD CDNA4 (gfx950) 上，对于 <=32 位 LDS 指令使用 32 个有效银行，以匹配硬件行为。",
+        "impact": null,
+        "brief": "CDNA4 LDS 银行调整",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "GSan 初步支持 gfx1250",
+        "analysis": "为 AMD gfx1250 (wave32) 添加基本设备运行时和插桩，支持全局加载、存储和原子操作。",
+        "impact": null,
+        "brief": "GSan 支持 gfx1250",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "GSan 目标特定降级移至钩子",
+        "analysis": "将 GSan 中 NVIDIA 特定代码移至目标钩子，以便其他后端复用共享模式。",
+        "impact": null,
+        "brief": "GSan 重构以支持多后端",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "Gluon 添加松弛 cluster-scope mbarrier",
+        "analysis": "利用 TMEM fence 分析区分发布数据的 mbarrier 和仅信号阶段推进的，添加松弛到达和等待。",
+        "impact": null,
+        "brief": "Gluon 增强 mbarrier 支持",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "Reduce 优化向量化存储",
+        "analysis": "非最内维归约时，将工作项的输出向量合并为单个向量存储，避免部分写入 dword。",
+        "impact": "提升 1/2 字节输出归约性能。",
+        "brief": "Reduce 向量化存储优化",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "启用 histogramdd 测试",
+        "analysis": "在 XPU 测试配置中启用 histogramdd 单元测试，依赖上游 PR 已合并。",
+        "impact": null,
+        "brief": "启用 histogramdd 测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "XPU 上 MXFP8 AG+GEMM 重叠",
+        "analysis": "为残差 SP 下的 MXFP8 检查点添加 all_gather 和 GEMM 重叠，避免未融合路径。",
+        "impact": "使用 MXFP8 残差 SP 的 XPU 用户性能提升。",
+        "brief": "MXFP8 AG+GEMM 重叠",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "SYCL AOT 构建排除 XMX 内核",
+        "analysis": "为无 16 位 dpas 的 GPU AOT 构建排除 XMX mat-vec 内核，避免 ocloc 失败。",
+        "impact": "修复特定 GPU AOT 构建失败。",
+        "brief": "SYCL AOT 构建修复",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "SYCL 替换废弃函数",
+        "analysis": "将废弃的 SYCL 函数替换为 SYCL 2020 标准形式，以解决功能请求。",
+        "impact": null,
+        "brief": "SYCL 2020 现代化",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
