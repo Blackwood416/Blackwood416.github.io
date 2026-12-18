@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-18",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Revert \"[xpu] fix: match softmax half_to_float reduction order to the float path (#6110)\"",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6733",
+      "updated": "2026-12-17T13:50:09Z",
+      "score": 57
+    },
+    {
+      "ref": "s2",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Linux 7.5 To See Many Exciting Features: AMD RDNA5, Intel GPU D Series Default, AI Agent Skills",
+      "url": "https://www.phoronix.com/news/Linux-7.5-Feature-Preview",
+      "updated": "2026-12-17T01:58:21.000Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[32/N] Synchronize test files with upstream generalization changes",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6691",
+      "updated": "2026-12-17T11:52:07Z",
+      "score": 43
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Add the mayBeRedundant parameter to storeDShared",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/7252d4aa7824ddf24560e854f4a4b15580c3a28d",
+      "updated": "2026-12-17T07:08:39Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Fix XPU frexp losing the sign of -0.0",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6655",
+      "updated": "2026-12-17T11:50:20Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "`embedding_bag` max mode returns 0 instead of `-inf` on XPU",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6671",
+      "updated": "2026-12-17T11:28:51Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[SYCL free func] Migrate PhiloxDistributionFunctor to SYCL free function",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6377",
+      "updated": "2026-12-17T09:04:17Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Enable HiSparse on XPU ",
+      "url": "https://github.com/vllm-project/vllm/pull/68941",
+      "updated": "2026-12-17T20:10:41Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Perf][XPU] Expose per-token FP8 input quant key in XPU W8A8 kernel",
+      "url": "https://github.com/vllm-project/vllm/pull/70189",
+      "updated": "2026-12-17T10:04:40Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "TechPowerUp (Windows 驱动与硬件)",
+      "title": "Intel Releases Arc GPU Graphics Drivers 101.9263 Beta",
+      "url": "https://www.techpowerup.com/355882/intel-releases-arc-gpu-graphics-drivers-101-9263-beta",
+      "updated": "2026-12-17T16:13:27.000Z",
+      "score": 20
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "XPU 修复 frexp 与 embedding_bag 的数值正确性问题",
+        "refs": [
+          "s5",
+          "s6"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "vLLM 在 XPU 上启用 HiSparse 稀疏 MLA KV 卸载",
+        "refs": [
+          "s8"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "回退 softmax 半精度归约顺序修复",
+        "analysis": "回退了 #6495 引入的 softmax half_to_float 归约顺序改动，因为该改动导致回归（见 #6732）。测试文件已重构，手动重新应用了测试变更，将 float16 从 XPU 的 test_softmax 中排除。",
+        "impact": "XPU 上 softmax 的 float16 测试被排除，回归问题可能未完全解决。",
+        "brief": "回退 softmax 半精度归约顺序修复",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "Linux 7.5 将默认启用 Intel GPU D 系列",
+        "analysis": "Linux 7.5 将带来多项特性，包括 AMD RDNA5、Intel GPU D 系列默认启用以及 AI Agent 技能。这是内核开发预览，具体细节尚未公布。",
+        "impact": null,
+        "brief": "Linux 7.5 预览：Intel GPU D 系列默认启用",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "同步测试文件以匹配上游泛化改动",
+        "analysis": "上游 test/dynamo/test_cudagraphs.py 现在实例化 TestAotCudagraphsXPU，因此用上游文件替换本地完整副本。这是测试同步的一部分，属于上游泛化改动。",
+        "impact": null,
+        "brief": "同步测试文件以匹配上游泛化改动",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "为 storeDShared 添加 mayBeRedundant 参数",
+        "analysis": "triton-lang/triton#13201 为 TargetInfoBase::storeDShared 添加了 mayBeRedundant 参数。Intel 覆盖实现保持发出普通共享存储，与 AMD 一致，并更新了直方图。",
+        "impact": null,
+        "brief": "为 storeDShared 添加 mayBeRedundant 参数",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "修复 XPU frexp 丢失 -0.0 符号",
+        "analysis": "torch.frexp(-0.0) 在 XPU 上返回尾数 +0.0，而 CPU 和 CUDA 返回 -0.0。原因是 IGC 的 frexp 内建函数对零输入返回字面量 +0.0。修复了该问题。",
+        "impact": "XPU 上使用 frexp 的用户将获得与 CPU/CUDA 一致的 -0.0 符号。",
+        "brief": "修复 XPU frexp 丢失 -0.0 符号",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "修复 embedding_bag max 模式返回 0 而非 -inf",
+        "analysis": "max 模式前向内核将运行最大值初始化为 -inf，并将 value_max[0] == -inf 视为空袋。这导致两个 bug：真实最大值为 -inf 的袋返回 0 而非 -inf；向量化输出仅检查 lane 0。修复了这些问题。",
+        "impact": "XPU 上使用 embedding_bag max 模式的用户将获得正确结果。",
+        "brief": "修复 embedding_bag max 模式返回 0 而非 -inf",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "迁移 PhiloxDistributionFunctor 到 SYCL 自由函数",
+        "analysis": "将 PhiloxDistributionFunctor 迁移到 SYCL 自由函数 philox_distribution_kernel_impl，属于 SYCL 自由函数迁移的一部分。",
+        "impact": null,
+        "brief": "迁移 PhiloxDistributionFunctor 到 SYCL 自由函数",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "在 XPU 上启用 HiSparse 稀疏 MLA KV 卸载",
+        "analysis": "HiSparse 是 DeepSeek-V3.2 的稀疏 MLA KV 卸载功能，目前仅支持 CUDA 类设备。共享运行时通过 HiSparseBackend 与设备通信，XPU 需要后端类。此 PR 添加了 XPU 后端。",
+        "impact": "XPU 用户可以使用 HiSparse 进行稀疏 KV 卸载，提升 DeepSeek-V3.2 推理效率。",
+        "brief": "在 XPU 上启用 HiSparse 稀疏 MLA KV 卸载",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "XPU W8A8 内核暴露 per-token FP8 输入量化键",
+        "analysis": "XPUW8A8Fp8LinearKernel 自行量化输入且不报告 input_quant_key，导致模型无法传入已由融合生产者（如 SiLU*mul 或 RMSNorm 融合 FP8 量化）量化过的激活。此 PR 暴露该键。",
+        "impact": "XPU 上使用 W8A8 内核的模型可以避免重复量化，提升性能。",
+        "brief": "XPU W8A8 内核暴露 per-token FP8 输入量化键",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "Intel 发布 Arc GPU 图形驱动 101.9263 Beta",
+        "analysis": "Intel 发布了 Arc GPU 的新 Beta 驱动 101.9263，属于 Beta Feature Driver 轨道，与上周的 WHQL 驱动不同。此驱动不包含游戏优化，主要面向功能测试。",
+        "impact": "Arc GPU 用户可更新此 Beta 驱动以获取新功能，但可能不稳定。",
+        "brief": "Intel 发布 Arc GPU 图形驱动 101.9263 Beta",
+        "tier": "minor",
+        "changeType": "driver_update",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
