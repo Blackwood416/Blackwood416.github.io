@@ -20,13 +20,21 @@
     {
       "ref": "s3",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "ci : fix CI, do not use AMX and BF16 in the OpenVINO Windows job",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35151",
+      "updated": "2026-12-19T02:53:36Z",
+      "score": 43
+    },
+    {
+      "ref": "s4",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "[SYCL] support add() ut for f16_fp32 to fix the ut crash",
       "url": "https://github.com/ggml-org/llama.cpp/pull/34567",
       "updated": "2026-12-18T22:20:41Z",
       "score": 43
     },
     {
-      "ref": "s4",
+      "ref": "s5",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "[SYCL] add debug var GGML_SYCL_ENABLE_COMMU_FAST to disable commu_fast method in -sm tensor case",
       "url": "https://github.com/ggml-org/llama.cpp/pull/33609",
@@ -34,7 +42,7 @@
       "score": 43
     },
     {
-      "ref": "s5",
+      "ref": "s6",
       "source": "上游合入: intel/torch-xpu-ops",
       "title": "[bot] Require guilty PR in root cause for CI DISABLED issues",
       "url": "https://github.com/intel/torch-xpu-ops/pull/6743",
@@ -42,7 +50,7 @@
       "score": 39
     },
     {
-      "ref": "s6",
+      "ref": "s7",
       "source": "GitHub Release: huggingface/optimum-intel",
       "title": "v2.4.1",
       "url": "https://github.com/huggingface/optimum-intel/releases/tag/v2.4.1",
@@ -50,27 +58,19 @@
       "score": 33
     },
     {
-      "ref": "s7",
-      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
-      "title": "[AMD][CDNA4] Use 32 effective LDS banks for <=32-bit ops (#13292)",
-      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/20016b874e911b3ceaae826dc492e24b44f53dd6",
-      "updated": "2026-12-17T20:40:44Z",
-      "score": 25
-    },
-    {
       "ref": "s8",
       "source": "上游合入: intel/torch-xpu-ops",
-      "title": "Reduce: store a work-item's output_vec_size outputs as one vector",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6644",
-      "updated": "2026-12-18T07:49:31Z",
+      "title": "[Opt] Optimize foreach occupancy by lowering elements per work-item to 16",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/5877",
+      "updated": "2026-12-19T01:18:52Z",
       "score": 25
     },
     {
       "ref": "s9",
       "source": "上游合入: intel/torch-xpu-ops",
-      "title": "[xpu] Enable histogramdd tests in XPU test configuration",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6249",
-      "updated": "2026-12-18T07:38:58Z",
+      "title": "Reduce: store a work-item's output_vec_size outputs as one vector",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6644",
+      "updated": "2026-12-18T07:49:31Z",
       "score": 25
     },
     {
@@ -96,21 +96,13 @@
       "url": "https://github.com/ggml-org/llama.cpp/pull/34895",
       "updated": "2026-12-18T06:47:59Z",
       "score": 25
-    },
-    {
-      "ref": "s13",
-      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
-      "title": "[SYCL] Replace deprecated functions/forms with SYCL 2020 alternative",
-      "url": "https://github.com/ggml-org/llama.cpp/pull/34373",
-      "updated": "2026-12-18T08:20:16Z",
-      "score": 25
     }
   ],
   "output": {
     "overview": [
       {
         "status": "Merged",
-        "title": "torch-xpu-ops 同步上游测试并移除冗余包装，覆盖提升",
+        "title": "torch-xpu-ops 同步上游测试文件，覆盖大幅提升",
         "refs": [
           "s1",
           "s2"
@@ -118,7 +110,7 @@
       },
       {
         "status": "Merged",
-        "title": "llama.cpp SYCL 修复 fp16/fp32 add 崩溃并支持 bf16 GEMV",
+        "title": "llama.cpp 修复 OpenVINO Windows CI 崩溃并支持 bf16 GEMV",
         "refs": [
           "s3",
           "s11"
@@ -130,12 +122,12 @@
         "refs": [
           "s1"
         ],
-        "title": "同步上游测试文件并替换本地 XPU 版本",
-        "analysis": "将本地 dynamo/test_aot_autograd_cache_xpu.py 替换为上游通用版本，测试数量从 135 增至 273，覆盖更全面。属于测试同步，无功能改动。",
+        "title": "同步上游测试文件，覆盖提升",
+        "analysis": "将本地 dynamo 测试文件替换为上游通用版本，测试数量从 135 增至 273，覆盖更全面。属于测试同步，非功能修复。",
         "impact": null,
-        "brief": "同步上游测试，覆盖提升",
+        "brief": "测试覆盖提升，非功能修复",
         "tier": "minor",
-        "changeType": "sync",
+        "changeType": "test_fix",
         "isTrueFix": false,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": false,
@@ -145,8 +137,8 @@
         "refs": [
           "s2"
         ],
-        "title": "移除冗余的 quantization/core 测试包装",
-        "analysis": "上游 test_quantized_tensor.py 非设备通用，本地包装几乎全在 CPU 运行，与上游 CPU CI 重复，故移除。属于测试清理，减少冗余。",
+        "title": "移除冗余量化测试包装",
+        "analysis": "上游量化测试非设备通用，本地包装几乎全在 CPU 运行，与上游 CPU CI 重复，故移除。属于测试清理，不影响功能。",
         "impact": null,
         "brief": "移除冗余测试包装",
         "tier": "minor",
@@ -160,10 +152,25 @@
         "refs": [
           "s3"
         ],
-        "title": "修复 SYCL Add() 对 fp16/fp32 的崩溃",
-        "analysis": "llama.cpp SYCL 后端 Add() 缺少 fp16/fp32 支持导致 UT 崩溃，本次补充该情况，所有相关 UT 在 B60 上通过。",
-        "impact": "使用 SYCL 后端且依赖 fp16/fp32 Add 运算的用户",
-        "brief": "修复 Add() 崩溃",
+        "title": "修复 OpenVINO Windows CI 崩溃",
+        "analysis": "在 Xeon Platinum 8573C 上，测试因非法指令崩溃，原因是 AMX 和 BF16 指令不支持。通过禁用这些指令修复 CI。属于规避，根因未解决。",
+        "impact": "OpenVINO Windows CI 用户",
+        "brief": "禁用 AMX/BF16 修复 CI 崩溃",
+        "tier": "minor",
+        "changeType": "workaround",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "SYCL 支持 fp16/fp32 的 add 操作",
+        "analysis": "修复 add() 在 fp16/fp32 下缺失的用例，解决 UT 崩溃。所有相关测试在 B60 上通过。",
+        "impact": "使用 SYCL 后端的 llama.cpp 用户",
+        "brief": "修复 add 操作崩溃",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -173,29 +180,14 @@
       },
       {
         "refs": [
-          "s4"
-        ],
-        "title": "新增调试变量禁用 commu_fast 方法",
-        "analysis": "PR #30956 实现的通信快速方法在 -sm tensor 多 GPU 场景下可能导致挂起或 Level Zero 错误，本次新增 GGML_SYCL_ENABLE_COMMU_FAST 调试变量以禁用该方法。属于规避措施，根因未解决。",
-        "impact": "使用 -sm tensor 多 GPU 且遇到挂起问题的用户可设置该变量规避",
-        "brief": "提供禁用 commu_fast 的调试开关",
-        "tier": "major",
-        "changeType": "workaround",
-        "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
-        "threadId": null
-      },
-      {
-        "refs": [
           "s5"
         ],
-        "title": "CI 禁用问题需记录肇事 PR",
-        "analysis": "要求机器人修复根因阶段为所有 CI 禁用问题找到并记录导致 UT 失败的 PR，且需由 AI 助手撰写。属于流程改进，加强问题追踪。",
-        "impact": null,
-        "brief": "CI 禁用问题需记录肇事 PR",
+        "title": "新增调试变量禁用通信快速方法",
+        "analysis": "为 -sm tensor 多 GPU 场景添加 GGML_SYCL_ENABLE_COMMU_FAST 调试变量，用于禁用可能导致挂起或错误的通信快速方法。属于规避，根因未解决。",
+        "impact": "使用 -sm tensor 多 GPU 的用户",
+        "brief": "提供调试变量规避通信问题",
         "tier": "minor",
-        "changeType": "ci",
+        "changeType": "workaround",
         "isTrueFix": false,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": false,
@@ -205,10 +197,25 @@
         "refs": [
           "s6"
         ],
-        "title": "optimum-intel 发布 v2.4.1 修复导出问题",
-        "analysis": "修复 SAM 校准的检测数据集版本固定、Mamba/FalconMamba 导出兼容 openvino>=2026.5，并固定 torch<2.16。属于维护性发布。",
-        "impact": "使用 optimum-intel 导出 Mamba/FalconMamba 或 SAM 校准的用户",
-        "brief": "修复导出兼容性问题",
+        "title": "要求 CI 禁用问题记录根因 PR",
+        "analysis": "机器人修复根因阶段需找到并记录导致 UT 失败的 PR，用于所有 CI 禁用问题。属于流程改进。",
+        "impact": null,
+        "brief": "改进 CI 问题根因追踪",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "optimum-intel 发布 v2.4.1",
+        "analysis": "修复 SAM 校准的依赖版本、Mamba/FalconMamba 导出兼容性，并固定 torch<2.16。",
+        "impact": "使用 optimum-intel 的用户",
+        "brief": "修复导出兼容性",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -218,72 +225,57 @@
       },
       {
         "refs": [
-          "s7"
-        ],
-        "title": "AMD CDNA4 使用 32 有效 LDS 银行",
-        "analysis": "在 AMD CDNA4 (gfx950) 上，LDS 对宽指令提供 64 银行，但窄指令（<=32位）应使用 32 有效银行以优化性能。该提交调整了 LDS 银行配置。",
-        "impact": "使用 AMD CDNA4 且依赖窄 LDS 指令的性能敏感用户",
-        "brief": "优化 CDNA4 LDS 银行配置",
-        "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
-        "threadId": null
-      },
-      {
-        "refs": [
           "s8"
         ],
-        "title": "Reduce 操作合并输出向量存储",
-        "analysis": "非最内维归约时，每个工作项拥有连续输出但分别标量存储，导致 1/2 字节输出部分写 dword。现改为将输出合并为一个向量存储，提升效率。",
-        "impact": "使用 torch-xpu-ops 进行非最内维归约且输出为 1/2 字节的用户",
-        "brief": "优化 Reduce 输出存储",
+        "title": "优化 foreach 占用率",
+        "analysis": "将每个工作项的元素数从 128 降至 16，提高小张量列表的占用率，提升性能。",
+        "impact": "使用 multi_tensor_apply 的用户",
+        "brief": "提升小张量性能",
         "tier": "major",
         "changeType": "feature",
-        "isTrueFix": false,
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s9"
         ],
-        "title": "启用 histogramdd 测试",
-        "analysis": "依赖上游 PyTorch PR #205645 合并，在 XPU 测试配置中启用 histogramdd 单元测试，覆盖 ops 和 meta 测试。属于测试启用。",
-        "impact": null,
-        "brief": "启用 histogramdd 测试",
-        "tier": "minor",
-        "changeType": "test_fix",
-        "isTrueFix": false,
+        "title": "Reduce 优化向量存储",
+        "analysis": "将非最内维归约的输出向量合并存储，避免部分写入，提升性能。",
+        "impact": "使用非最内维归约的用户",
+        "brief": "优化归约存储性能",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s10"
         ],
-        "title": "XPU 上 MXFP8 残差 SP 的 AG+GEMM 重叠",
-        "analysis": "在残差序列并行下，MXFP8 检查点仍使用未融合的 all_gather+linear 路径，本次添加 AG+GEMM 重叠以提升性能，作为 #70557 的后续。",
-        "impact": "使用 Intel Qwen3.8-27B MXFP8 且启用残差 SP 的 vLLM 用户",
-        "brief": "MXFP8 残差 SP 性能优化",
+        "title": "XPU 支持 MXFP8 AG+GEMM 重叠",
+        "analysis": "为残差 SP 下的 MXFP8 检查点添加 all_gather 与 GEMM 重叠，提升性能。",
+        "impact": "使用 MXFP8 的 vLLM XPU 用户",
+        "brief": "提升 MXFP8 性能",
         "tier": "major",
         "changeType": "feature",
-        "isTrueFix": false,
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s11"
         ],
-        "title": "SYCL GEMV 支持 bf16 和转置张量",
-        "analysis": "为 GEMV 添加 bf16 支持，并支持 fp16/bf16 的转置张量，修复 issue #34322。所有相关 UT 通过。",
-        "impact": "使用 SYCL 后端且依赖 bf16 GEMV 或转置张量的用户",
-        "brief": "GEMV 支持 bf16 和转置",
+        "title": "SYCL 支持 bf16 GEMV 和置换张量",
+        "analysis": "为 GEMV 添加 bf16 支持，并支持 fp16/bf16 的置换张量，修复相关问题。",
+        "impact": "使用 SYCL 后端的 llama.cpp 用户",
+        "brief": "支持 bf16 GEMV",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
@@ -296,26 +288,11 @@
           "s12"
         ],
         "title": "AOT 构建排除无 Xe2 dpas 的 XMX 内核",
-        "analysis": "针对无 16 位 dpas 的 GPU（如 mtl-u）的 AOT 构建在 ocloc 上失败，本次用 GGML_SYCL_XMX_AOT_SG 保护 GGML_SYCL_MMVQ_HAS_XMX，与 fattn-dpas.cpp 一致。",
-        "impact": "使用无 Xe2 dpas GPU 且进行 AOT 构建的用户",
-        "brief": "修复 AOT 构建失败",
-        "tier": "major",
-        "changeType": "bugfix",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s13"
-        ],
-        "title": "SYCL 2020 替代废弃函数",
-        "analysis": "根据 issue #34370，将废弃的 SYCL 函数或形式替换为 SYCL 2020 标准形式，涉及两个命令。属于代码现代化。",
-        "impact": null,
-        "brief": "替换废弃 SYCL 函数",
+        "analysis": "在无 16 位 dpas 的 GPU 上，AOT 构建因 XMX 内核失败，通过条件编译排除。属于规避，根因未解决。",
+        "impact": "使用 AOT 构建的用户",
+        "brief": "规避 AOT 构建失败",
         "tier": "minor",
-        "changeType": "feature",
+        "changeType": "workaround",
         "isTrueFix": false,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": false,
