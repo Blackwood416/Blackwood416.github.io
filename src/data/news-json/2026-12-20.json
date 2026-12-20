@@ -35,30 +35,14 @@
     },
     {
       "ref": "s5",
-      "source": "上游合入: intel/torch-xpu-ops",
-      "title": "[xpu] Enable histogramdd tests in XPU test configuration",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6249",
-      "updated": "2026-12-18T07:38:58Z",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl : add pragma to suppress compiler warning",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35186",
+      "updated": "2026-12-20T01:31:53Z",
       "score": 25
     },
     {
       "ref": "s6",
-      "source": "上游合入: intel/torch-xpu-ops",
-      "title": "Use 64-bit grid-stride indices in distribution kernels",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6739",
-      "updated": "2026-12-18T07:02:40Z",
-      "score": 25
-    },
-    {
-      "ref": "s7",
-      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
-      "title": "[SYCL] Replace deprecated functions/forms with SYCL 2020 alternative",
-      "url": "https://github.com/ggml-org/llama.cpp/pull/34373",
-      "updated": "2026-12-18T08:20:16Z",
-      "score": 25
-    },
-    {
-      "ref": "s8",
       "source": "Guru3D (Windows 驱动与硬件)",
       "title": "Download Intel ethernet network adapter driver package 31.3",
       "url": "https://www.guru3d.com/download/intel-network-installation-software/",
@@ -66,7 +50,7 @@
       "score": 20
     },
     {
-      "ref": "s9",
+      "ref": "s7",
       "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
       "title": "My screen randomly freezes but my pc keeps running",
       "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1683",
@@ -82,13 +66,6 @@
         "refs": [
           "s1"
         ]
-      },
-      {
-        "status": "Merged",
-        "title": "torch-xpu-ops 修复大张量随机数设备丢失",
-        "refs": [
-          "s6"
-        ]
       }
     ],
     "items": [
@@ -96,9 +73,9 @@
         "refs": [
           "s1"
         ],
-        "title": "修复 MiniMax-M2 等四模型 XPU 精度问题",
-        "analysis": "在 8 卡 Arc Pro B70 上运行 P1 精度测试时，四个模型在 sglang 内部失败，而非内存或配置问题。修复包括 MiniMax-M2 的 qk-norm、Llama-4 视觉检测、LTX-2 vocoder 和 diffusers 视频任务类型，其中三个修复限定于 XPU。",
-        "impact": "使用 SGLang 在 Intel XPU 上运行这些模型的用户将获得正确结果。",
+        "title": "修复四模型 XPU 精度问题",
+        "analysis": "在 8 卡 Intel Arc Pro B70 上运行 P1 精度测试时，四个模型在 SGLang 中失败，而非内存或配置问题。修复包括 MiniMax-M2 的 qk-norm、Llama-4 视觉检测、LTX-2 vocoder 和 diffusers 视频任务类型，其中三个修复限定于 XPU。",
+        "impact": "使用这些模型的 XPU 用户将获得正确性提升。",
         "brief": "修复四模型 XPU 精度问题",
         "tier": "major",
         "changeType": "bugfix",
@@ -111,10 +88,10 @@
         "refs": [
           "s2"
         ],
-        "title": "基准监控目录审查后续修复",
-        "analysis": "此提交是 #8850 的后续，处理合并前未解决的审查意见。主要改动是拒绝 `version: true`，因为 Python 中 `True == 1`，可能导致配置错误。",
+        "title": "基准监控目录审查后续",
+        "analysis": "针对 #8850 的审查意见进行后续修复，包括拒绝 `version: true` 等，因为 Python 中 `True == 1` 可能导致误判。",
         "impact": null,
-        "brief": "基准监控目录审查修复",
+        "brief": "基准监控目录审查后续",
         "tier": "minor",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -127,9 +104,9 @@
           "s3"
         ],
         "title": "移除废弃的 IntelGPUError 别名",
-        "analysis": "移除了 `triton.runtime.errors.IntelGPUError` 别名，因为 PyTorch 固定版本已从 `triton.backends.intel.errors` 导入，此别名不再需要。",
+        "analysis": "移除了 `triton.runtime.errors.IntelGPUError` 别名，因为 PyTorch 已从 `triton.backends.intel.errors` 导入，此别名不再需要。",
         "impact": null,
-        "brief": "移除废弃错误别名",
+        "brief": "移除废弃的 IntelGPUError 别名",
         "tier": "minor",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -141,42 +118,42 @@
         "refs": [
           "s4"
         ],
-        "title": "Xe-Forge 自动查找内核仓库",
-        "analysis": "Xe-Forge 的代理现在可以在未指定 `--kernel-repos` 时自动查找并克隆内核仓库，简化了使用流程。",
+        "title": "Xe-Forge 自动克隆内核仓库",
+        "analysis": "Xe-Forge 的代理现在能在未指定 `--kernel-repos` 时自动查找并克隆内核仓库，并添加了测试。",
         "impact": null,
         "brief": "Xe-Forge 自动克隆内核仓库",
         "tier": "minor",
         "changeType": "feature",
-        "isTrueFix": false,
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s5"
         ],
-        "title": "启用 histogramdd 测试",
-        "analysis": "在 XPU 测试配置中启用了 `histogramdd` 单元测试，依赖上游 PyTorch 的合并。",
+        "title": "SYCL 抑制弃用警告",
+        "analysis": "为 clang 添加 pragma 以抑制旧版三参数 `parallel_for` 的弃用警告，该警告在 IntelLLVM 下出现。",
         "impact": null,
-        "brief": "启用 histogramdd 测试",
+        "brief": "SYCL 抑制弃用警告",
         "tier": "minor",
-        "changeType": "test_fix",
-        "isTrueFix": false,
+        "changeType": "bugfix",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s6"
         ],
-        "title": "分布内核改用 64 位网格步长索引",
-        "analysis": "`random_` 等分布内核在元素数接近 2^31 时触发 `UR_RESULT_ERROR_DEVICE_LOST`，因为 32 位索引子迭代器溢出。改用 64 位网格步长索引修复此问题。",
-        "impact": "使用 torch-xpu-ops 生成接近 2^31 元素随机数的用户将不再遇到设备丢失错误。",
-        "brief": "修复大张量随机数设备丢失",
+        "title": "Intel 以太网驱动 31.3 发布",
+        "analysis": "Intel 发布了以太网网络适配器驱动包 31.3，支持 Windows 10 和 Windows 11。",
+        "impact": "使用 Intel 以太网适配器的 Windows 用户可更新驱动。",
+        "brief": "Intel 以太网驱动 31.3 发布",
         "tier": "major",
-        "changeType": "bugfix",
+        "changeType": "driver_update",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -186,38 +163,8 @@
         "refs": [
           "s7"
         ],
-        "title": "SYCL 代码迁移至 2020 标准",
-        "analysis": "llama.cpp 的 SYCL 后端替换了废弃的 SYCL 函数和形式，以符合 SYCL 2020 标准，解决功能请求 #34370。",
-        "impact": null,
-        "brief": "SYCL 代码迁移至 2020 标准",
-        "tier": "minor",
-        "changeType": "feature",
-        "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s8"
-        ],
-        "title": "Intel 以太网驱动 31.3 发布",
-        "analysis": "Intel 发布了以太网网络适配器驱动包 31.3，支持 Windows 10 和 11。",
-        "impact": null,
-        "brief": "Intel 以太网驱动 31.3 发布",
-        "tier": "minor",
-        "changeType": "driver_update",
-        "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s9"
-        ],
-        "title": "屏幕随机冻结但主机运行",
-        "analysis": "报告者称使用 Intel Core i3-10100F 时屏幕随机冻结但主机仍在运行，已使用最新驱动。报告者认为可能是驱动问题，但未确认根因。",
+        "title": "屏幕随机冻结问题报告",
+        "analysis": "用户报告在 Intel Core i3-10100F 上屏幕随机冻结但主机仍在运行，已使用最新驱动。报告者认为可能是驱动或硬件问题，但未确认根因。",
         "impact": null,
         "brief": "屏幕随机冻结问题报告",
         "tier": "minor",
