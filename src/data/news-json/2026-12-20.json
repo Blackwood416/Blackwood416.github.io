@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-20",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Fix] [XPU] models: Fix MiniMax-M2 qk-norm, Llama-4 vision detection, LTX-2 vocoder and diffusers video task type",
+      "url": "https://github.com/sgl-project/sglang/pull/56300",
+      "updated": "2026-12-19T22:29:32Z",
+      "score": 39
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[benchmark_monitor] Catalog review follow-ups from #8850 (#8917)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/f934dfd4ba9719d9e28b2e71740f53d3aeee92bb",
+      "updated": "2026-12-19T20:38:28Z",
+      "score": 25
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "Remove deprecated `triton.runtime.errors.IntelGPUError` alias (#9352)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/1d1b26ee20cb5023e6128be1768b245e66119d30",
+      "updated": "2026-12-19T07:11:34Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "IntelLabs/Xe-Forge (Commit/Patch)",
+      "title": "Kernel repos: agents find and clone them when --kernel-repos isn't given (#89)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/3c3be7358aff09ab68a4609ec0933df740d29351",
+      "updated": "2026-12-19T20:55:26Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[xpu] Enable histogramdd tests in XPU test configuration",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6249",
+      "updated": "2026-12-18T07:38:58Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Use 64-bit grid-stride indices in distribution kernels",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6739",
+      "updated": "2026-12-18T07:02:40Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "[SYCL] Replace deprecated functions/forms with SYCL 2020 alternative",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34373",
+      "updated": "2026-12-18T08:20:16Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "Guru3D (Windows 驱动与硬件)",
+      "title": "Download Intel ethernet network adapter driver package 31.3",
+      "url": "https://www.guru3d.com/download/intel-network-installation-software/",
+      "updated": "2026-12-19T08:26:00.000Z",
+      "score": 20
+    },
+    {
+      "ref": "s9",
+      "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
+      "title": "My screen randomly freezes but my pc keeps running",
+      "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1683",
+      "updated": "2026-12-19T11:25:11Z",
+      "score": 18
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "SGLang 修复四模型 XPU 精度问题",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "torch-xpu-ops 修复大张量随机数设备丢失",
+        "refs": [
+          "s6"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "修复 MiniMax-M2 等四模型 XPU 精度问题",
+        "analysis": "在 8 卡 Arc Pro B70 上运行 P1 精度测试时，四个模型在 sglang 内部失败，而非内存或配置问题。修复包括 MiniMax-M2 的 qk-norm、Llama-4 视觉检测、LTX-2 vocoder 和 diffusers 视频任务类型，其中三个修复限定于 XPU。",
+        "impact": "使用 SGLang 在 Intel XPU 上运行这些模型的用户将获得正确结果。",
+        "brief": "修复四模型 XPU 精度问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "基准监控目录审查后续修复",
+        "analysis": "此提交是 #8850 的后续，处理合并前未解决的审查意见。主要改动是拒绝 `version: true`，因为 Python 中 `True == 1`，可能导致配置错误。",
+        "impact": null,
+        "brief": "基准监控目录审查修复",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "移除废弃的 IntelGPUError 别名",
+        "analysis": "移除了 `triton.runtime.errors.IntelGPUError` 别名，因为 PyTorch 固定版本已从 `triton.backends.intel.errors` 导入，此别名不再需要。",
+        "impact": null,
+        "brief": "移除废弃错误别名",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "Xe-Forge 自动查找内核仓库",
+        "analysis": "Xe-Forge 的代理现在可以在未指定 `--kernel-repos` 时自动查找并克隆内核仓库，简化了使用流程。",
+        "impact": null,
+        "brief": "Xe-Forge 自动克隆内核仓库",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "启用 histogramdd 测试",
+        "analysis": "在 XPU 测试配置中启用了 `histogramdd` 单元测试，依赖上游 PyTorch 的合并。",
+        "impact": null,
+        "brief": "启用 histogramdd 测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "分布内核改用 64 位网格步长索引",
+        "analysis": "`random_` 等分布内核在元素数接近 2^31 时触发 `UR_RESULT_ERROR_DEVICE_LOST`，因为 32 位索引子迭代器溢出。改用 64 位网格步长索引修复此问题。",
+        "impact": "使用 torch-xpu-ops 生成接近 2^31 元素随机数的用户将不再遇到设备丢失错误。",
+        "brief": "修复大张量随机数设备丢失",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "SYCL 代码迁移至 2020 标准",
+        "analysis": "llama.cpp 的 SYCL 后端替换了废弃的 SYCL 函数和形式，以符合 SYCL 2020 标准，解决功能请求 #34370。",
+        "impact": null,
+        "brief": "SYCL 代码迁移至 2020 标准",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "Intel 以太网驱动 31.3 发布",
+        "analysis": "Intel 发布了以太网网络适配器驱动包 31.3，支持 Windows 10 和 11。",
+        "impact": null,
+        "brief": "Intel 以太网驱动 31.3 发布",
+        "tier": "minor",
+        "changeType": "driver_update",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "屏幕随机冻结但主机运行",
+        "analysis": "报告者称使用 Intel Core i3-10100F 时屏幕随机冻结但主机仍在运行，已使用最新驱动。报告者认为可能是驱动问题，但未确认根因。",
+        "impact": null,
+        "brief": "屏幕随机冻结问题报告",
+        "tier": "minor",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
