@@ -3,6 +3,14 @@
   "sources": [
     {
       "ref": "s1",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Feat] [Intel] monokernel: --enable-xpu-monokernel, the Intel XPU backend of the monokernel binding",
+      "url": "https://github.com/sgl-project/sglang/pull/49165",
+      "updated": "2026-12-21T01:06:41Z",
+      "score": 45
+    },
+    {
+      "ref": "s2",
       "source": "GitHub Release: MistVVK/XeStrata",
       "title": "XeStrata xe0.2.23-4",
       "url": "https://github.com/MistVVK/XeStrata/releases/tag/xe0.2.23-4",
@@ -10,7 +18,23 @@
       "score": 30
     },
     {
-      "ref": "s2",
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Benchmarks] Record failing configs in the JUnit report (#9355)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/7091df38c4c4ac78562343514bb751f7161fa248",
+      "updated": "2026-12-21T02:44:45Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Note the timing caveat of the benchmark cache flush (#9354)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/2fc8489f9db9cb8630d6788efeeaa8392c0d61a6",
+      "updated": "2026-12-21T02:24:00Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "[Intel] Fix OptimizeReductionLocality and make it a per-kernel option (#9337)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/e32fc559e79ea613f76b5972710689d0243f4378",
@@ -18,7 +42,7 @@
       "score": 25
     },
     {
-      "ref": "s3",
+      "ref": "s6",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "[MaterializeBlockPointer] Check a runtime stride's pitch for block IO loads (#9181)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/841fbd3c4b1178551ce3510ec7148e3e86808e14",
@@ -26,7 +50,7 @@
       "score": 25
     },
     {
-      "ref": "s4",
+      "ref": "s7",
       "source": "MistVVK/XeStrata (Commit/Patch)",
       "title": "NOTICE に ernie-5.5・quantscope・MIT 併記・oneDNN 主体を反映する",
       "url": "https://github.com/MistVVK/XeStrata/commit/f51787bf2bcc471b2243c441a2d34e35ba5e313b",
@@ -34,7 +58,7 @@
       "score": 25
     },
     {
-      "ref": "s5",
+      "ref": "s8",
       "source": "MistVVK/XeStrata (Commit/Patch)",
       "title": "GPU ランタイム・P2P 転送と SYCL カーネル群をマルチ GPU・高速化向けに拡張",
       "url": "https://github.com/MistVVK/XeStrata/commit/2ac70439fce9aeaf911fc4f87bf7d5e9240208bf",
@@ -42,7 +66,15 @@
       "score": 25
     },
     {
-      "ref": "s6",
+      "ref": "s9",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[XCCL] Fix PREMUL_SUM factor race against collective stream in ProcessGroupXCCL",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6677",
+      "updated": "2026-12-21T01:34:22Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
       "source": "上游合入: vLLM (upstream XPU)",
       "title": "[XPU][EC] Enable host memory pinning on XPU",
       "url": "https://github.com/vllm-project/vllm/pull/74931",
@@ -50,7 +82,15 @@
       "score": 25
     },
     {
-      "ref": "s7",
+      "ref": "s11",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[MoE] Add XpuFusedMoe.apply(finalize=False) to return the unreduced output",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/789",
+      "updated": "2026-12-21T05:14:54Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
       "source": "上游合入: SGLang (XPU)",
       "title": "[Fix] xpu: Complete the XPU prefill graph runner stub for DFly",
       "url": "https://github.com/sgl-project/sglang/pull/59963",
@@ -58,7 +98,7 @@
       "score": 25
     },
     {
-      "ref": "s8",
+      "ref": "s13",
       "source": "上游合入: SGLang (XPU)",
       "title": "[Feat] [XPU] attention: Support topk > 1 speculative decoding with paged KV and XPU graphs on intel_xpu",
       "url": "https://github.com/sgl-project/sglang/pull/52498",
@@ -66,7 +106,7 @@
       "score": 25
     },
     {
-      "ref": "s9",
+      "ref": "s14",
       "source": "上游合入: SGLang (XPU)",
       "title": "[Fix] [XPU] moe: Send FP8 MoE layers with an alpha-free SwiGLU clamp to Triton",
       "url": "https://github.com/sgl-project/sglang/pull/58375",
@@ -74,7 +114,7 @@
       "score": 25
     },
     {
-      "ref": "s10",
+      "ref": "s15",
       "source": "MistVVK/XeStrata (Commit/Patch)",
       "title": "非 segmented グラフ実行中の非同期 QSA KV prefetch によるデッドロックを修正",
       "url": "https://github.com/MistVVK/XeStrata/commit/8fc72cc51b01231cdae0c8ae1bb81774c6835237",
@@ -82,7 +122,7 @@
       "score": 15
     },
     {
-      "ref": "s11",
+      "ref": "s16",
       "source": "MistVVK/XeStrata (Commit/Patch)",
       "title": "rad_dflash2_runner の SPDX と変更通知を NOTICE に揃える",
       "url": "https://github.com/MistVVK/XeStrata/commit/d147c0a054a1561970a36658811172072c83dc7d",
@@ -90,7 +130,7 @@
       "score": 15
     },
     {
-      "ref": "s12",
+      "ref": "s17",
       "source": "MistVVK/XeStrata (Commit/Patch)",
       "title": "copy_edit の保守的な Apache-2.0 通知と NOTICE 記載を揃える",
       "url": "https://github.com/MistVVK/XeStrata/commit/0dffab0136bc9d3b9f18c5f0e391a1f5840f4360",
@@ -101,15 +141,15 @@
   "output": {
     "overview": [
       {
-        "status": "Released",
-        "title": "XeStrata 发布新版本，规避 IGC 2.27-2.30 的 GPU 代码误编译",
+        "status": "Merged",
+        "title": "SGLang XPU 新增 monokernel 后端，支持 Qwen3.5/3.6 MoE 解码",
         "refs": [
           "s1"
         ]
       },
       {
-        "status": "Merged",
-        "title": "Intel Triton 后端修复 OptimizeReductionLocality 并改为按内核选项",
+        "status": "Released",
+        "title": "XeStrata 发布 xe0.2.23-4，规避 IGC 2.27-2.30 编译错误",
         "refs": [
           "s2"
         ]
@@ -120,10 +160,25 @@
         "refs": [
           "s1"
         ],
-        "title": "XeStrata 发布规避 IGC 误编译的新版本",
-        "analysis": "XeStrata 发布 xe0.2.23-4，针对 Intel Arc B 系列、Lunar Lake 和 Panther Lake 在 Linux 上 IGC 2.27-2.30 的 GPU 代码误编译问题，自动关闭受影响的优化，代价是部分解码性能最多下降 10%。",
-        "impact": "使用 Ubuntu 26.04 或 Debian 13 且受 IGC 误编译影响的用户可升级到此版本以避免错误。",
-        "brief": "XeStrata 新版本规避 IGC 误编译，性能损失最多 10%",
+        "title": "新增 XPU monokernel 后端支持 MoE 解码",
+        "analysis": "为 sgl-kernel-xpu 添加 decode monokernel，针对 Qwen3.5/3.6 MoE（35B-A3B, block-FP8）在双 Xe2 GPU 上以 TP2 运行，每个解码层作为单个持久内核执行。",
+        "impact": "使用 Qwen3.5/3.6 MoE 的 XPU 用户可启用 --enable-xpu-monokernel 获得性能提升。",
+        "brief": "SGLang XPU 新增 monokernel 后端",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": "sglang-xpu-mtp"
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "XeStrata 发布 xe0.2.23-4 规避 IGC 编译错误",
+        "analysis": "针对 Intel Arc B 系列、Lunar Lake 和 Panther Lake 在 Linux 上 IGC 2.27-2.30 的错误编译问题，XeStrata 自动关闭受影响的优化，代价是短文本解码性能最多下降 10%。",
+        "impact": "使用受影响 GPU 和 IGC 版本的用户可升级 XeStrata 获得正确性保障。",
+        "brief": "XeStrata 规避 IGC 编译错误",
         "tier": "major",
         "changeType": "workaround",
         "isTrueFix": false,
@@ -133,29 +188,14 @@
       },
       {
         "refs": [
-          "s2"
-        ],
-        "title": "修复 OptimizeReductionLocality 并改为按内核选项",
-        "analysis": "Intel Triton 后端修复了 OptimizeReductionLocality 选项，该选项自上游适配后导致 tt.reshape 验证器失败。现在该选项改为按内核启用，修复了问题 #9305。",
-        "impact": "使用该选项的 Triton 内核开发者可受益，需更新后端版本。",
-        "brief": "修复 OptimizeReductionLocality 并改为按内核选项",
-        "tier": "major",
-        "changeType": "bugfix",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
           "s3"
         ],
-        "title": "检查块 IO 加载的运行时步幅 pitch",
-        "analysis": "MaterializeBlockPointer 中，当指针的行步幅为运行时值时，仅在 2D tl.multiple_of 提示下才生成 ttig.block_io，且未检查步幅的 pitch。此提交增加了对运行时步幅 pitch 的检查，确保块 IO 加载的正确性。",
-        "impact": "使用块指针加载且行步幅为运行时值的 Triton 内核可能受影响，需更新后端。",
-        "brief": "增加运行时步幅 pitch 检查，修复块 IO 加载",
-        "tier": "major",
-        "changeType": "bugfix",
+        "title": "JUnit 报告记录失败配置",
+        "analysis": "修复 triton-benchmarks 的 JUnit 报告生成，之前失败配置不会写入报告，现在会记录失败信息，便于 CI 消费。",
+        "impact": null,
+        "brief": "JUnit 报告记录失败配置",
+        "tier": "minor",
+        "changeType": "test_fix",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -163,61 +203,59 @@
       },
       {
         "refs": [
-          "s4",
-          "s11",
-          "s12"
+          "s4"
         ],
-        "title": "XeStrata 更新 NOTICE 与 SPDX 合规信息",
-        "analysis": "XeStrata 更新了 NOTICE 文件，补充了 Baidu ERNIE-5.5-Flash-Preview 和 quantscope 的引用，并明确了 oneDNN 补丁的 rebase/backport 主体。同时为 rad_dflash2_runner 和 copy_edit 添加了保守的 Apache-2.0 通知，与 NOTICE 保持一致。",
+        "title": "注明基准测试缓存刷新的时序影响",
+        "analysis": "在 XPUDriver.clear_cache 中添加注释，说明 zero_() 和 Triton 零填充内核可能使某些内核计时快约两倍，提醒基准测试结果需谨慎解读。",
         "impact": null,
-        "brief": "XeStrata 更新 NOTICE 与 SPDX 合规信息",
+        "brief": "注明缓存刷新时序影响",
         "tier": "minor",
-        "changeType": "sync",
-        "isTrueFix": false,
+        "changeType": "test_fix",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s5"
         ],
-        "title": "XeStrata 扩展多 GPU 与 P2P 支持",
-        "analysis": "XeStrata 扩展了 GPU 运行时、P2P 传输和 SYCL 内核（IQR、FlashAttn、KV 流、Verify 等），支持多 GPU 分割、张量并行执行，并适配三家 GPU 后端。",
-        "impact": "使用多 GPU 或 P2P 的用户可受益，需更新 XeStrata。",
-        "brief": "XeStrata 扩展多 GPU 与 P2P 支持",
+        "title": "修复 OptimizeReductionLocality 并改为按内核选项",
+        "analysis": "修复 -tritonintelgpu-optimize-reduction-locality 因上游 reshape 验证器适配导致的 tt.reshape 验证失败，并使其成为按内核可配置选项。",
+        "impact": "使用该优化选项的 Triton 内核可避免验证错误。",
+        "brief": "修复 OptimizeReductionLocality",
         "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": false,
+        "changeType": "bugfix",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s6"
         ],
-        "title": "vLLM 在 XPU 上启用主机内存固定",
-        "analysis": "vLLM 为 XPU 启用了 ECSharedRegion 的主机内存固定，使 ECCPUConnector 在 XPU 上使用固定 DMA，而不是静默回退到非固定 DMA。已在 Intel Arc Pro B60 上验证。",
-        "impact": "使用 vLLM 的 XPU 用户可受益，需更新 vLLM。",
-        "brief": "vLLM 在 XPU 上启用主机内存固定",
+        "title": "检查运行时步长的 pitch 以生成 block_io",
+        "analysis": "修复指针加载在运行时步长下未检查 pitch 就生成 ttig.block_io 的问题，现在会检查步长的 pitch 是否满足 block IO 要求。",
+        "impact": "使用运行时步长指针加载的 Triton 内核可避免错误生成 block_io。",
+        "brief": "检查运行时步长 pitch",
         "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": false,
+        "changeType": "bugfix",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s7"
         ],
-        "title": "SGLang 完成 XPU prefill 图运行器存根",
-        "analysis": "SGLang 为 DFly 完成了 XPU prefill 图运行器的存根，修复了合并 #51672 后 pr-test-xpu.yml 中 test_prefill_cuda_graph_runner_rejects_attention_chunk_size_under_full_g 测试失败的问题。",
-        "impact": "SGLang XPU 用户可受益，需更新 SGLang。",
-        "brief": "SGLang 完成 XPU prefill 图运行器存根",
-        "tier": "major",
-        "changeType": "bugfix",
+        "title": "更新 NOTICE 文件反映新增依赖",
+        "analysis": "更新 XeStrata 的 NOTICE 文件，补充 Baidu ERNIE-5.5-Flash-Preview 和 quantscope 的许可信息，并明确 oneDNN 补丁的 rebase/backport 主体。",
+        "impact": null,
+        "brief": "更新 NOTICE 文件",
+        "tier": "minor",
+        "changeType": "sync",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -227,25 +265,25 @@
         "refs": [
           "s8"
         ],
-        "title": "SGLang XPU 支持 topk>1 的投机解码",
-        "analysis": "SGLang 在 intel_xpu 注意力后端支持了 topk>1 的投机解码，此前树形投机解码仅在 page_size 1 和 eager 模式下运行。此改动支持 EAGLE、EAGLE3 和 NGRAM 的 topk>1 场景。",
-        "impact": "使用 SGLang 投机解码的 XPU 用户可受益，需更新 SGLang。",
-        "brief": "SGLang XPU 支持 topk>1 的投机解码",
+        "title": "扩展 GPU 运行时与 SYCL 内核支持多 GPU",
+        "analysis": "为 XeStrata 的 GPU 运行时和 SYCL 内核（IQR/FlashAttn/KV 流/Verify 等）添加多 GPU 分割、TP 执行和三家 GPU 后端支持，提升多 GPU 场景性能。",
+        "impact": "使用多 GPU 的用户可获得 TP 执行支持。",
+        "brief": "扩展多 GPU 支持",
         "tier": "major",
         "changeType": "feature",
-        "isTrueFix": false,
+        "isTrueFix": true,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
+        "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
           "s9"
         ],
-        "title": "SGLang 修复 FP8 MoE 的 SwiGLU clamp 传递",
-        "analysis": "SGLang 修复了 XPU 上 FP8 MoE 层的问题：当使用无 alpha 的 SwiGLU clamp 时，现在会正确传递给 Triton，避免 AssertionError。",
-        "impact": "使用 FP8 MoE 的 SGLang XPU 用户可受益，需更新 SGLang。",
-        "brief": "SGLang 修复 FP8 MoE 的 SwiGLU clamp 传递",
+        "title": "修复 XCCL PREMUL_SUM 因子与集合流的竞争",
+        "analysis": "修复 ProcessGroupXCCL 中 applyPreMulSumIfNeeded() 在异步操作时未使用流保护导致因子乘法与集合通信竞争的问题，现在会正确同步。",
+        "impact": "使用 XCCL 异步集合通信的用户可避免数据竞争。",
+        "brief": "修复 XCCL 因子竞争",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -257,12 +295,117 @@
         "refs": [
           "s10"
         ],
-        "title": "XeStrata 修复非分段图执行中的死锁",
-        "analysis": "XeStrata 修复了非分段图执行期间异步 QSA KV 预取导致的死锁问题。",
-        "impact": "使用 XeStrata 非分段图执行且启用 QSA KV 预取的用户可受益，需更新 XeStrata。",
-        "brief": "XeStrata 修复非分段图执行中的死锁",
+        "title": "XPU 启用主机内存固定",
+        "analysis": "为 vLLM 的 ECSharedRegion 启用 XPU 主机内存固定，使 ECCPUConnector 使用固定 DMA 而非回退到非固定 DMA，提升通信性能。",
+        "impact": "使用 vLLM XPU 和 EC 的用户可获得 DMA 性能提升。",
+        "brief": "XPU 启用主机内存固定",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "XpuFusedMoe 支持返回未归约输出",
+        "analysis": "为 XpuFusedMoe 添加 finalize=False 选项，返回专家分组 GEMM2 输出和行映射，供 MoE 后处理需要逐路由操作的模型（如 Muse Spark）使用。",
+        "impact": "使用此类 MoE 模型的用户可避免额外拷贝。",
+        "brief": "XpuFusedMoe 支持未归约输出",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "补全 XPU prefill 图运行器桩",
+        "analysis": "修复 SGLang XPU prefill 图运行器桩，使 test_xpu_graph_metadata.py 中的测试通过，属于测试修复。",
+        "impact": null,
+        "brief": "补全 XPU prefill 图桩",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "XPU 注意力支持 topk>1 推测解码",
+        "analysis": "为 intel_xpu 注意力后端添加对 topk>1 的树形推测解码支持，此前仅支持 page_size=1 和 eager 模式，现在支持 EAGLE/EAGLE3 和 NGRAM 的更高 topk。",
+        "impact": "使用 EAGLE/EAGLE3 或 NGRAM 且 topk>1 的 XPU 用户可受益。",
+        "brief": "XPU 支持 topk>1 推测解码",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "FP8 MoE 无 alpha 的 SwiGLU clamp 传给 Triton",
+        "analysis": "修复 sgl-kernel-xpu 的 FP8 MoE 在无 GPT-OSS alpha 时无法传递 SwiGLU clamp 的问题，现在支持 alpha-free 的 clamp。",
+        "impact": "使用 FP8 MoE 且无 alpha 的用户可避免断言错误。",
+        "brief": "FP8 MoE 支持无 alpha clamp",
         "tier": "major",
         "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "修复非分段图执行中的异步 KV 预取死锁",
+        "analysis": "修复 XeStrata 在非分段图执行期间异步 QSA KV 预取导致的死锁问题，属于 bug 修复。",
+        "impact": "使用非分段图执行和异步 KV 预取的用户可避免死锁。",
+        "brief": "修复异步 KV 预取死锁",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "对齐 rad_dflash2_runner 的 SPDX 与 NOTICE",
+        "analysis": "为 rad_dflash2_runner 文件添加保守的 Apache-2.0 许可证标识和通知，与 NOTICE 文件保持一致。",
+        "impact": null,
+        "brief": "对齐 SPDX 与 NOTICE",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "copy_edit 的许可证通知与 NOTICE 对齐",
+        "analysis": "为 copy_edit 文件添加保守的 Apache-2.0 通知，与 NOTICE 文件中的 YASAKANI/Apache-2.0 表示保持一致。",
+        "impact": null,
+        "brief": "对齐 copy_edit 许可证通知",
+        "tier": "minor",
+        "changeType": "sync",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
