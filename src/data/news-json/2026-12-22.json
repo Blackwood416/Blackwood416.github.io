@@ -19,6 +19,22 @@
     },
     {
       "ref": "s3",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[SYCL] regular upstream the latest sycl kernel (RoPE/KV cache fusion, MoE remap)",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/786",
+      "updated": "2026-12-22T05:21:56Z",
+      "score": 43
+    },
+    {
+      "ref": "s4",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][Bugfix] Fix FlashAttnMLA spec decoding by enabling uniform multi-token paged decode",
+      "url": "https://github.com/vllm-project/vllm/pull/73539",
+      "updated": "2026-12-22T01:34:49Z",
+      "score": 39
+    },
+    {
+      "ref": "s5",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "Skip newly failing BMG INT8 scaled matmul case (#9353)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/0d478c01065bef9a4ab50ce76f95bad27803ab3f",
@@ -26,7 +42,7 @@
       "score": 25
     },
     {
-      "ref": "s4",
+      "ref": "s6",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "[Testing] Check the assert text in the XPU abort tests and replace a pool worker that exits without a result (#9303)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/274a116197bb75fab0f8b716b6619ecaa4b18e49",
@@ -34,7 +50,7 @@
       "score": 25
     },
     {
-      "ref": "s5",
+      "ref": "s7",
       "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
       "title": "[Intel] Rebuild at large GRF from a 256 B spill (#9335)",
       "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/bb156acb85d55475c79f6ab19fa0d9406cd4a3a7",
@@ -42,23 +58,39 @@
       "score": 25
     },
     {
-      "ref": "s6",
-      "source": "上游合入: intel/torch-xpu-ops",
-      "title": "[XCCL] Skip ProcessGroupXCCLTest.test_nan_assert when fewer than 2 GPUs are visible",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6523",
-      "updated": "2026-12-21T14:23:01Z",
-      "score": 25
-    },
-    {
-      "ref": "s7",
-      "source": "上游合入: intel/torch-xpu-ops",
-      "title": "[bot] Automatically trigger bot review when PRs are ready",
-      "url": "https://github.com/intel/torch-xpu-ops/pull/6751",
-      "updated": "2026-12-21T09:04:26Z",
-      "score": 25
-    },
-    {
       "ref": "s8",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Intel&#039;s Open-Source Mesa Graphics Driver Code Enables FP8 For Nova Lake P / Xe35",
+      "url": "https://www.phoronix.com/news/Intel-Mesa-Xe35-FP8",
+      "updated": "2026-12-22T01:20:02.000Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[SYCL free func] Migrate WelfordNorm to SYCL free function",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6371",
+      "updated": "2026-12-22T06:34:33Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[SYCL free func] Migrate CatArrayBatchedCopy_vectorized to sycl free function",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6378",
+      "updated": "2026-12-22T06:04:32Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[sycl-free-function] Refactor LayerNormKernels by free function",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/5501",
+      "updated": "2026-12-22T05:59:07Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
       "source": "上游合入: vLLM (upstream XPU)",
       "title": "[XPU][Kernel] Add TorchInt4W4A16LinearKernel for --linear-backend=torch",
       "url": "https://github.com/vllm-project/vllm/pull/75111",
@@ -66,7 +98,15 @@
       "score": 25
     },
     {
-      "ref": "s9",
+      "ref": "s13",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[XE3P][Attn] Update XE3 16-bit chunk prefill kernels",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/779",
+      "updated": "2026-12-22T02:11:12Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
       "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
       "title": "[Star Citizen LIVE] Crash on startup (DX11): Failed to create hw shader PlanetVolumetricClouds@WeatherMapGenCS(RT0) — E_INVALIDARG on Intel Arc iGPU (Core Ultra 7 155H)",
       "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1686",
@@ -74,7 +114,7 @@
       "score": 18
     },
     {
-      "ref": "s10",
+      "ref": "s15",
       "source": "GitHub Release: oneapi-src/oneDNN",
       "title": "v3.15",
       "url": "https://github.com/uxlfoundation/oneDNN/releases/tag/v3.15",
@@ -86,29 +126,216 @@
     "overview": [
       {
         "status": "Merged",
-        "title": "vLLM XPU 新增 Torch INT4 W4A16 线性内核",
+        "title": "vLLM XPU 修复 FlashAttnMLA 投机解码低准确率问题",
         "refs": [
-          "s8"
+          "s4"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "vllm-xpu-kernels 同步上游 SYCL 内核，新增融合算子",
+        "refs": [
+          "s3"
         ]
       },
       {
         "status": "Released",
-        "title": "oneDNN v3.15 发布，优化 AVX10.2 与低精度性能",
+        "title": "oneDNN v3.15 发布，优化未来 Intel 处理器性能",
         "refs": [
-          "s10"
+          "s15"
         ]
       }
     ],
     "items": [
       {
         "refs": [
+          "s4"
+        ],
+        "title": "修复 FlashAttnMLA 投机解码低准确率",
+        "analysis": "在 XPU 上，FlashAttnMLA 投机解码因 query_len_support 仅支持单 token 导致准确率下降。通过启用 uniform multi-token paged decode 修复，使 deepseek-v2-lite-chat 的 gsm8k 准确率从 46.2% 提升至接近无投机水平。",
+        "impact": "使用 vLLM XPU 进行投机解码的用户，尤其是 deepseek 模型，将获得准确率提升。",
+        "brief": "修复 XPU 投机解码准确率问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "同步上游 SYCL 内核，新增融合算子",
+        "analysis": "vllm-xpu-kernels 同步了最新的 SYCL 内核，包括新增的 deepseek_fused_indexer_qk_rope_fp8_cache 和 mla_norm_rope_cache 融合算子，支持 GLM-5 和 HY V4 模型，仅限 Xe3 架构。",
+        "impact": "使用 vLLM XPU 且基于 Xe3 架构的用户可受益于新融合算子的性能提升。",
+        "brief": "新增融合算子，支持新模型",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "oneDNN v3.15 发布",
+        "analysis": "oneDNN v3.15 发布，针对未来 Intel Core Ultra 处理器（Nova Lake）优化了 f8 卷积和反卷积性能，并改进了 blocked 布局下 u8/s8 和 bf16 matmul 的性能。",
+        "impact": "使用 oneDNN 的深度学习框架和用户，在 Nova Lake 处理器上可获得性能提升。",
+        "brief": "优化未来处理器性能",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "跳过 BMG 上失败的 INT8 测试",
+        "analysis": "由于 IGC 2.42.6 的调度器问题，BMG 上 INT8 scaled matmul 和 Triton decode-attention 测试失败。暂时跳过这些测试，待 IGC 修复后重新启用。属于测试调整，根因未解决。",
+        "impact": null,
+        "brief": "跳过 BMG 失败测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "从 256B spill 重建大 GRF",
+        "analysis": "修复 #9190，将 grf_mode='default' 时重建大 GRF 的 spill 阈值从 1024B 调整为 256B，以更早触发重建，可能改善性能。",
+        "impact": "使用 Triton 且依赖 GRF 模式的用户可能获得性能改善。",
+        "brief": "调整 spill 阈值，改善性能",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
           "s8"
         ],
-        "title": "新增 Torch INT4 W4A16 线性内核",
-        "analysis": "为 XPU 添加 TorchInt4W4A16LinearKernel，使 --linear-backend=torch 能调用 PyTorch 原生 INT4 权重混合精度线性层，底层由 oneDNN 的 woq 原语支持。这填补了 XPU 上 INT4 权重量化推理的空白。",
-        "impact": "使用 vLLM 且选择 torch 线性后端的 XPU 用户可获得 INT4 权重量化支持。",
-        "brief": "XPU 支持 INT4 权重量化推理",
+        "title": "Mesa 驱动为 Nova Lake 启用 FP8",
+        "analysis": "Intel 开源 Mesa 驱动合入 FP8 支持，为 Nova Lake P / Xe35 图形 IP 做准备。",
+        "impact": "使用 Nova Lake 集显的 Linux 用户将获得 FP8 支持。",
+        "brief": "Mesa 驱动支持 FP8",
         "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "新增 TorchInt4W4A16LinearKernel",
+        "analysis": "为 vLLM XPU 添加 TorchInt4W4A16LinearKernel，使 --linear-backend=torch 能使用 PyTorch 原生 INT4 权重混合精度线性层，基于 oneDNN 的 woq 实现。",
+        "impact": "使用 vLLM XPU 且选择 torch 线性后端的用户可获得 INT4 支持。",
+        "brief": "支持 INT4 线性层",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "更新 XE3 16-bit chunk prefill 内核",
+        "analysis": "更新 XE3 16-bit chunk prefill 内核，是替换 #773 的三个 PR 之一，针对 XE3 架构优化注意力内核。",
+        "impact": "使用 XE3 架构的 vLLM XPU 用户可能获得性能提升。",
+        "brief": "优化 XE3 注意力内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "Star Citizen 在 Arc iGPU 上崩溃",
+        "analysis": "报告者称 Star Citizen 在 Intel Arc iGPU（Core Ultra 7 155H）上启动时崩溃，错误为创建硬件着色器失败（E_INVALIDARG）。报告者认为可能与驱动有关，但根因未确认。",
+        "impact": "使用 Arc iGPU 的 Star Citizen 玩家可能遇到崩溃。",
+        "brief": "Arc iGPU 上游戏崩溃",
+        "tier": "major",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "同步上游测试文件",
+        "analysis": "同步测试文件以适配上游泛化改动，但上游测试仅覆盖 numba.cuda，无 XPU 测试可切换。",
+        "impact": null,
+        "brief": "同步测试文件",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "修复 complex32 测试意外成功",
+        "analysis": "修复 test_python_ref_executor 中 complex32 的 _refs.mul/pow/true_divide 意外成功的问题，调整了预期失败的范围。",
+        "impact": null,
+        "brief": "修复测试预期",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "改进 abort 测试和池工作进程处理",
+        "analysis": "检查 XPU abort 测试中的断言文本，并替换未返回结果的池工作进程，以增强测试稳定性。",
+        "impact": null,
+        "brief": "改进测试稳定性",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "迁移 WelfordNorm 到 SYCL 自由函数",
+        "analysis": "将 WelfordNorm 内核迁移到 SYCL 自由函数，并更新启动点，属于代码现代化重构。",
+        "impact": null,
+        "brief": "迁移内核到自由函数",
+        "tier": "minor",
         "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
@@ -119,42 +346,12 @@
         "refs": [
           "s10"
         ],
-        "title": "oneDNN v3.15 发布",
-        "analysis": "发布 oneDNN v3.15，针对未来 Intel Core Ultra（Nova Lake）的 AVX10.2 优化了 f8 卷积与反卷积性能，并改进了 blocked 布局下 u8/s8 与 bf16 矩阵乘法的低精度权重性能。",
-        "impact": "使用 oneDNN 的深度学习框架（如 PyTorch、TensorFlow）在支持的硬件上可获得性能提升。",
-        "brief": "oneDNN 新版本优化低精度性能",
-        "tier": "major",
-        "changeType": "driver_update",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s3"
-        ],
-        "title": "跳过 BMG INT8 缩放矩阵乘失败用例",
-        "analysis": "由于 IGC 2.42.6 在 BMG 上导致 INT8 缩放矩阵乘和九个 Triton 解码注意力用例失败，暂时跳过这些测试。属于测试调整，根因未解决，需在 B60 上验证 IGC 调度器修复后重新启用。",
+        "title": "迁移 CatArrayBatchedCopy 到 SYCL 自由函数",
+        "analysis": "将 CatArrayBatchedCopy_vectorized 迁移到 SYCL 自由函数，属于代码现代化重构。",
         "impact": null,
-        "brief": "BMG 上暂时跳过失败用例",
+        "brief": "迁移内核到自由函数",
         "tier": "minor",
-        "changeType": "test_fix",
-        "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s5"
-        ],
-        "title": "大 GRF 重建从 256B 溢出开始",
-        "analysis": "修复 #9190，将 grf_mode='default' 时从 128 GRF 重建为大 GRF 的溢出阈值从 1024B 调整为 256B，以更早触发重建，可能改善性能。",
-        "impact": "使用 Triton 且依赖 GRF 模式调整的 XPU 用户可能获得性能改善。",
-        "brief": "调整 GRF 重建溢出阈值",
-        "tier": "major",
-        "changeType": "bugfix",
+        "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -162,92 +359,17 @@
       },
       {
         "refs": [
-          "s2"
+          "s11"
         ],
-        "title": "修复 complex32 测试意外成功问题",
-        "analysis": "修复 #6409，由于上游 pytorch/pytorch#201841 改变了 complex32 的 test_python_ref_executor 预期失败列表，导致 _refs.mul/pow/true_divide 意外成功，本次调整了预期。",
+        "title": "重构 LayerNormKernels 为自由函数",
+        "analysis": "将 LayerNormKernels 重构为 SYCL 自由函数，并统一内核函数命名后缀为 _kernel_impl。",
         "impact": null,
-        "brief": "调整 complex32 测试预期",
+        "brief": "重构 LayerNorm 内核",
         "tier": "minor",
-        "changeType": "test_fix",
+        "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s1"
-        ],
-        "title": "同步测试文件与上游泛化",
-        "analysis": "同步测试文件以匹配上游泛化改动，由于上游 test_numba_integration.py 仅覆盖 numba.cuda，无 XPU 测试可切换，因此仅同步文件。",
-        "impact": null,
-        "brief": "同步测试文件至上游",
-        "tier": "minor",
-        "changeType": "sync",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s6"
-        ],
-        "title": "XCCL 测试在 GPU 不足时跳过",
-        "analysis": "修复 #6419，为 ProcessGroupXCCLTest.test_nan_assert 添加 @skip_if_lt_x_gpu(2) 装饰器，当可见 GPU 少于 2 时跳过测试，避免错误失败。",
-        "impact": null,
-        "brief": "XCCL 测试增加 GPU 数量检查",
-        "tier": "minor",
-        "changeType": "test_fix",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s4"
-        ],
-        "title": "改进 XPU 中止测试的断言检查",
-        "analysis": "改进 XPU 中止测试，检查断言文本并替换无结果退出的池工作进程，修复 #9283。",
-        "impact": null,
-        "brief": "改进中止测试稳定性",
-        "tier": "minor",
-        "changeType": "test_fix",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s7"
-        ],
-        "title": "自动触发 bot 审查",
-        "analysis": "当 PR 就绪时自动触发 torchxpubot 审查，减少 PR 噪音，外部贡献需维护者启动首次审查。",
-        "impact": null,
-        "brief": "PR 就绪自动触发审查",
-        "tier": "minor",
-        "changeType": "ci",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s9"
-        ],
-        "title": "Star Citizen 在 Arc iGPU 上启动崩溃",
-        "analysis": "报告者报告 Star Citizen 在 Intel Arc iGPU（Core Ultra 7 155H）上启动崩溃，DX11 创建硬件着色器失败，错误 E_INVALIDARG。报告者认为与驱动相关，但根因未确认。",
-        "impact": "使用 Intel Arc iGPU 运行 Star Citizen 的用户可能遇到启动崩溃。",
-        "brief": "Arc iGPU 上 Star Citizen 崩溃",
-        "tier": "major",
-        "changeType": "issue_report",
-        "isTrueFix": false,
-        "claimOwner": "reporter",
-        "rootCauseConfirmed": false,
         "threadId": null
       }
     ]
