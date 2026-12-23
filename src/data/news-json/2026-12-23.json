@@ -1,0 +1,393 @@
+{
+  "date": "2026-12-23",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "GitHub Release: intel/intel-xpu-backend-for-triton",
+      "title": "v3.9.1",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/releases/tag/v3.9.1",
+      "updated": "2026-12-22T10:45:50.000Z",
+      "score": 58
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[37/N] Synchronize test files with upstream generalization changes",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6760",
+      "updated": "2026-12-22T13:11:06Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "Make test_overlapping_kernels work as standalone test.",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6726",
+      "updated": "2026-12-22T09:22:43Z",
+      "score": 43
+    },
+    {
+      "ref": "s4",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[36/N] Synchronize test files with upstream generalization changes",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6758",
+      "updated": "2026-12-22T08:13:31Z",
+      "score": 43
+    },
+    {
+      "ref": "s5",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[Bot Fix] Add cross-model review loop with --review override",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6690",
+      "updated": "2026-12-22T07:25:36Z",
+      "score": 43
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Fix] [Intel] mamba: Restore XPU page sizing for no_buffer hybrids [Hotfix]",
+      "url": "https://github.com/sgl-project/sglang/pull/60408",
+      "updated": "2026-12-22T07:59:20Z",
+      "score": 39
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Add a `dot_b_load_one_k_step` option that loads DPAS B one K step at a time (#9362)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/f0292f4ddfbfb8786fb7878bceb91fdee161a125",
+      "updated": "2026-12-22T14:34:16Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Preserve loop-carried barriers between dot operand loads (#9351)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/bf205d85c289a2ffa6c659c7c91467f62f6bc450",
+      "updated": "2026-12-22T14:03:10Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[RemoveLayoutConversions] Do not carry a loop value twice after removing its in-loop convert (#9252)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/25c91eec2b3136068890a9d20746daf377c7416e",
+      "updated": "2026-12-22T11:29:28Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Hash the env vars of option-backed knobs for the autotune and warm-up caches (#9359)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/b5d404f14e8c21e2de3a8f127a80d32f5c186a17",
+      "updated": "2026-12-22T07:12:25Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[bot] Auto-enter eligible PRs on push and reopen",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6806",
+      "updated": "2026-12-22T03:56:19Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][KV Connector] Fix MooncakeStoreConnector on Intel XPU",
+      "url": "https://github.com/vllm-project/vllm/pull/62546",
+      "updated": "2026-12-22T07:24:59Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[XE3P][Attn] Update XE3 16-bit paged decode kernels",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/780",
+      "updated": "2026-12-22T12:21:30Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[Build] Upgrade oneDNN to v3.15",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/772",
+      "updated": "2026-12-22T07:34:13Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
+      "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
+      "title": "[Vulkan][Mesh Shader] IGC crashes (0xc0000005 / 0xc0000409 ICE) in vkCreateGraphicsPipelines when MeshEXT loads OpTypeBool from TaskPayloadWorkgroupEXT",
+      "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1688",
+      "updated": "2026-12-22T21:57:27Z",
+      "score": 18
+    },
+    {
+      "ref": "s16",
+      "source": "GitHub Release: intel/intel-graphics-compiler",
+      "title": "v2.44.6:  Scalarize vector PHIs with mixed undef/poison bases",
+      "url": "https://github.com/intel/intel-graphics-compiler/releases/tag/v2.44.6",
+      "updated": "2026-12-22T10:33:01.000Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Triton XPU 后端发布 v3.9.1，新增 CRI 架构支持",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "vllm-xpu-kernels 升级 oneDNN 至 v3.15",
+        "refs": [
+          "s14"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "新增 CRI 架构支持并扩展 grf_mode",
+        "analysis": "该版本为 Triton XPU 后端添加了 CRI 架构支持，并允许 grf_mode 设置为 '160'、'192' 和 '512'（其中 '160'/'192' 需要非 LTS 驱动）。其他架构现在会拒绝这些值。",
+        "impact": "使用 CRI 架构的开发者可以启用新的 grf_mode 配置，但需注意驱动版本要求。",
+        "brief": "Triton XPU 后端 v3.9.1 支持 CRI 架构",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "同步上游测试文件，测试覆盖增加",
+        "analysis": "将本地 test_linalg_xpu.py 替换为上游 test_linalg.py，测试数量从 1517 增至 2583，通过数从 1493 增至 1748。属于测试同步，不涉及功能变更。",
+        "impact": null,
+        "brief": "torch-xpu-ops 同步上游测试文件",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "使 test_overlapping_kernels 可独立运行",
+        "analysis": "该测试原本依赖 test_rn50_profiling.py 先运行以生成 trace，现在改为自行运行 rn50 工作负载生成所需 trace，从而可以独立执行。属于测试改进。",
+        "impact": null,
+        "brief": "test_overlapping_kernels 改为独立运行",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "移除 NVML 相关测试文件",
+        "analysis": "删除本地 test_cuda_nvml_based_avail_xpu.py，因为 NVML 是 NVIDIA 特有，上游对应测试在无 CUDA 时收集 0 个测试。属于测试清理。",
+        "impact": null,
+        "brief": "移除 NVML 相关测试文件",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "为 bot 修复添加跨模型审查循环",
+        "analysis": "@torchxpubot fix 原本使用单一模型编写并检查自己的补丁，现在引入第二个模型来捕获弱化测试、遗漏边界情况和偏离上游行为的问题。人工 PR 审查保持不变。属于流程改进。",
+        "impact": null,
+        "brief": "bot 修复增加跨模型审查",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "修复 Mamba 无缓冲混合场景的 XPU 页大小",
+        "analysis": "PR #48371 导致 XPU 上 Mamba 无缓冲混合场景的服务器启动失败，此修复恢复了正确的页大小设置。属于回归修复。",
+        "impact": "使用 SGLang XPU 且涉及 Mamba 无缓冲混合场景的用户。",
+        "brief": "修复 Mamba 无缓冲混合的 XPU 页大小",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "新增 DPAS B 按 K 步加载选项",
+        "analysis": "为 Triton XPU 后端添加 dot_b_load_one_k_step 选项，使 DPAS B 操作数可以一次加载一个 K 步，避免一次加载写入两个 DPAS 的寄存器。属于性能优化选项。",
+        "impact": "使用 Triton 编写涉及 DPAS B 操作数的内核的开发者可尝试启用该选项以优化寄存器使用。",
+        "brief": "Triton XPU 新增 DPAS B 按 K 步加载选项",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "保留 dot 操作数加载间的循环携带屏障",
+        "analysis": "修复 #9342，该问题由 #9162 引入，在 NVFP4 模型上导致错误。此补丁保留循环携带的屏障，确保 dot 操作数加载顺序正确。",
+        "impact": "使用 Triton XPU 且涉及 NVFP4 模型的用户。",
+        "brief": "修复循环携带屏障丢失问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "修复 RemoveLayoutConversions 重复携带循环值",
+        "analysis": "移除循环内 convert_layout 后，RemoveLayoutConversions 会错误地添加第二个循环槽，导致循环值被携带两次。此修复确保只携带一次。",
+        "impact": "使用 Triton XPU 且依赖 RemoveLayoutConversions 优化的用户。",
+        "brief": "修复 RemoveLayoutConversions 重复携带循环值",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "自动调优缓存键加入环境变量哈希",
+        "analysis": "修复 #9358，将影响 XPUOptions 的 11 个 knobs 的环境变量纳入编译缓存键，避免因环境变量变化导致缓存误用。",
+        "impact": "使用 Triton XPU 自动调优和预热缓存的开发者。",
+        "brief": "自动调优缓存键加入环境变量哈希",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "bot 自动进入符合条件的 PR",
+        "analysis": "当 PR 推送或重新打开时，如果没有审查标签，bot 会自动将其标记为可进入。属于流程自动化改进。",
+        "impact": null,
+        "brief": "bot 自动进入符合条件的 PR",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "修复 MooncakeStoreConnector 在 XPU 上的 CUDA 假设",
+        "analysis": "Mooncake 存储连接器中有两处 CUDA 假设：ReqMeta 注解使用 torch.cuda.Event，在 XPU 上会引发 TypeError；另一处假设也需调整。此修复使其兼容 XPU。",
+        "impact": "在 XPU 上使用 vLLM 且启用 Mooncake 存储连接器的用户。",
+        "brief": "修复 MooncakeStoreConnector 的 XPU 兼容性",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "更新 XE3 16 位分页解码内核",
+        "analysis": "这是替换 #773 的三个 PR 之一，更新 XE3 注意力内核的 16 位分页解码部分。三个 PR 按顺序合并，本 PR 为第二个。",
+        "impact": "使用 XE3 架构的 vLLM XPU 用户。",
+        "brief": "更新 XE3 16 位分页解码内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "升级 oneDNN 依赖至 v3.15",
+        "analysis": "将 vllm-xpu-kernels 的 oneDNN 依赖升级到 v3.15 发布标签，并设置 ONEDNN_GIT_TAG 为 v3.15。属于依赖更新。",
+        "impact": null,
+        "brief": "vllm-xpu-kernels 升级 oneDNN 至 v3.15",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "IGC 在 MeshEXT 加载 OpTypeBool 时崩溃",
+        "analysis": "报告者称在 vkCreateGraphicsPipelines 中，当 MeshEXT 从 TaskPayloadWorkgroupEXT 加载 OpTypeBool 时，IGC 崩溃（0xc0000005 / 0xc0000409 ICE）。报告者认为这是 IGC 的缺陷，但尚未确认根因。",
+        "impact": "使用 Vulkan Mesh Shader 且涉及 OpTypeBool 加载的开发者。",
+        "brief": "IGC 在 MeshEXT 加载 OpTypeBool 时崩溃",
+        "tier": "major",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "IGC v2.44.6 标量化混合 undef/poison 的向量 PHI",
+        "analysis": "该版本修复了 insertelement 链从包含 undef 和 poison 通道的常量向量开始时，向量 PHI 无法正确标量化的问题。现在会检查每个通道，确保可以拆分。",
+        "impact": "使用 IGC 编译相关着色器的开发者。",
+        "brief": "IGC v2.44.6 修复向量 PHI 标量化",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
