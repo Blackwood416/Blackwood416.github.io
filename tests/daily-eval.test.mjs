@@ -18,6 +18,7 @@ import {
 	classifySource,
 	extractDriverVersionKey,
 	isValuableNewRepo,
+	selectAtomReleaseEntries,
 } from '../scripts/daily-lib.mjs';
 
 const fixturePath = path.resolve('tests/fixtures/news-replay-sample.json');
@@ -212,7 +213,18 @@ pubDate: "2026-09-19T08:30:00.000Z"
 		expect(classifySource('上游合入: vLLM (upstream XPU)')).toEqual({ section: 'upstream', module: 'vLLM XPU' });
 		expect(classifySource('上游合入: intel/torch-xpu-ops')).toEqual({ section: 'downstream', module: 'torch-xpu-ops' });
 		expect(classifySource('MistVVK/XeStrata (Commit/Patch)')).toEqual({ section: 'downstream', module: 'XeStrata' });
-		expect(classifySource('GitHub Release: IntelLabs/Xe-Forge')).toEqual({ section: 'downstream', module: 'IntelLabs/Xe-Forge' });
+		expect(classifySource('GitHub Release: IntelLabs/Xe-Forge')).toEqual({ section: 'downstream', module: 'IntelLabs/X-Forge' });
+		expect(classifySource('GitHub Release: IntelLabs/X-Forge')).toEqual({ section: 'downstream', module: 'IntelLabs/X-Forge' });
+		expect(classifySource('orca-zhang/Strata-A770 (Commit/Patch)')).toEqual({ section: 'downstream', module: 'Strata-A770' });
+		expect(classifySource('上游合入: Strata (XPU/SYCL)')).toEqual({ section: 'upstream', module: 'Strata' });
+		expect(classifySource('GitHub Release: SergiioB/xe-serve')).toEqual({ section: 'downstream', module: 'xe-serve' });
+		expect(classifySource('GitHub Release: rizagp/inferzero')).toEqual({ section: 'downstream', module: 'inferzero' });
+		expect(classifySource('GitHub Release: ashhart/TensorFold')).toEqual({ section: 'downstream', module: 'TensorFold' });
+		expect(classifySource('GitHub Release: marfrit/arcint')).toEqual({ section: 'downstream', module: 'arcint' });
+		expect(classifySource('GitHub Release: intel/AI-Playground')).toEqual({ section: 'upstream', module: 'Intel AI Playground' });
+		expect(classifySource('GitHub Release: kvcache-ai/ktransformers')).toEqual({ section: 'upstream', module: 'KTransformers' });
+		expect(classifySource('GitHub Release: wildersa/ComfyUI-Intel-Arc-XPU')).toEqual({ section: 'upstream', module: 'ComfyUI XPU 生态' });
+		expect(classifySource('GitHub Release: KanenasInGreece/a770-builder')).toEqual({ section: 'community', module: 'a770-builder' });
 		expect(classifySource('VideoCardz (Windows 驱动与硬件)')).toEqual({ section: 'drivers', module: 'Windows 驱动' });
 		expect(classifySource('Mesa (Linux 图形栈 Tag)')).toEqual({ section: 'drivers', module: 'Linux 图形栈' });
 		expect(classifySource('开源新项目雷达 (GitHub Discovery)')).toEqual({ section: 'community', module: '开源新项目雷达' });
@@ -287,5 +299,42 @@ pubDate: "2026-09-19T08:30:00.000Z"
 		const opsCount = capped.filter(i => i.source === '上游合入: intel/torch-xpu-ops').length;
 		expect(opsCount).toBe(3);
 		expect(capped.some(i => i.source.includes('开源新项目雷达'))).toBe(true);
+	});
+
+	it('filters archive tags, multi-platform releases, and high-frequency release floods', () => {
+		const cutoff = new Date('2026-12-22T00:00:00.000Z');
+		const entries = [
+			{ title: 'archive/flattened-v1.6.2', updated: '2026-12-23T05:00:00.000Z', rawText: 'Intel Arc archive' },
+			{ title: '2026.12.23.03', updated: '2026-12-23T04:00:00.000Z', rawText: 'Intel Arc B70 fix' },
+			{ title: '2026.12.23.02', updated: '2026-12-23T03:00:00.000Z', rawText: 'Intel XPU kernel update' },
+			{ title: '2026.12.23.01', updated: '2026-12-23T02:00:00.000Z', rawText: 'Intel Arc older release' },
+			{ title: 'cuda-only-release', updated: '2026-12-23T06:00:00.000Z', rawText: 'Improved CUDA Hopper performance' },
+		];
+
+		// 纯 Intel 仓库：跳过 archive/，按最新时间截断前 2 条
+		const purePicked = selectAtomReleaseEntries(entries.slice(0, 4), { cutoffDate: cutoff, intelOnly: false, maxPerRepo: 2 });
+		expect(purePicked.map(e => e.title)).toEqual(['2026.12.23.03', '2026.12.23.02']);
+
+		// 多平台仓库：跳过仅 CUDA 的 release，仅保留含 Intel/XPU 的最新 2 条
+		const multiPicked = selectAtomReleaseEntries(entries, { cutoffDate: cutoff, intelOnly: true, maxPerRepo: 2 });
+		expect(multiPicked.map(e => e.title)).toEqual(['2026.12.23.03', '2026.12.23.02']);
+
+		// 新项目雷达每天最多占 3 条，防止积压仓库霸占版面
+		const radarFlood = Array.from({ length: 6 }, (_, idx) => ({
+			source: '开源新项目雷达 (GitHub Discovery)',
+			title: `dev/repo-${idx} (⭐ 150)`,
+			url: `https://github.com/dev/repo-${idx}`,
+			stars: 150,
+			summary: 'SYCL inference kernels for Intel Arc GPU',
+		}));
+		radarFlood.push({
+			source: 'GitHub Release: SergiioB/xe-serve',
+			title: 'xe-serve v0.19.0',
+			url: 'https://github.com/SergiioB/xe-serve/releases/tag/v0.19.0',
+			summary: 'Intel Arc B70 release',
+		});
+		const radarCapped = filterAndRankItems(radarFlood, [], 15, 20, 5);
+		expect(radarCapped.filter(i => i.source.includes('开源新项目雷达')).length).toBe(3);
+		expect(radarCapped.some(i => i.source.includes('xe-serve'))).toBe(true);
 	});
 });

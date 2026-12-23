@@ -8,6 +8,7 @@ import {
 	isIntelGpuRelated,
 	extractDriverVersionKey,
 	isValuableNewRepo,
+	selectAtomReleaseEntries,
 	buildDailyPrompts,
 	parseDailyJsonOutput,
 	validateDailyJson,
@@ -127,29 +128,54 @@ function extractTextField(field) {
 	return String(field);
 }
 
-// 1.1 GitHub Atom Releases
+// 1.1 GitHub Atom Releases（免费无 REST API 配额）
 const ATOM_REPOS = [
+	// Intel 官方与上游核心
 	'intel/llm-scaler',
 	'intel/intel-xpu-backend-for-triton',
 	'vllm-project/vllm-xpu-kernels',
 	'intel/compute-runtime',
 	'intel/intel-graphics-compiler',
 	'intel/llvm',
-	'oneapi-src/oneDNN',
+	'uxlfoundation/oneDNN',
 	'oneapi-src/oneMKL',
 	'oneapi-src/level-zero',
 	'uxlfoundation/oneCCL',
 	'openvinotoolkit/openvino',
 	'openvinotoolkit/openvino.genai',
 	'huggingface/optimum-intel',
+	'intel/AI-Playground',
+	'intel/gpu-ai-skills',
+	// 定制推理引擎（Arc 2026 H2 生态核心）
 	'MistVVK/XeStrata',
-	'IntelLabs/Xe-Forge',
+	'rakutuki/XeStrata-win-Arc',
+	'IntelLabs/X-Forge',
+	'itstxl/arcangel',
+	'rizagp/inferzero',
+	'SergiioB/xe-serve',
+	'ashhart/TensorFold',
+	'marfrit/arcint',
+	'Jermalk/rustedvino-oe',
+	'Dosperado74/ollarc-intel',
+	'labscommunity/cascadia',
+	// AIGC / ComfyUI / A770 工具生态
+	'wildersa/ComfyUI-Intel-Arc-XPU',
+	'allanmeng/ComfyUI-AIMDO-XPU',
+	'JWLHS/ai-toolkit-xpu',
+	'KanenasInGreece/a770-builder',
+	'allanmeng/IntelGpu-ComfyUI-Collection',
 ];
 
-async function fetchAtomReleases(repo) {
+// 多平台仓库：仅当完整 release 标题或正文命中 Intel / Arc / XPU 关键词时才收录
+const FILTERED_ATOM_REPOS = [
+	'kvcache-ai/ktransformers',
+	'kindlingai/tessera',
+];
+
+async function fetchAtomReleases(repo, { intelOnly = false, maxPerRepo = 2 } = {}) {
 	const url = `https://github.com/${repo}/releases.atom`;
 	try {
-		const res = await fetch(url, { headers: FETCH_HEADERS });
+		const res = await fetch(url, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(12000) });
 		if (!res.ok) return [];
 		const xml = await res.text();
 		const parsed = parser.parse(xml);
@@ -157,33 +183,48 @@ async function fetchAtomReleases(repo) {
 		if (!entries) return [];
 
 		const entryList = Array.isArray(entries) ? entries : [entries];
-		const results = [];
-		for (const e of entryList) {
-			const updated = new Date(e.updated || e.published);
-			if (updated >= cutoffDate) {
-				const rawContent = extractTextField(e.content);
-				results.push({
-					source: `GitHub Release: ${repo}`,
-					title: extractTextField(e.title),
-					url: e.link?.['@_href'] || e.link,
-					updated: updated.toISOString(),
-					summary: rawContent.replace(/<[^>]+>/g, '').slice(0, 300),
-				});
-			}
-		}
-		return results;
+		const normalized = entryList.map(e => {
+			const updatedDate = new Date(e.updated || e.published);
+			const rawContent = extractTextField(e.content).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+			return {
+				source: `GitHub Release: ${repo}`,
+				title: extractTextField(e.title).trim(),
+				url: e.link?.['@_href'] || e.link,
+				updated: Number.isNaN(updatedDate.getTime()) ? '' : updatedDate.toISOString(),
+				rawText: rawContent,
+				summary: rawContent.slice(0, 300),
+			};
+		});
+
+		return selectAtomReleaseEntries(normalized, { cutoffDate, intelOnly, maxPerRepo })
+			.map(({ rawText: _rawText, ...rest }) => rest);
 	} catch (err) {
 		console.warn(`[Atom] ${repo} 抓取警告:`, err.message);
 		return [];
 	}
 }
 
-// 1.2 核心迭代仓库最新 Commits（底层内核与新兴高热引擎）
+async function fetchAtomBatched(repos, options = {}, batchSize = 6) {
+	const out = [];
+	for (let i = 0; i < repos.length; i += batchSize) {
+		const batch = repos.slice(i, i + batchSize);
+		const results = await Promise.all(batch.map(repo => fetchAtomReleases(repo, options)));
+		for (const r of results) out.push(...r);
+	}
+	return out;
+}
+
+// 1.2 核心迭代仓库最新 Commits（无 Release 但低噪活跃的内核/引擎/生态工具）
 const COMMIT_REPOS = [
 	'intel/llm-scaler',
 	'intel/intel-xpu-backend-for-triton',
 	'MistVVK/XeStrata',
-	'IntelLabs/Xe-Forge',
+	'IntelLabs/X-Forge',
+	'orca-zhang/Strata-A770',
+	'XL233QAQ/ComfyUI-ARC-BMG-XPU-Turbo',
+	'JWLHS/int4-omnixpu',
+	'kyuz0/intel-b70-ai-toolboxes',
+	'supernovae/intel-arc-inference-lab',
 ];
 
 async function fetchRepoCommits(repo) {
@@ -262,6 +303,14 @@ const SEARCH_QUERIES = [
 	{
 		label: 'Strata (XPU/SYCL)',
 		query: `repo:Niko1221/Strata is:pr is:merged (xpu OR sycl OR intel OR "level zero") merged:>=${dateCutoffStr}`,
+	},
+	{
+		label: 'KTransformers (Intel/Arc)',
+		query: `repo:kvcache-ai/ktransformers is:pr is:merged (xpu OR intel OR arc OR sycl) merged:>=${dateCutoffStr}`,
+	},
+	{
+		label: 'Tessera (Intel/XPU)',
+		query: `repo:kindlingai/tessera is:pr is:merged (xpu OR intel OR arc OR "level zero" OR xe2 OR dpas) merged:>=${dateCutoffStr}`,
 	},
 ];
 
@@ -500,7 +549,10 @@ function saveDiscoveredRepos(map) {
 
 const KNOWN_REPOS = new Set([
 	...ATOM_REPOS.map(r => r.toLowerCase()),
+	...FILTERED_ATOM_REPOS.map(r => r.toLowerCase()),
 	...COMMIT_REPOS.map(r => r.toLowerCase()),
+	'intellabs/xe-forge',
+	'oneapi-src/onednn',
 	'pytorch/pytorch',
 	'vllm-project/vllm',
 	'ggml-org/llama.cpp',
@@ -515,15 +567,35 @@ const KNOWN_REPOS = new Set([
 	'igcit/intel-gpu-community-issue-tracker-igcit',
 	'intel/ipex-llm',
 	'intel/intel-extension-for-pytorch',
+	// 深度报告已盘点但暂不高频抓取（低频/停更/单模型配方/多平台）
+	'yakuto4/xestrata',
+	'mkhomutskyi/illama',
+	'eslider/ollama-intel-gpu',
+	'mkhomutskyi/comfyui-intel-arc',
+	'kaikaichumi/intel-b70-cuda',
+	'jwlhs/comfyui-tint4',
+	'sybil-solutions/qwen38-flash-next-b70-offload',
+	'danmoreng/intel-b70-inkling2-mini-vllm',
+	// 博客作者本人仓库（避免新项目雷达自报）
+	'blackwood416/aila',
+	'blackwood416/aurex',
+	'blackwood416/comfyui-omnixpu',
+	'blackwood416/omni-xpu-kernel',
+	'blackwood416/a770-kernel-optimization',
+	'blackwood416/inferref',
 ]);
 
 async function fetchDiscoveredRepos(discoveredHistory) {
 	const twoWeeksAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+	// GitHub Repository Search 不支持括号 OR 多短语组合（会静默返回 total_count=0），拆分简短关键词查询
 	const queries = [
-		// 1. 近期两周内新建且快速获星的新项目（最容易捕捉 XeStrata 这类新黑马）
-		`("intel arc" OR "intel gpu" OR "intel xpu" OR "sycl" OR "battlemage" OR "level zero") created:>=${twoWeeksAgo} stars:>=15`,
-		// 2. 全网过去 28 小时有推送且包含 Intel GPU/XPU 关键特征的高星活跃项目（捕捉新接入 Intel 支持的热门库）
-		`("intel arc" OR "intel xpu" OR "intel gpu" OR "sycl" OR "battlemage") pushed:>=${dateCutoffStr} stars:>=30`,
+		// 1. 近期两周内新建且快速获星的新项目（最容易捕捉新黑马）
+		`intel arc created:>=${twoWeeksAgo} stars:>=15`,
+		`xpu created:>=${twoWeeksAgo} stars:>=15`,
+		// 2. 全网过去 28 小时有推送且包含 Intel GPU/XPU/SYCL 特征的高星活跃项目
+		`intel arc pushed:>=${dateCutoffStr} stars:>=30`,
+		`xpu pushed:>=${dateCutoffStr} stars:>=20`,
+		`sycl pushed:>=${dateCutoffStr} stars:>=20`,
 	];
 
 	const candidateRepos = new Map();
@@ -606,6 +678,7 @@ async function collectAllUpdates(history, discoveredHistory) {
 
 	const [
 		atoms,
+		filteredAtoms,
 		repoCommits,
 		phoronix,
 		driverMedia,
@@ -614,7 +687,8 @@ async function collectAllUpdates(history, discoveredHistory) {
 		redditLlama,
 		hnItems,
 	] = await Promise.all([
-		Promise.all(ATOM_REPOS.map(fetchAtomReleases)),
+		fetchAtomBatched(ATOM_REPOS, { intelOnly: false, maxPerRepo: 2 }, 6),
+		fetchAtomBatched(FILTERED_ATOM_REPOS, { intelOnly: true, maxPerRepo: 2 }, 4),
 		Promise.all(COMMIT_REPOS.map(fetchRepoCommits)),
 		fetchPhoronix(),
 		Promise.all(DRIVER_MEDIA_FEEDS.map(f => fetchDriverNewsFeed(f.name, f.url))),
@@ -624,7 +698,8 @@ async function collectAllUpdates(history, discoveredHistory) {
 		fetchHackerNews(),
 	]);
 
-	for (const a of atoms) rawItems.push(...a);
+	rawItems.push(...atoms);
+	rawItems.push(...filteredAtoms);
 	for (const c of repoCommits) rawItems.push(...c);
 	rawItems.push(...phoronix);
 	for (const d of driverMedia) rawItems.push(...d);

@@ -67,8 +67,22 @@ const MODULE_RULES = [
 	// 先匹配子仓库与专用算子库，避免被宽泛上游规则抢占
 	[/vllm-xpu-kernels/i, 'downstream', 'vllm-xpu-kernels'],
 	[/torch-xpu-ops/i, 'downstream', 'torch-xpu-ops'],
+	[/strata-a770/i, 'downstream', 'Strata-A770'],
 	[/xestrata/i, 'downstream', 'XeStrata'],
-	[/xe-forge/i, 'downstream', 'IntelLabs/Xe-Forge'],
+	[/x(?:e)?-forge/i, 'downstream', 'IntelLabs/X-Forge'],
+	[/arcangel/i, 'downstream', 'ArcAngel'],
+	[/inferzero/i, 'downstream', 'inferzero'],
+	[/xe-serve/i, 'downstream', 'xe-serve'],
+	[/tensorfold/i, 'downstream', 'TensorFold'],
+	[/arcint/i, 'downstream', 'arcint'],
+	[/rustedvino/i, 'downstream', 'RustedVINO'],
+	[/cascadia/i, 'downstream', 'Cascadia'],
+	[/gpu-ai-skills/i, 'downstream', 'gpu-ai-skills'],
+	[/ai-playground/i, 'upstream', 'Intel AI Playground'],
+	[/ktransformers/i, 'upstream', 'KTransformers'],
+	[/tessera/i, 'upstream', 'Tessera'],
+	[/ollarc-intel/i, 'upstream', 'Ollarc-Intel'],
+	[/comfyui-intel-arc-xpu|comfyui-arc-bmg-xpu-turbo|comfyui-aimdo-xpu|int4-omnixpu|intelgpu-comfyui-collection|ai-toolkit-xpu/i, 'upstream', 'ComfyUI XPU 生态'],
 	[/上游合入:\s*vllm/i, 'upstream', 'vLLM XPU'],
 	[/上游合入:\s*sglang/i, 'upstream', 'SGLang XPU'],
 	[/上游合入:\s*pytorch/i, 'upstream', 'PyTorch XPU'],
@@ -94,6 +108,9 @@ const MODULE_RULES = [
 	[/techpowerup|videocardz|guru3d/i, 'drivers', 'Windows 驱动'],
 	[/phoronix|mesa|drm\/xe|igt-gpu-tools/i, 'drivers', 'Linux 图形栈'],
 	[/开源新项目雷达|新项目发现/i, 'community', '开源新项目雷达'],
+	[/a770-builder/i, 'community', 'a770-builder'],
+	[/intel-b70-ai-toolboxes/i, 'community', 'intel-b70-ai-toolboxes'],
+	[/intel-arc-inference-lab/i, 'community', 'intel-arc-inference-lab'],
 	[/igcit|社区驱动追踪/i, 'community', 'IGCIT 问题追踪'],
 	[/localllama/i, 'community', 'Reddit r/LocalLLaMA'],
 	[/hacker news/i, 'community', 'Hacker News 讨论'],
@@ -216,6 +233,30 @@ export function isIntelGpuRelated(text = '') {
 }
 
 /**
+ * 筛选并裁剪单仓库 Atom Release 条目：跳过 archive/ 标签、按需过滤多平台仓库的 Intel 相关性、限制单仓库单日上限
+ */
+export function selectAtomReleaseEntries(entries = [], { cutoffDate, intelOnly = false, maxPerRepo = 2 } = {}) {
+	const cutoffMs = cutoffDate instanceof Date ? cutoffDate.getTime() : 0;
+	const intelExtraRe = /\b(intel|xpu|sycl|level[\s-]?zero|xe2|xe3|dpas|arc\s*(?:a|b)\d{3}|arc\s*pro|battlemage|alchemist|a770|a750|b580|b60|b65|b70)\b/i;
+
+	const filtered = (entries || [])
+		.filter(e => {
+			if (!e || !e.title) return false;
+			if (/^archive\//i.test(String(e.title).trim())) return false;
+			const updatedMs = e.updated ? new Date(e.updated).getTime() : NaN;
+			if (cutoffMs && (Number.isNaN(updatedMs) || updatedMs < cutoffMs)) return false;
+			if (intelOnly) {
+				const fullText = `${e.title || ''} ${e.rawText || e.summary || ''}`;
+				if (!isIntelGpuRelated(fullText) && !intelExtraRe.test(fullText)) return false;
+			}
+			return true;
+		})
+		.sort((a, b) => new Date(b.updated || 0).getTime() - new Date(a.updated || 0).getTime());
+
+	return maxPerRepo > 0 ? filtered.slice(0, maxPerRepo) : filtered;
+}
+
+/**
  * 提取 Windows Intel 显卡驱动版本号特征键（如 101.6632），用于多媒体跨天去重
  */
 export function extractDriverVersionKey(text = '') {
@@ -290,7 +331,9 @@ export function scoreItemImportance(item, matchedThreads = []) {
 	if (source.includes('phoronix') && /(?:drm\/xe|mesa|anv|kernel|vram|fred|xe2|xe3)/i.test(fullText)) score += 15;
 	if (/(?:mesa|drm\/xe|igt-gpu-tools)/.test(source) && !/\brc\d+\b/i.test(title)) score += 16;
 	if (!isTestOrCiTitle && /(?:crash|freeze|hang|regression|black screen|bsod|segfault|corruption|deadlock|data loss|stutter)/i.test(fullText)) score += 18;
-	if (/(?:上游合入|triton|torch-xpu-ops|vllm-xpu-kernels|xestrata|xe-forge|oneccl)/.test(source)) score += 15;
+	if (/(?:上游合入|triton|torch-xpu-ops|vllm-xpu-kernels|xestrata|strata-a770|x-forge|xe-forge|oneccl|arcangel|inferzero|xe-serve|tensorfold|arcint|rustedvino|ollarc-intel|cascadia|ai-playground|gpu-ai-skills)/.test(source)) score += 15;
+	if (/(?:comfyui-intel-arc-xpu|comfyui-arc-bmg-xpu-turbo|comfyui-aimdo-xpu|int4-omnixpu|ai-toolkit-xpu)/.test(source)) score += 12;
+	if (/(?:a770-builder|intel-b70-ai-toolboxes|intel-arc-inference-lab)/.test(source)) score += 8;
 	if (source.includes('开源新项目雷达')) {
 		score += 18;
 		if ((item.stars || 0) >= 100) score += 5;
@@ -322,9 +365,11 @@ export function filterAndRankItems(items, threads = [], minScore = 15, limit = 2
 	const picked = [];
 	for (const item of ranked) {
 		const srcKey = (item.source || '').toLowerCase();
-		const isExempt = srcKey.includes('release') || srcKey.includes('开源新项目雷达');
+		const isRadar = srcKey.includes('开源新项目雷达');
+		const isRelease = srcKey.includes('release');
+		const cap = isRadar ? 3 : (isRelease ? 0 : maxPerSource);
 		const count = sourceCounts.get(srcKey) || 0;
-		if (!isExempt && count >= maxPerSource) continue;
+		if (cap > 0 && count >= cap) continue;
 		sourceCounts.set(srcKey, count + 1);
 		picked.push(item);
 		if (picked.length >= limit) break;
