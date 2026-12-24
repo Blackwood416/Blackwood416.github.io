@@ -1,0 +1,526 @@
+{
+  "date": "2026-12-24",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Fix] [XPU] graph: Complete prefill full/breakable graph and context-aware decode graph support on XPU",
+      "url": "https://github.com/sgl-project/sglang/pull/60234",
+      "updated": "2026-12-23T06:48:14Z",
+      "score": 57
+    },
+    {
+      "ref": "s2",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "SergiioB/intel-arc-pro-b70-inference-cookbook (⭐ 224)",
+      "url": "https://github.com/SergiioB/intel-arc-pro-b70-inference-cookbook",
+      "updated": "2026-12-22T17:00:45Z",
+      "score": 51
+    },
+    {
+      "ref": "s3",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "supernovae/model-lab (⭐ 94)",
+      "url": "https://github.com/supernovae/model-lab",
+      "updated": "2026-12-23T22:59:36Z",
+      "score": 46
+    },
+    {
+      "ref": "s4",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[XPU] Delegate-based wide-row selection in topk_per_row",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/700",
+      "updated": "2026-12-23T06:34:26Z",
+      "score": 43
+    },
+    {
+      "ref": "s5",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Fix probe_pcie_h2d_gbps ASPM Gen1/Gen2 sleep regression on laptop CUDA GPUs (+5.9% decode / +2.3% prefill)",
+      "url": "https://github.com/Niko1221/Strata/pull/10852",
+      "updated": "2026-12-23T17:12:18Z",
+      "score": 43
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: Tessera (Intel/XPU)",
+      "title": "feat(cuda): enable rotated stacked trellis matmul",
+      "url": "https://github.com/kindlingai/tessera/pull/4333",
+      "updated": "2026-12-23T19:00:36Z",
+      "score": 43
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: Tessera (Intel/XPU)",
+      "title": "feat(run-device): load experts from files on Metal",
+      "url": "https://github.com/kindlingai/tessera/pull/4273",
+      "updated": "2026-12-23T16:55:39Z",
+      "score": 43
+    },
+    {
+      "ref": "s8",
+      "source": "GitHub Release: rizagp/inferzero",
+      "title": "2026.12.23.02",
+      "url": "https://github.com/rizagp/inferzero/releases/tag/2026.12.23.02",
+      "updated": "2026-12-23T05:07:09.000Z",
+      "score": 40
+    },
+    {
+      "ref": "s9",
+      "source": "GitHub Release: rizagp/inferzero",
+      "title": "2026.12.23.01",
+      "url": "https://github.com/rizagp/inferzero/releases/tag/2026.12.23.01",
+      "updated": "2026-12-22T20:34:21.000Z",
+      "score": 40
+    },
+    {
+      "ref": "s10",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "mw00/project-maya (⭐ 4444)",
+      "url": "https://github.com/mw00/project-maya",
+      "updated": "2026-12-23T22:25:38Z",
+      "score": 33
+    },
+    {
+      "ref": "s11",
+      "source": "GitHub Release: ashhart/TensorFold",
+      "title": "TensorFold 1.4.9",
+      "url": "https://github.com/ashhart/TensorFold/releases/tag/v1.4.9",
+      "updated": "2026-12-23T10:01:45.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s12",
+      "source": "TechPowerUp (Windows 驱动与硬件)",
+      "title": "Intel&#039;s \"Nova Lake-P\" Xe3P Graphics Gain FP8 Support in Mesa Drivers",
+      "url": "https://www.techpowerup.com/356070/intels-nova-lake-p-xe3p-graphics-gain-fp8-support-in-mesa-drivers",
+      "updated": "2026-12-23T10:12:26.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s13",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Check four more capabilities in the module attribute tests (#9380)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/6a081c943fc367d4bd1f0575c658dc632c832d40",
+      "updated": "2026-12-23T09:36:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Key the SPIR-V probe disk cache on the IGC the driver loaded (#9374)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/828ac0c38c987eb45fa97fc41629f25ef72e5e19",
+      "updated": "2026-12-23T09:00:45Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[doc] Introduce torchxpubot design doc",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6830",
+      "updated": "2026-12-23T07:10:19Z",
+      "score": 25
+    },
+    {
+      "ref": "s16",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[bot] Validate and render structured review verdicts",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6812",
+      "updated": "2026-12-23T01:58:02Z",
+      "score": 25
+    },
+    {
+      "ref": "s17",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][SP] Move AgGemm/GemmRs to vllm/models/common/ops/xpu",
+      "url": "https://github.com/vllm-project/vllm/pull/77075",
+      "updated": "2026-12-23T09:47:01Z",
+      "score": 25
+    },
+    {
+      "ref": "s18",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Perf] [Qwen 3.5] [XPU] Support sequence parallelism with Fused AG-GEMM/GEMM-RS for MoE",
+      "url": "https://github.com/vllm-project/vllm/pull/73110",
+      "updated": "2026-12-23T06:28:30Z",
+      "score": 25
+    },
+    {
+      "ref": "s19",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[XE3P][Attn] Update XE3 full-FP8 chunk prefill and paged decode",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/781",
+      "updated": "2026-12-23T07:35:27Z",
+      "score": 25
+    },
+    {
+      "ref": "s20",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "openvino: CI fixes, multimodal, MoE and recurrent model updates.",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35655",
+      "updated": "2026-12-23T07:03:56Z",
+      "score": 25
+    },
+    {
+      "ref": "s21",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Speed up Qwen4 GGUF prompt projections on SYCL BMG (UD-IQ4_XS on B70: 4K/32K prefill +16.2%/+14.0%)",
+      "url": "https://github.com/Niko1221/Strata/pull/11097",
+      "updated": "2026-12-23T19:04:32Z",
+      "score": 25
+    },
+    {
+      "ref": "s22",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Fuse INT8 gate/up with SwiGLU and read packed Q2_K/Q3_K experts in Qwen4 GGUF prefill on SYCL BMG (GSQ-RCO-Q4_K_S on B70: prefill +21.8% at 4K, +16.7% at 32K)",
+      "url": "https://github.com/Niko1221/Strata/pull/11098",
+      "updated": "2026-12-23T17:12:42Z",
+      "score": 25
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "SGLang XPU 图模式补齐 prefill/decode 支持",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "vllm-xpu-kernels 新增宽行 top-k 精确路径",
+        "refs": [
+          "s4"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "Strata 修复 PCIe 探测睡眠回归并优化 Qwen4 预填充",
+        "refs": [
+          "s5",
+          "s21",
+          "s22"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "SGLang XPU 图模式补齐 prefill/decode 支持",
+        "analysis": "重新合入此前被回退的 #54689，并适配上游 XPU 图相关改动，补齐 prefill 完整/可中断图与上下文感知 decode 图支持。修复了运行时初始化、后端隔离及元数据缺口。",
+        "impact": "使用 SGLang XPU 图模式的用户可获得更完整的 prefill/decode 图支持，提升性能与稳定性。",
+        "brief": "SGLang XPU 图模式补齐 prefill/decode 支持",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "Intel Arc Pro B70 推理食谱与测量记录",
+        "analysis": "新项目，提供 Intel Arc Pro B60/B65/B70 的推理配方、引擎补丁和测量记录，涵盖 Qwen3.8-27B EXL3 单卡 262K 上下文 63 tok/s 等数据，并记录 MTP3 在固定 329 项测试中 27% 有损。底层技术栈涉及 SYCL、vLLM、llama.cpp 等。",
+        "impact": "Intel Arc Pro 用户可参考其配方与测量结果优化推理配置。",
+        "brief": "Intel Arc Pro B70 推理食谱与测量记录",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "YAML 驱动的语言模型训练与对比工具",
+        "analysis": "新项目，通过 YAML 配置构建和训练语言模型，支持 CPU、CUDA、ROCm、Intel XPU 和 Apple MLX，提供基线对比和可验证的运行记录。当前 Star 约 94。",
+        "impact": null,
+        "brief": "YAML 驱动的语言模型训练与对比工具",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "vllm-xpu-kernels 新增宽行 top-k 精确路径",
+        "analysis": "为 top_k_per_row_decode/prefill 增加基于 delegate 的宽行精确 top-k 路径，其他调用仍走现有内核。在 Intel Arc Pro B70 和 B60 上相比 main 有加速。",
+        "impact": "使用 vllm-xpu-kernels 的宽行 top-k 场景可获得精确结果和性能提升。",
+        "brief": "vllm-xpu-kernels 宽行 top-k 精确路径",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "Strata 修复 PCIe 探测睡眠回归",
+        "analysis": "修复 probe_pcie_h2d_gbps 在 v0.2.37/v0.2.38 中因缓冲区缩小和 sleep 引入的 ASPM Gen1/Gen2 睡眠回归，恢复性能（decode +5.9%，prefill +2.3%）。",
+        "impact": "使用 Strata 的笔记本 CUDA GPU 用户可恢复预期性能。",
+        "brief": "Strata 修复 PCIe 探测睡眠回归",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "Tessera 启用旋转堆叠 trellis 矩阵乘",
+        "analysis": "为 DS4.1 的旋转 wo_a 启用堆叠 trellis 矩阵乘，新增专用 CUDA 规则，修复此前 Unsupported::Turned 错误。",
+        "impact": "使用 Tessera 的 CUDA 用户可受益于旋转堆叠 trellis 支持。",
+        "brief": "Tessera 启用旋转堆叠 trellis 矩阵乘",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "Tessera Metal 支持从文件加载专家",
+        "analysis": "在 Metal 上支持当模型大于内存时从文件加载路由专家，适用于 tessera-run 和 tessera-run-device。",
+        "impact": "使用 Tessera Metal 的用户可运行超出内存的模型。",
+        "brief": "Tessera Metal 支持从文件加载专家",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8",
+          "s9"
+        ],
+        "title": "inferzero 修复精确模式并加速专家加载",
+        "analysis": "2026.12.23.02 修复 B 系列和 Alchemist 上的精确模式精度问题，并加速 RAM 中专家的生成。2026.12.23.01 优化 Qwen4 提示处理，使 Q4_K 混合器保持 4-bit 并走 int8 路径。",
+        "impact": "使用 inferzero 的 B 系列和 Alchemist 用户可获得精度修复和性能提升。",
+        "brief": "inferzero 修复精确模式并加速专家加载",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "project-maya 支持多模型本地推理",
+        "analysis": "新项目，支持在 NVIDIA、AMD 和 Intel Arc GPU 上运行 GLM-5.3、DeepSeek-V4.1 等大型 MoE 模型，提供 OpenAI/Anthropic 兼容 API，Star 约 4444。",
+        "impact": null,
+        "brief": "project-maya 支持多模型本地推理",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "TensorFold 1.4.9 拆分 Myelin/Hive 代码",
+        "analysis": "TensorFold 1.4.9 将 Myelin 和 Hive 源码及 Web UI 完全移出核心仓库，默认纯引擎构建不含这些代码，并带来 Metal 和 CUDA 性能改进。",
+        "impact": "TensorFold 用户可选择安装额外包以使用 Myelin/Hive 功能。",
+        "brief": "TensorFold 1.4.9 拆分 Myelin/Hive 代码",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "Mesa 驱动为 Nova Lake-P Xe3P 添加 FP8 支持",
+        "analysis": "Intel 即将推出的 Nova Lake-P 集成显卡（Xe3P）已在 Linux 内核和图形栈中完成 FP8 支持启用。",
+        "impact": "Linux 用户使用 Nova Lake-P 集成显卡时可获得 FP8 支持。",
+        "brief": "Mesa 驱动为 Nova Lake-P Xe3P 添加 FP8 支持",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "Triton 后端测试增加能力检查",
+        "analysis": "在模块属性测试中增加对原生 FP8/FP4 转换、16 位原子操作和 256 字节预取等能力的检查，确保属性与实现一致。",
+        "impact": null,
+        "brief": "Triton 后端测试增加能力检查",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "Triton 后端 SPIR-V 探测缓存键改为 IGC",
+        "analysis": "将 SPIR-V 探测磁盘缓存键从 Level Zero 驱动版本改为实际加载的 IGC 版本，修复 #9371 中缓存误用问题。",
+        "impact": "使用不同 IGC 版本的用户可避免缓存冲突导致的错误。",
+        "brief": "Triton 后端 SPIR-V 探测缓存键改为 IGC",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "torch-xpu-ops 引入 torchxpubot 设计文档",
+        "analysis": "新增 torchxpubot 设计文档，说明自动化机器人设计，帮助人类理解。",
+        "impact": null,
+        "brief": "torch-xpu-ops 引入 torchxpubot 设计文档",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "torch-xpu-ops 机器人验证审查结论",
+        "analysis": "新增 bot_review_verdict.js 验证 AI 审查发现并格式化输出，不运行 AI 或发布审查。",
+        "impact": null,
+        "brief": "torch-xpu-ops 机器人验证审查结论",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "vLLM 移动 AgGemm/GemmRs 到通用位置",
+        "analysis": "将 AgGemm 和 GemmRs 从 qwen3_5 特定目录移到 vllm/models/common/ops/xpu，因为它们不包含 Qwen3.5 特定逻辑。",
+        "impact": "为后续在其他模型中使用这些算子做准备。",
+        "brief": "vLLM 移动 AgGemm/GemmRs 到通用位置",
+        "tier": "minor",
+        "changeType": "refactor",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "vLLM XPU 支持 MoE 序列并行",
+        "analysis": "为 Qwen3.5 MoE 模型启用融合 AG-GEMM/GEMM-RS 的序列并行，此前仅支持密集模型，MoE 模型仍使用全 token 残差流和全量 all-reduce。",
+        "impact": "使用 Qwen3.5 MoE 的 XPU 用户可受益于序列并行性能提升。",
+        "brief": "vLLM XPU 支持 MoE 序列并行",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "vllm-xpu-kernels 更新 XE3 注意力内核",
+        "analysis": "更新 XE3 全 FP8 chunk prefill 和 paged decode 内核，是替换 #773 的三个 PR 之一，按顺序合并。",
+        "impact": "使用 XE3 的 vLLM 用户可获得更新的注意力内核。",
+        "brief": "vllm-xpu-kernels 更新 XE3 注意力内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s20"
+        ],
+        "title": "llama.cpp OpenVINO 后端修复与模型更新",
+        "analysis": "修复 test-backend-ops 失败，增加音频输入和更多视觉模型支持，以及 gpt-oss-20b MoE 专家在 GPU 上的支持。",
+        "impact": "使用 llama.cpp OpenVINO 后端的用户可获得修复和新模型支持。",
+        "brief": "llama.cpp OpenVINO 后端修复与模型更新",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s21"
+        ],
+        "title": "Strata 加速 Qwen4 GGUF 提示投影",
+        "analysis": "Qwen4-35B-A3B 预填充现在共享 Q4_K 专家输出列的激活和，块读取归一化超连接输入，并使用 XMX 进行 DFlash 2 上下文投影，默认开启，B70 上 4K/32K 预填充分别提升 16.2% 和 14.0%。",
+        "impact": "使用 Strata 的 Qwen4 GGUF 用户可获得预填充性能提升。",
+        "brief": "Strata 加速 Qwen4 GGUF 提示投影",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s22"
+        ],
+        "title": "Strata 融合 INT8 门控与 SwiGLU",
+        "analysis": "Qwen4-35B-A3B 预填充融合 INT8 gate/up 与 SwiGLU，并读取打包的 Q2_K/Q3_K 专家，默认开启，B70 上 4K 预填充提升 21.8%，32K 提升 16.7%。",
+        "impact": "使用 Strata 的 Qwen4 GGUF 用户可获得预填充性能提升。",
+        "brief": "Strata 融合 INT8 门控与 SwiGLU",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
