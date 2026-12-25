@@ -1,0 +1,538 @@
+{
+  "date": "2026-12-25",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: Tessera (Intel/XPU)",
+      "title": "perf(views): run same-form allow in-place to halve guided logit scratch",
+      "url": "https://github.com/kindlingai/tessera/pull/4375",
+      "updated": "2026-12-24T07:58:37Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: Tessera (Intel/XPU)",
+      "title": "perf(cuda-int8,cuda-kernels): fold per-128 a8 prep into hc_post_norm_inject",
+      "url": "https://github.com/kindlingai/tessera/pull/4374",
+      "updated": "2026-12-24T07:53:11Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "open-edge-platform/geti (⭐ 1396)",
+      "url": "https://github.com/open-edge-platform/geti",
+      "updated": "2026-12-24T02:10:31Z",
+      "score": 33
+    },
+    {
+      "ref": "s4",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "ModelCloud/GPTQModel (⭐ 1322)",
+      "url": "https://github.com/ModelCloud/GPTQModel",
+      "updated": "2026-12-24T13:56:50Z",
+      "score": 33
+    },
+    {
+      "ref": "s5",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "baidu-baige/LoongForge (⭐ 1156)",
+      "url": "https://github.com/baidu-baige/LoongForge",
+      "updated": "2026-12-24T13:32:05Z",
+      "score": 33
+    },
+    {
+      "ref": "s6",
+      "source": "GitHub Release: rizagp/inferzero",
+      "title": "2026.12.24.01",
+      "url": "https://github.com/rizagp/inferzero/releases/tag/2026.12.24.01",
+      "updated": "2026-12-24T16:46:19.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Fix the clang build: pass fastmath to `ExtFOp::create` (#9398)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/7eaf99fcf24d6d17a083b8897f6d3ed0f27cdc63",
+      "updated": "2026-12-24T13:58:38Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Multiply by E8M0 scales in f32 when decomposing fp16 tt.dot_scaled (#9388)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/e5c491bf1766379c4e94e2fc5045ab43ad83ab72",
+      "updated": "2026-12-24T07:02:59Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] add e2e spec decode test for XPU",
+      "url": "https://github.com/vllm-project/vllm/pull/69788",
+      "updated": "2026-12-24T23:32:12Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: vllm-xpu-kernels",
+      "title": "[Build] Stop VLLM_CUTLASS_FLAGS from overriding SYCL_INTEL_TARGET=35",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/pull/795",
+      "updated": "2026-12-24T23:37:07Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: F16-KV and re-tiled Q8_0 decode arms for fattn-dpas on Xe2",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32486",
+      "updated": "2026-12-25T00:07:05Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "openvino: CI fixes, multimodal, MoE and recurrent model updates.",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35655",
+      "updated": "2026-12-23T07:03:56Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Fix CpuMoeMissPool mid-PCIe (10-20 GB/s) DMA-only threshold disabling productive hybrid CPU-miss (+9.3% decode)",
+      "url": "https://github.com/Niko1221/Strata/pull/11104",
+      "updated": "2026-12-23T17:11:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Speed up Qwen4 GGUF prompt projections on SYCL BMG (UD-IQ4_XS on B70: 4K/32K prefill +16.2%/+14.0%)",
+      "url": "https://github.com/Niko1221/Strata/pull/11097",
+      "updated": "2026-12-23T19:04:32Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Fuse INT8 gate/up with SwiGLU and read packed Q2_K/Q3_K experts in Qwen4 GGUF prefill on SYCL BMG (GSQ-RCO-Q4_K_S on B70: prefill +21.8% at 4K, +16.7% at 32K)",
+      "url": "https://github.com/Niko1221/Strata/pull/11098",
+      "updated": "2026-12-23T17:12:42Z",
+      "score": 25
+    },
+    {
+      "ref": "s16",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] fix corrupted long prompts with --prefill-borrow on Alchemist (stage Gemm::native operands)",
+      "url": "https://github.com/Niko1221/Strata/pull/11099",
+      "updated": "2026-12-23T17:12:37Z",
+      "score": 25
+    },
+    {
+      "ref": "s17",
+      "source": "上游合入: Strata (XPU/SYCL)",
+      "title": "[Engine] Restore borrowed expert slots after paired SYCL BMG prefill (IQ2_XS on B70: 32K replies no longer end in zero IDs)",
+      "url": "https://github.com/Niko1221/Strata/pull/11119",
+      "updated": "2026-12-23T17:12:32Z",
+      "score": 25
+    },
+    {
+      "ref": "s18",
+      "source": "上游合入: Tessera (Intel/XPU)",
+      "title": "fix(models): read rope scaling from transformers 5 rope_parameters",
+      "url": "https://github.com/kindlingai/tessera/pull/4387",
+      "updated": "2026-12-25T00:15:10Z",
+      "score": 25
+    },
+    {
+      "ref": "s19",
+      "source": "上游合入: Tessera (Intel/XPU)",
+      "title": "fix(engine,bundle): keep sampler output stages live through replans",
+      "url": "https://github.com/kindlingai/tessera/pull/4399",
+      "updated": "2026-12-24T19:07:55Z",
+      "score": 25
+    },
+    {
+      "ref": "s20",
+      "source": "上游合入: Tessera (Intel/XPU)",
+      "title": "perf(cuda-stacked-trellis): add opt-in FP8 prefill kernel with min_rows threshold",
+      "url": "https://github.com/kindlingai/tessera/pull/4360",
+      "updated": "2026-12-24T02:01:04Z",
+      "score": 25
+    },
+    {
+      "ref": "s21",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][SP] Probe symmetric memory and fall back from fused all-gather ",
+      "url": "https://github.com/vllm-project/vllm/pull/75528",
+      "updated": "2026-12-24T23:47:16Z",
+      "score": 23
+    },
+    {
+      "ref": "s22",
+      "source": "IntelLabs/X-Forge (Commit/Patch)",
+      "title": "Add mode porting: sweep, judge, diagnose and inspect (#90)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/c1f4f73dca798a77174a3a9b9924bbe1bd9fb389",
+      "updated": "2026-12-23T22:34:12Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Strata 修复 CPU MoE 混合解码性能回退，提升 9.3%",
+        "refs": [
+          "s13"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "llama.cpp SYCL 为 Xe2 增加 F16-KV 和重排 Q8_0 解码路径",
+        "refs": [
+          "s11"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "vLLM XPU 新增 spec decode 端到端测试",
+        "refs": [
+          "s9"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "修复 CPU MoE 混合解码性能回退",
+        "analysis": "Strata 引擎中，之前将 CPU offload 链路阈值从 20 GB/s 降至 10 GB/s 以修复 PCIe 链路阻塞，但导致在 10-20 GB/s 的 DMA 带宽下禁用了混合 CPU-miss 路径，造成性能回退。本次调整恢复了该路径，解码性能提升 9.3%。",
+        "impact": "使用 Strata 引擎且依赖 CPU MoE 混合解码的用户将获得性能提升。",
+        "brief": "修复 CPU MoE 混合解码性能回退，提升 9.3%",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "为 Xe2 增加 F16-KV 和重排 Q8_0 解码路径",
+        "analysis": "llama.cpp 的 SYCL 后端为 Xe2 架构的 fattn-dpas 增加了 F16-KV 缓存支持和重排的 Q8_0 解码路径。此前 F16 KV 缓存会回退到较慢的 flash_attn_ext_vec，导致内存带宽利用率低。新路径旨在提升解码性能。",
+        "impact": "使用 Xe2 架构（如 Battlemage）且使用 F16 或 Q8_0 KV 缓存的 llama.cpp 用户将受益。",
+        "brief": "为 Xe2 增加 F16-KV 和重排 Q8_0 解码路径",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "新增 XPU spec decode 端到端测试",
+        "analysis": "vLLM 为 XPU 增加了 spec decode 的端到端测试，包括启用现有测试并新增 XPU 专用测试文件，因为现有配置无法直接复用。这有助于验证 spec decode 在 XPU 上的正确性。",
+        "impact": null,
+        "brief": "新增 XPU spec decode 端到端测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "允许同形状视图原地操作以减少显存占用",
+        "analysis": "Tessera 的视图模块通过引入 AllowInplace 新类型，在相同形状下允许原地操作，从而将 guided logit 的临时显存占用减半。该改动仅涉及规划器，不改变内核代码。",
+        "impact": "使用 Tessera 且依赖 guided logit 的用户将减少显存占用。",
+        "brief": "同形状视图允许原地操作，显存减半",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "将 per-128 a8 预处理折叠进后归一化注入",
+        "analysis": "Tessera 将 per-128 的 a8 激活量化预处理（cuda_int8_g_prep_a8）折叠进 cuda_hc_post_norm_inject 中，减少了内核启动和中间数据传递，可能提升性能。",
+        "impact": "使用 Tessera 的 CUDA int8 路径的用户可能获得性能提升。",
+        "brief": "折叠 a8 预处理进后归一化注入",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "开源计算机视觉平台 Geti 支持 XPU",
+        "analysis": "open-edge-platform/geti 是一个基于 Python 的计算机视觉平台，支持从原始图像到实时推理的完整流程，优化用于 Intel XPU，也支持 CUDA。当前 Star 量级约 1396。",
+        "impact": null,
+        "brief": "开源 CV 平台 Geti 支持 XPU",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "GPTQModel 量化工具支持多硬件加速",
+        "analysis": "ModelCloud/GPTQModel 是一个 LLM 量化工具包，支持 CUDA、ROCm、Intel XPU、Tenstorrent、华为 Ascend NPU 等硬件，并通过 HF、vLLM、SGLang 集成。当前 Star 量级约 1322。",
+        "impact": null,
+        "brief": "GPTQModel 量化工具支持多硬件",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "LoongForge 训练框架支持昆仑 XPU",
+        "analysis": "baidu-baige/LoongForge 是一个高性能训练框架，支持 LLM、VLM、扩散模型等，可在 NVIDIA GPU 和昆仑 XPU 上运行。当前 Star 量级约 1156。",
+        "impact": null,
+        "brief": "LoongForge 训练框架支持昆仑 XPU",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "inferzero 发布新版本，提升 Qwen4 提示处理速度",
+        "analysis": "inferzero 发布 2026.12.24.01 版本，Qwen4 提示读取速度提升至 1.9 倍，支持设备间聊天同步，并修复多项问题。在 B580、B60 和 A770 上验证。",
+        "impact": "使用 inferzero 的 Qwen4 用户将获得性能提升和修复。",
+        "brief": "inferzero 新版本提升 Qwen4 性能",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "修复 clang 构建中 ExtFOp 创建缺少 fastmath 参数",
+        "analysis": "intel-xpu-backend-for-triton 修复了 clang 构建问题：arith::ExtFOp 的 create 方法需要 fastmath 参数，之前调用未传递导致构建失败。",
+        "impact": "使用 clang 构建该后端的开发者将不再遇到构建错误。",
+        "brief": "修复 clang 构建中 ExtFOp 创建问题",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "分解 fp16 dot_scaled 时在 f32 中乘以 E8M0 缩放",
+        "analysis": "intel-xpu-backend-for-triton 修复了在无 block-scaled DPAS 的 GPU 上分解 fp16 tt.dot_scaled 时，未正确乘以 E8M0 缩放的问题。现在在 f32 中乘以缩放，确保正确性。",
+        "impact": "使用该后端且依赖 fp16 dot_scaled 的用户将获得正确性修复。",
+        "brief": "修复 fp16 dot_scaled 分解时缩放缺失",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "修复 VLLM_CUTLASS_FLAGS 覆盖 SYCL_INTEL_TARGET 问题",
+        "analysis": "vllm-xpu-kernels 的构建系统修复了 VLLM_CUTLASS_FLAGS 中无值的 -DSYCL_INTEL_TARGET 覆盖了目标架构设置的问题，确保 XE2/XE3 内核库正确编译。",
+        "impact": "使用 vllm-xpu-kernels 构建 XE2/XE3 内核的开发者将获得正确构建。",
+        "brief": "修复构建标志覆盖问题",
+        "tier": "minor",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "OpenVINO 后端 CI 修复及模型更新",
+        "analysis": "llama.cpp 的 OpenVINO 后端修复了 CI 测试失败，并更新了多模态、MoE 和循环模型支持，包括音频输入和更多视觉模型，以及 gpt-oss-20b MoE 专家在 GPU 上的支持。",
+        "impact": "使用 OpenVINO 后端的 llama.cpp 用户将获得更多模型支持和 CI 稳定性。",
+        "brief": "OpenVINO 后端 CI 修复及模型更新",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "加速 Qwen4 GGUF 提示投影",
+        "analysis": "Strata 引擎在 SYCL BMG 上加速了 Qwen4 GGUF 提示投影，通过共享激活和 XMX 使用，在 B70 上 4K/32K prefill 分别提升 16.2% 和 14.0%。",
+        "impact": "使用 Strata 引擎和 Qwen4 模型的用户将获得 prefill 性能提升。",
+        "brief": "加速 Qwen4 GGUF 提示投影",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "融合 INT8 gate/up 与 SwiGLU 并读取打包专家权重",
+        "analysis": "Strata 引擎在 Qwen4 GGUF prefill 中融合了 INT8 gate/up 与 SwiGLU，并读取打包的 Q2_K/Q3_K 专家权重，在 B70 上 prefill 提升 21.8%（4K）和 16.7%（32K）。",
+        "impact": "使用 Strata 引擎和 Qwen4 模型的用户将获得 prefill 性能提升。",
+        "brief": "融合 INT8 gate/up 与 SwiGLU 提升 prefill",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s16"
+        ],
+        "title": "修复 Alchemist 上长提示损坏问题",
+        "analysis": "Strata 引擎修复了在 Alchemist（A770）上启用 --prefill-borrow 时长提示损坏的问题。该问题导致长提示生成错误，本次修复针对 Gemm::native 操作数阶段。",
+        "impact": "使用 Strata 引擎和 Alchemist 显卡并启用 --prefill-borrow 的用户将获得修复。",
+        "brief": "修复 Alchemist 上长提示损坏",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s17"
+        ],
+        "title": "恢复预填充后借用的专家槽位",
+        "analysis": "Strata 引擎修复了 SYCL BMG 预填充后借用专家槽位未正确恢复的问题，导致解码时专家 ID 为零。本次修复确保槽位正确注册。",
+        "impact": "使用 Strata 引擎和 SYCL BMG 的用户将获得正确性修复。",
+        "brief": "恢复预填充后借用的专家槽位",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s18"
+        ],
+        "title": "从 transformers 5 的 rope_parameters 读取 RoPE 缩放",
+        "analysis": "Tessera 修复了模型配置读取：transformers 5 将 RoPE 缩放写入 rope_parameters，不再使用顶层 rope_scaling。本次修复确保从新位置读取，避免缩放缺失。",
+        "impact": "使用 transformers 5 和 Tessera 的用户将获得正确性修复。",
+        "brief": "从 transformers 5 读取 RoPE 缩放",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s19"
+        ],
+        "title": "保持采样器输出阶段在重规划期间存活",
+        "analysis": "Tessera 修复了重规划期间采样器输出阶段被错误释放的问题。空闲槽位在重规划需要空间时被释放，但采样器输出阶段应保持存活，本次修复确保其不被释放。",
+        "impact": "使用 Tessera 且依赖采样器输出的用户将获得正确性修复。",
+        "brief": "保持采样器输出阶段在重规划期间存活",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s20"
+        ],
+        "title": "新增可选的 FP8 prefill 内核",
+        "analysis": "Tessera 为 cuda-stacked-trellis 添加了可选的 FP8 prefill 内核，默认关闭，可通过 prefill_fp8_min_rows 设置最小行数阈值。该内核用于 DeepSeek-V4.1-Flash 等模型。",
+        "impact": "使用 Tessera 且需要 FP8 prefill 的用户可启用该功能。",
+        "brief": "新增可选的 FP8 prefill 内核",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s21"
+        ],
+        "title": "探测对称内存并回退融合 all-gather",
+        "analysis": "vLLM 在 XPU 上修复了 TP>1 时在容器内因 pidfd_getfd 被阻塞而崩溃的问题。现在会探测对称内存，并在不支持时回退到非融合 all-gather。",
+        "impact": "在受限容器中运行 vLLM XPU 且 TP>1 的用户将避免崩溃。",
+        "brief": "探测对称内存并回退融合 all-gather",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s22"
+        ],
+        "title": "X-Forge 新增多种模式移植",
+        "analysis": "IntelLabs/X-Forge 新增了 sweep、judge、diagnose 和 inspect 模式的移植，并修复了端口验证、诊断、质量门禁和基准检查。",
+        "impact": null,
+        "brief": "X-Forge 新增多种模式移植",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
