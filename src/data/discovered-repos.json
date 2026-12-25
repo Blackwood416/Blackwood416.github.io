@@ -43,5 +43,20 @@
     "fullName": "baidu-baige/LoongForge",
     "stars": 1156,
     "lastReported": "2026-12-25"
+  },
+  "adaptivecpp/adaptivecpp": {
+    "fullName": "AdaptiveCpp/AdaptiveCpp",
+    "stars": 1985,
+    "lastReported": "2026-12-25"
+  },
+  "intelpython/dpnp": {
+    "fullName": "IntelPython/dpnp",
+    "stars": 136,
+    "lastReported": "2026-12-25"
+  },
+  "urakozz/intel-arc-inference-server": {
+    "fullName": "urakozz/intel-arc-inference-server",
+    "stars": 70,
+    "lastReported": "2026-12-25"
   }
 }
