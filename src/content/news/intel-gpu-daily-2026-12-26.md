@@ -56,31 +56,6 @@ draft: false
 
   > **影响：** 使用 EKA-1 等模型的 vLLM XPU 用户将获得更好的性能。
 
-### Tessera
-
-- **修复 YOCO 预填充边界问题**：对 YOCO 的 EARLY 预填充添加保护，防止 DSpark/DFlash 边界损坏、前缀缓存污染和步幅回退丢失，并收紧尾部分割。 [PR #4476](https://github.com/kindlingai/tessera/pull/4476)
-
-  > **影响：** 使用 YOCO 的 Tessera 用户将获得更稳定的预填充。
-
-- **新增 WS128 MXFP8 预填充 GEMM**：为 CUDA 线性引擎添加 warp-specialized 2D TMA 平面 MXFP8 预填充 GEMM，采用 1 个 TMA 生产者和 8 个 MMA 消费者，无需权重重打包。 [PR #4462](https://github.com/kindlingai/tessera/pull/4462)
-
-  > **影响：** 使用 Blackwell GPU 的 Tessera 用户将获得预填充性能提升。
-
-- **线性时间查找 multipart 边界**：修复 find_bytes 在每次偏移处比较整个 needle 的问题，改为线性时间查找，避免大请求体时的性能瓶颈。 [PR #4419](https://github.com/kindlingai/tessera/pull/4419)
-
-  > **影响：** 处理大 multipart 请求的 Tessera 用户将获得性能提升。
-
-- **优化 Blackwell BF16 矩阵乘内核**：对 Blackwell BF16 矩阵乘系列内核进行优化，包括窄化、融合 SwiGLU 和多预填充内核，共 10 个提交。 [PR #4512](https://github.com/kindlingai/tessera/pull/4512)
-
-  > **影响：** 使用 Blackwell GPU 的 Tessera 用户将获得性能提升。
-
-<details class="news-minor">
-<summary>其他 1 项小改动</summary>
-
-- 添加可选权重 TMA 暂存和瓦片交换：可选 TMA 暂存和瓦片交换 [PR #4520](https://github.com/kindlingai/tessera/pull/4520)
-
-</details>
-
 ## 编译器与加速库
 
 ### vllm-xpu-kernels
@@ -91,12 +66,6 @@ draft: false
 - 更新 Python 版本支持范围：Python 版本支持更新 [PR #800](https://github.com/vllm-project/vllm-xpu-kernels/pull/800)
 
 </details>
-
-### TensorFold
-
-- **TensorFold 1.4.10 发布**：TensorFold 1.4.10 发布，包含 152 个合并 PR，来自 27 位贡献者，涵盖 Apple Silicon EXL3 解码加速、Qwen4 CUDA UTQ 服务等。 [v1.4.10](https://github.com/ashhart/TensorFold/releases/tag/v1.4.10)
-
-  > **影响：** TensorFold 用户可升级获取新功能和修复。
 
 ### inferzero
 
@@ -118,10 +87,9 @@ draft: false
 ### 开源新项目雷达
 
 <details class="news-minor">
-<summary>3 项小改动</summary>
+<summary>2 项小改动</summary>
 
 - Muse Glimmer 1.5 30B 基准测试项目：Muse Glimmer 基准测试项目 [lifeidle/muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks)
 - SGLang XPU 内核库：SGLang XPU 内核库 [sgl-project/sgl-kernel-xpu](https://github.com/sgl-project/sgl-kernel-xpu)
-- Shamrock 天体物理流体框架：Shamrock 流体框架 [Shamrock-code/Shamrock](https://github.com/Shamrock-code/Shamrock)
 
 </details>

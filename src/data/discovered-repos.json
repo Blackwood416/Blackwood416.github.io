@@ -39,11 +39,6 @@
     "stars": 1322,
     "lastReported": "2026-12-25"
   },
-  "baidu-baige/loongforge": {
-    "fullName": "baidu-baige/LoongForge",
-    "stars": 1156,
-    "lastReported": "2026-12-25"
-  },
   "adaptivecpp/adaptivecpp": {
     "fullName": "AdaptiveCpp/AdaptiveCpp",
     "stars": 1985,
@@ -58,11 +53,6 @@
     "fullName": "urakozz/intel-arc-inference-server",
     "stars": 70,
     "lastReported": "2026-12-25"
-  },
-  "baidu/vllm-kunlun": {
-    "fullName": "baidu/vLLM-Kunlun",
-    "stars": 497,
-    "lastReported": "2026-12-26"
   },
   "intelpython/dpctl": {
     "fullName": "IntelPython/dpctl",
@@ -82,11 +72,6 @@
   "sgl-project/sgl-kernel-xpu": {
     "fullName": "sgl-project/sgl-kernel-xpu",
     "stars": 41,
-    "lastReported": "2026-12-26"
-  },
-  "shamrock-code/shamrock": {
-    "fullName": "Shamrock-code/Shamrock",
-    "stars": 72,
     "lastReported": "2026-12-26"
   }
 }

@@ -221,8 +221,27 @@ export function matchNewsThreads(item, threads = []) {
 // 相关性与重要性
 // ---------------------------------------------------------------------------
 
-const GPU_SPECIFIC_RE = /\b(xe[23]?|xe-?kmd|i915|anv|iris|battlemage|alchemist|celestial|lunar lake|panther lake|arrow lake|meteor lake|arc (a|b)\d{3}|arc pro|intel arc|arc graphics|oneapi|level zero|openvino|sycl)\b/i;
+/**
+ * 解码常见 HTML 实体（用于清理 RSS / Atom 标题与摘要）
+ */
+export function decodeHtmlEntities(text = '') {
+	return String(text)
+		.replace(/&#0*39;|&#x27;|&apos;/gi, "'")
+		.replace(/&quot;/gi, '"')
+		.replace(/&lt;/gi, '<')
+		.replace(/&gt;/gi, '>')
+		.replace(/&nbsp;/gi, ' ')
+		.replace(/&amp;/gi, '&');
+}
+
+const GPU_SPECIFIC_RE = /\b(xe[23]?|xe-?kmd|i915|anv|iris|battlemage|alchemist|celestial|lunar lake|panther lake|nova lake|arrow lake|meteor lake|arc (a|b)\d{3}|arc pro|intel arc|arc graphics|oneapi|level zero|openvino|sycl)\b/i;
 const GPU_CONTEXT_RE = /\b(graphics|gpu|igpu|dgpu|mesa|drm|vulkan|opengl|driver|compute)\b/i;
+
+// Intel GPU/XPU 强信号词（排除裸 "intel" / 裸 "arc"，避免命中 Intel CPU 或 Rust Arc<T>）
+const INTEL_GPU_STRONG_RE = /\[intel\]|\b(xpu|sycl|level[\s-]?zero|intel[\s-]?(?:gpu|arc|attention|hybrid|xmx|xe|fa|backend|driver|oneapi)|xe[23]p?|xe-?kmd|xe[\s-]?gpu|igc|anv|i915|dpas|esimd|xmx|oneapi|onednn|onemkl|oneccl|openvino|battlemage|alchemist|celestial|panther[\s-]?lake|lunar[\s-]?lake|nova[\s-]?lake|arrow[\s-]?lake|meteor[\s-]?lake|arc[\s-]?(?:a|b)\d{3}|arc[\s-]?pro|a770|a750|a580|a380|b580|b570|b50|b60|b65|b70|pvc|bmg|dg2)\b/i;
+// 非 Intel GPU 专属后端特征词（防止 Blackwell / CUDA / ROCm / Metal / 昆仑芯等混入）
+const NON_INTEL_GPU_RE = /\b(cuda(?:[-\s_:]|$)|cu(?:blas|dnn|fft|memcpy|solver|sparse)|blackwell|hopper|ada\s+lovelace|ampere|turing|sm_?(?:7\d|8\d|9\d|10\d|11\d|12\d)|gb[12]0\d|b[12]00|h100|h200|rtx\s*\d{4}|rocm|hip|cdna|rdna|mi3\d\d|gfx\d{4}|metal(?:\s*4)?|apple\s+silicon|coreml|mps|kunlun|ascend|cann|biren|musa)\b/i;
+const MULTI_VENDOR_PR_PURE_INTEL_RE = /torch-xpu-ops|vllm-xpu-kernels|pytorch\s*\(torch\.xpu\)/i;
 
 /**
  * 判断一条新闻是否真的与 Intel GPU 相关（整词匹配，避免 search/architecture 误命中 arc）
@@ -233,11 +252,57 @@ export function isIntelGpuRelated(text = '') {
 }
 
 /**
- * 筛选并裁剪单仓库 Atom Release 条目：跳过 archive/ 标签、按需过滤多平台仓库的 Intel 相关性、限制单仓库单日上限
+ * 判断单条候选动态是否属于 Intel 后端相关更新（拦截 CUDA/Blackwell/Metal 等非 Intel 专属改动）
+ */
+export function isIntelBackendRelevant(item) {
+	if (!item) return false;
+	const source = String(item.source || '');
+	const title = String(item.title || '');
+	const hasIntelInTitle = INTEL_GPU_STRONG_RE.test(title);
+	const hasForeignInTitle = NON_INTEL_GPU_RE.test(title);
+
+	// 标题明确属于 CUDA/Blackwell/ROCm/Metal 等非 Intel 后端且未提及 Intel/XPU/SYCL -> 拦截
+	if (hasForeignInTitle && !hasIntelInTitle) return false;
+
+	// 多平台仓库的 PR（非 torch-xpu-ops / vllm-xpu-kernels / PyTorch label:module:xpu）：标题必须含 Intel GPU 强信号词
+	if (/^上游合入:/i.test(source) && !MULTI_VENDOR_PR_PURE_INTEL_RE.test(source)) {
+		if (!hasIntelInTitle) return false;
+	}
+
+	return true;
+}
+
+/**
+ * 从多平台仓库 Release 说明中抽取与 Intel GPU/XPU/NPU 相关的行，避免前 300 字全是 CUDA/Blackwell/Metal 误导 LLM
+ */
+export function extractIntelReleaseSummary(rawText = '', maxLen = 420) {
+	if (!rawText) return '';
+	const lines = decodeHtmlEntities(String(rawText))
+		.split(/\r?\n/)
+		.map(l => l.replace(/^[*\-•\s]+/, '').replace(/\s+/g, ' ').trim())
+		.filter(l => l.length >= 6);
+
+	const seen = new Set();
+	const picked = [];
+	for (const line of lines) {
+		if (!INTEL_GPU_STRONG_RE.test(line)) continue;
+		if (/\b(?:no|without)\s+(?:amd\/)?intel|not tested on intel|require platform-specific source builds/i.test(line)) continue;
+		const key = line.toLowerCase();
+		if (seen.has(key)) continue;
+		seen.add(key);
+		picked.push(line);
+	}
+
+	if (picked.length === 0) return '';
+	const joined = picked.join(' | ');
+	return joined.length > maxLen ? `${joined.slice(0, maxLen - 1)}…` : joined;
+}
+
+/**
+ * 筛选并裁剪单仓库 Atom Release 条目：跳过 archive/ 标签、按需过滤多平台仓库的 Intel 相关性并摘录 Intel 片段、限制单仓库单日上限
  */
 export function selectAtomReleaseEntries(entries = [], { cutoffDate, intelOnly = false, maxPerRepo = 2 } = {}) {
 	const cutoffMs = cutoffDate instanceof Date ? cutoffDate.getTime() : 0;
-	const intelExtraRe = /\b(intel|xpu|sycl|level[\s-]?zero|xe2|xe3|dpas|arc\s*(?:a|b)\d{3}|arc\s*pro|battlemage|alchemist|a770|a750|b580|b60|b65|b70)\b/i;
 
 	const filtered = (entries || [])
 		.filter(e => {
@@ -246,10 +311,15 @@ export function selectAtomReleaseEntries(entries = [], { cutoffDate, intelOnly =
 			const updatedMs = e.updated ? new Date(e.updated).getTime() : NaN;
 			if (cutoffMs && (Number.isNaN(updatedMs) || updatedMs < cutoffMs)) return false;
 			if (intelOnly) {
-				const fullText = `${e.title || ''} ${e.rawText || e.summary || ''}`;
-				if (!isIntelGpuRelated(fullText) && !intelExtraRe.test(fullText)) return false;
+				const excerpt = extractIntelReleaseSummary(e.rawText || e.summary || '');
+				if (!excerpt && !INTEL_GPU_STRONG_RE.test(String(e.title || ''))) return false;
 			}
 			return true;
+		})
+		.map(e => {
+			if (!intelOnly) return e;
+			const excerpt = extractIntelReleaseSummary(e.rawText || e.summary || '');
+			return excerpt ? { ...e, summary: excerpt } : e;
 		})
 		.sort((a, b) => new Date(b.updated || 0).getTime() - new Date(a.updated || 0).getTime());
 
@@ -266,10 +336,12 @@ export function extractDriverVersionKey(text = '') {
 
 const NEW_REPO_XPU_RE = /\b(xpu|sycl|xe2|xe3|battlemage|alchemist|intel[-\s]?arc|arc[-\s]?b\d{3}|arc[-\s]?a\d{3}|arc[-\s]?pro|level[-\s]?zero|oneapi|openvino|xmx|esimd)\b/i;
 const NEW_REPO_COMPUTE_RE = /\b(gpu|inference|llm|kernel|triton|pytorch|vllm|sglang|llama|vulkan|driver|quant|gemm|attention|moe|sycl|compute|cuda|benchmark|ai)\b/i;
-const NEW_REPO_NOISE_RE = /\b(awesome-|interview|cheatsheet|homework|course|dotfiles|wallpaper|theme|arc-browser|arcgis|rust-arc)\b/i;
+const NEW_REPO_NOISE_RE = /\b(awesome-|interview|cheatsheet|homework|course|dotfiles|wallpaper|theme|arc-browser|arcgis|rust-arc|kunlun|ascend|cann|cambricon|mlu|musa|metax|hygon|dcu|biren|astrophys\w*|fluid\s+sim\w*)\b/i;
+const NON_INTEL_XPU_VENDOR_RE = /\b(baidu|kunlun|ascend|huawei|cambricon|hygon|moore\s*threads|biren|metax)\b/i;
+const INTEL_EXPLICIT_REPO_RE = /\b(intel|sycl|xe2|xe3|battlemage|alchemist|arc[-\s]?pro|arc[-\s]?(?:a|b)\d{3}|level[-\s]?zero|oneapi|openvino|xmx|esimd)\b/i;
 
 /**
- * 过滤 GitHub 主动发现的新仓库：防重名误报（如 Arc Browser）、防垃圾水仓、防已报道仓库刷屏
+ * 过滤 GitHub 主动发现的新仓库：防重名误报（如 Arc Browser、国产昆仑芯 XPU）、防垃圾水仓、防已报道仓库刷屏
  */
 export function isValuableNewRepo(repo, knownReposSet = new Set(), discoveredHistory = {}) {
 	if (!repo || !repo.full_name) return false;
@@ -281,6 +353,9 @@ export function isValuableNewRepo(repo, knownReposSet = new Set(), discoveredHis
 	const text = [repo.full_name, repo.description || '', ...(repo.topics || [])].join(' ');
 	if (NEW_REPO_NOISE_RE.test(text)) return false;
 	if (!repo.description || repo.description.trim().length < 10) return false;
+
+	// 仅靠 xpu 词命中的国产其他加速卡（如百度昆仑芯 XPU / 昇腾）直接跳过
+	if (NON_INTEL_XPU_VENDOR_RE.test(text) && !INTEL_EXPLICIT_REPO_RE.test(text)) return false;
 
 	// 双重校验：必须命中明确 Intel XPU/Arc 信号词，且命中至少一个计算/GPU/推理语义词
 	if (!NEW_REPO_XPU_RE.test(text) || !NEW_REPO_COMPUTE_RE.test(text)) return false;
@@ -297,6 +372,8 @@ export function isValuableNewRepo(repo, knownReposSet = new Set(), discoveredHis
 }
 
 export function scoreItemImportance(item, matchedThreads = []) {
+	if (!isIntelBackendRelevant(item)) return -60;
+
 	let score = 0;
 	const source = (item.source || '').toLowerCase();
 	const title = (item.title || '').toLowerCase();
@@ -442,6 +519,7 @@ ${yesterday}
 - impact：禁止空话（如「可能包含性能改进」「提高正确性」「简化 CI」）。没有具体受影响对象就填 null。minor 条目 impact 填 null。
 
 【事实纪律】
+- 本日报只覆盖 Intel GPU / Arc / XPU / oneAPI / OpenVINO 生态。遇到多平台项目（如 TensorFold、Tessera、KTransformers、Strata、SGLang、vLLM、llama.cpp）的 Release 或 PR 时，只提炼与 Intel GPU/XPU/NPU 相关的改动；若摘要仅涉及 CUDA、Blackwell、Hopper、ROCm、Metal/Apple Silicon 等非 Intel 后端，直接忽略，不得写入 overview 或 items。
 - 报告者提交、维护者未确认的问题（claimOwner="reporter"，rootCauseConfirmed=false），analysis 只能写「报告者认为……」，不得给出根因结论，也不得自行推测根因。
 - 上层绕行或条件规避：isTrueFix=false，analysis 中写明是规避。
 - 测试放宽或跳过：写明「属于测试调整，根因未解决」。

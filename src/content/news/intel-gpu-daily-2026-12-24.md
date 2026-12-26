@@ -1,6 +1,6 @@
 ---
 title: "Intel GPU 技术生态日报 (2026-12-24)"
-description: "SGLang XPU 图模式补齐 prefill/decode 支持；vllm-xpu-kernels 新增宽行 top-k 精确路径；Strata 修复 ASPM 睡眠回归，解码性能提升"
+description: "SGLang XPU 图模式补齐 prefill/decode 支持；vllm-xpu-kernels 新增宽行 top-k 精确路径"
 pubDate: "2026-12-24T08:30:00.000Z"
 tags:
   - Intel
@@ -19,7 +19,6 @@ draft: false
 
 - <span class="news-badge news-badge--merged">Merged</span> **SGLang XPU 图模式补齐 prefill/decode 支持** [详情 →](#sglang-xpu)
 - <span class="news-badge news-badge--merged">Merged</span> **vllm-xpu-kernels 新增宽行 top-k 精确路径** [详情 →](#vllm-xpu-kernels)
-- <span class="news-badge news-badge--merged">Merged</span> **Strata 修复 ASPM 睡眠回归，解码性能提升** [详情 →](#strata)
 
 ## 主流框架与上游集成
 
@@ -28,21 +27,6 @@ draft: false
 - **XPU 图模式补齐 prefill/decode 支持**：重新合入此前被回退的 #54689，并与上游 XPU 图相关改动对齐，补齐了运行时初始化、后端隔离及 decode/prefill 元数据缺口。 [PR #60234](https://github.com/sgl-project/sglang/pull/60234)
 
   > **影响：** SGLang XPU 用户可受益于更完整的图模式支持，提升推理性能。
-
-### Strata
-
-<details class="news-minor">
-<summary>1 项小改动</summary>
-
-- 修复 probe_pcie_h2d_gbps ASPM 睡眠回归：修复 ASPM 睡眠回归，性能提升 [PR #10852](https://github.com/Niko1221/Strata/pull/10852)
-
-</details>
-
-### Tessera
-
-- **Tessera 支持 GLM-5.4 循环解码器**：Tessera v0.8.22 合入 GLM-5.4 循环 MLA 解码器支持，并支持混合 MXFP4/FP8 检查点加载。 [PR #4358](https://github.com/kindlingai/tessera/pull/4358) · [v0.8.22](https://github.com/kindlingai/tessera/releases/tag/v0.8.22)
-
-  > **影响：** 使用 Tessera 的 GLM-5.4 用户可启用新解码器。
 
 ### vLLM XPU
 
@@ -85,15 +69,6 @@ draft: false
 - **inferzero 修复精确模式并加速专家加载**：inferzero 2026.12.23.02 修复了 B 系列和 Alchemist 上的精确模式精度问题，并加速了专家在 RAM 中的生成。 [2026.12.23.02](https://github.com/rizagp/inferzero/releases/tag/2026.12.23.02)
 
   > **影响：** inferzero 用户可获得精度修复和性能提升。
-
-### TensorFold
-
-<details class="news-minor">
-<summary>1 项小改动</summary>
-
-- TensorFold 1.4.9 拆分 Myelin/Hive 代码：TensorFold 1.4.9 拆分代码并优化性能 [v1.4.9](https://github.com/ashhart/TensorFold/releases/tag/v1.4.9)
-
-</details>
 
 ### RustedVINO
 

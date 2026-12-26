@@ -19,6 +19,9 @@ import {
 	extractDriverVersionKey,
 	isValuableNewRepo,
 	selectAtomReleaseEntries,
+	isIntelBackendRelevant,
+	extractIntelReleaseSummary,
+	decodeHtmlEntities,
 } from '../scripts/daily-lib.mjs';
 
 const fixturePath = path.resolve('tests/fixtures/news-replay-sample.json');
@@ -336,5 +339,101 @@ pubDate: "2026-09-19T08:30:00.000Z"
 		const radarCapped = filterAndRankItems(radarFlood, [], 15, 20, 5);
 		expect(radarCapped.filter(i => i.source.includes('开源新项目雷达')).length).toBe(3);
 		expect(radarCapped.some(i => i.source.includes('xe-serve'))).toBe(true);
+	});
+
+	it('blocks Blackwell/CUDA/Metal non-Intel items and extracts Intel-only release excerpts', () => {
+		// 1. 多平台 PR 中混入的 CUDA / Blackwell / 通用 PR 全部拦截
+		expect(isIntelBackendRelevant({
+			source: '上游合入: Tessera (Intel/XPU)',
+			title: 'perf(cuda): optimize Blackwell BF16 matmul, narrow, and fused SwiGLU/multi prefill kernels',
+		})).toBe(false);
+		expect(isIntelBackendRelevant({
+			source: '上游合入: Tessera (Intel/XPU)',
+			title: 'perf(cuda-linear): warp-specialized 2D TMA planar MXFP8 prefill GEMM (WS128)',
+		})).toBe(false);
+		expect(isIntelBackendRelevant({
+			source: '上游合入: Strata (XPU/SYCL)',
+			title: '[Engine] Fix probe_pcie_h2d_gbps ASPM Gen1/Gen2 sleep regression on laptop CUDA GPUs',
+		})).toBe(false);
+		expect(isIntelBackendRelevant({
+			source: '上游合入: Tessera (Intel/XPU)',
+			title: 'feat(mla): add GLM-5.4 looped decoder and mixed MXFP4/FP8 loading',
+		})).toBe(false);
+		expect(scoreItemImportance({
+			source: '上游合入: Tessera (Intel/XPU)',
+			title: 'perf(cuda): optimize Blackwell BF16 matmul',
+			url: 'https://github.com/kindlingai/tessera/pull/4512',
+			summary: 'Blackwell SM100 optimization',
+		})).toBeLessThan(0);
+
+		// 2. 真正的 Intel/XPU/SYCL PR（包括修 XPU 上的 CUDA 假设）必须放行
+		expect(isIntelBackendRelevant({
+			source: '上游合入: vLLM (upstream XPU)',
+			title: '[XPU][KV Connector] Fix MooncakeStoreConnector CUDA assumption on Intel XPU',
+		})).toBe(true);
+		expect(isIntelBackendRelevant({
+			source: '上游合入: Tessera (Intel/XPU)',
+			title: 'intel-attention: add Xe2 SIMD16 block_read8 listed_split on 0xe223',
+		})).toBe(true);
+		expect(isIntelBackendRelevant({
+			source: '上游合入: SGLang (XPU)',
+			title: '[Feat] [Intel] disaggregation: Support PD incremental KV transfer on XPU',
+		})).toBe(true);
+		expect(isIntelBackendRelevant({
+			source: '上游合入: PyTorch (torch.xpu)',
+			title: 'Fix flaky tensor copy check',
+		})).toBe(true);
+		expect(isIntelBackendRelevant({
+			source: '上游合入: llama.cpp (sycl/openvino/intel)',
+			title: 'openvino: multimodal, MoE and recurrent model updates',
+		})).toBe(true);
+
+		// 3. 多平台 Release 只抽取 Intel 行，无 Intel 行的版本（如纯 Apple Silicon / CUDA 版）直接丢弃
+		const cutoff = new Date('2026-12-22T00:00:00.000Z');
+		const multiReleases = [
+			{
+				title: 'TensorFold 1.4.10',
+				updated: '2026-12-25T13:25:00.000Z',
+				rawText: 'Apple Silicon EXL3 decode acceleration\nQwen4 CUDA UTQ serving\nBlackwell sm_120 fast path',
+			},
+			{
+				title: 'v0.8.22',
+				updated: '2026-12-24T03:45:00.000Z',
+				rawText: 'mla: add GLM-5.4 looped decoder\nintel-attention: add Xe2 SIMD16 block_read8 listed_split on 0xe223\ncuda: Blackwell fused SwiGLU',
+			},
+			{
+				title: 'KTransformers v0.7.3',
+				updated: '2026-12-23T12:00:00.000Z',
+				rawText: 'Full fine-tuning on CUDA\nThe Intel and Ascend features below require platform-specific source builds.\nAdded an optional XMX expert backend for Panther Lake integrated GPUs.',
+			},
+		];
+		const excerpts = selectAtomReleaseEntries(multiReleases, { cutoffDate: cutoff, intelOnly: true, maxPerRepo: 2 });
+		expect(excerpts.map(e => e.title)).toEqual(['v0.8.22', 'KTransformers v0.7.3']);
+		expect(excerpts[0].summary).toContain('Xe2 SIMD16');
+		expect(excerpts[0].summary).not.toContain('GLM-5.4');
+		expect(excerpts[0].summary).not.toContain('Blackwell');
+		expect(excerpts[1].summary).toContain('Panther Lake');
+		expect(excerpts[1].summary).not.toContain('CUDA');
+		expect(extractIntelReleaseSummary('No AMD/Intel/Apple hardware on this machine')).toBe('');
+
+		// 4. 新项目雷达排除百度昆仑芯等非 Intel XPU 与无关流体模拟
+		expect(isValuableNewRepo({
+			full_name: 'baidu/vLLM-Kunlun',
+			description: 'Kunlun XPU inference engine plugin for vLLM',
+			stargazers_count: 500,
+		})).toBe(false);
+		expect(isValuableNewRepo({
+			full_name: 'Shamrock-code/Shamrock',
+			description: 'Astrophysics fluid simulation framework supporting SYCL and CUDA',
+			stargazers_count: 72,
+		})).toBe(false);
+		expect(isValuableNewRepo({
+			full_name: 'sgl-project/sgl-kernel-xpu',
+			description: 'Intel XPU optimized kernel library for SGLang inference',
+			stargazers_count: 41,
+		})).toBe(true);
+
+		// 5. HTML 实体解码
+		expect(decodeHtmlEntities('Intel&#039;s &quot;Nova Lake-P&quot; &amp; Xe3P')).toBe('Intel\'s "Nova Lake-P" & Xe3P');
 	});
 });

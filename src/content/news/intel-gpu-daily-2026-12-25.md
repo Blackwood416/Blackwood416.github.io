@@ -43,28 +43,6 @@ draft: false
 
   > **影响：** 提升 Battlemage 等 Xe2 显卡上 F16 KV 模型的解码性能。
 
-### Tessera
-
-- **同形允许就地操作减少引导 logit 暂存**：Tessera 的视图规划器通过派生 `AllowInplace` 新类型，允许同形操作就地执行，从而将引导 logit 的暂存空间减半。内核代码未变，仅规划器改动。 [PR #4375](https://github.com/kindlingai/tessera/pull/4375)
-
-  > **影响：** 减少内存占用，可能提升缓存命中率。
-
-- **折叠 per-128 a8 预处理到后归一化注入**：Tessera 将 per-128 a8 激活量化预处理（`cuda_int8_g_prep_a8`）折叠进 `cuda_hc_post_norm_inject`，减少内核启动次数和内存流量。 [PR #4374](https://github.com/kindlingai/tessera/pull/4374)
-
-  > **影响：** 提升 CUDA int8 路径性能。
-
-- **从 transformers 5 rope_parameters 读取 RoPE 缩放**：Tessera 修复了模型配置读取：transformers 5 将 RoPE 缩放写入 `rope_parameters`，不再有顶层 `rope_scaling`。此改动适配新格式，影响多个模型。 [PR #4387](https://github.com/kindlingai/tessera/pull/4387)
-
-  > **影响：** 修复了使用 transformers 5 配置的模型加载问题。
-
-- **保持采样器输出阶段在重规划期间存活**：Tessera 修复了重规划时采样器输出阶段被错误释放的问题。`drop_idle` 会释放空闲槽位，但采样器输出阶段在重试时可能仍需要，此改动确保其存活。 [PR #4399](https://github.com/kindlingai/tessera/pull/4399)
-
-  > **影响：** 修复了重规划后采样器输出丢失的问题。
-
-- **添加可选 FP8 prefill 内核**：Tessera 为 cuda-stacked-trellis 添加了可选的 FP8 prefill 路径，默认关闭，通过 `prefill_fp8_min_rows` 阈值控制，用于 DeepSeek-V4.1-Flash 等模型。 [PR #4360](https://github.com/kindlingai/tessera/pull/4360)
-
-  > **影响：** 用户可启用 FP8 prefill 以提升性能。
-
 ### vLLM XPU
 
 - **探测对称内存并回退融合 all-gather**：vLLM 在 XPU 上修复了 TP>1 时容器内 `pidfd_getfd` 被阻止导致的崩溃，通过探测对称内存并回退到非融合 all-gather。 [PR #75528](https://github.com/vllm-project/vllm/pull/75528)

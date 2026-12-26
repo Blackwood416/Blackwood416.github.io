@@ -9,6 +9,7 @@ import {
 	extractDriverVersionKey,
 	isValuableNewRepo,
 	selectAtomReleaseEntries,
+	decodeHtmlEntities,
 	buildDailyPrompts,
 	parseDailyJsonOutput,
 	validateDailyJson,
@@ -153,7 +154,6 @@ const ATOM_REPOS = [
 	'itstxl/arcangel',
 	'rizagp/inferzero',
 	'SergiioB/xe-serve',
-	'ashhart/TensorFold',
 	'marfrit/arcint',
 	'Jermalk/rustedvino-oe',
 	'Dosperado74/ollarc-intel',
@@ -166,8 +166,9 @@ const ATOM_REPOS = [
 	'allanmeng/IntelGpu-ComfyUI-Collection',
 ];
 
-// 多平台仓库：仅当完整 release 标题或正文命中 Intel / Arc / XPU 关键词时才收录
+// 多平台仓库：仅当完整 release 标题或正文存在明确 Intel GPU/XPU/NPU 改动行时才收录，并只把相关摘录交给 LLM
 const FILTERED_ATOM_REPOS = [
+	'ashhart/TensorFold',
 	'kvcache-ai/ktransformers',
 	'kindlingai/tessera',
 ];
@@ -185,14 +186,22 @@ async function fetchAtomReleases(repo, { intelOnly = false, maxPerRepo = 2 } = {
 		const entryList = Array.isArray(entries) ? entries : [entries];
 		const normalized = entryList.map(e => {
 			const updatedDate = new Date(e.updated || e.published);
-			const rawContent = extractTextField(e.content).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+			const rawContent = decodeHtmlEntities(
+				extractTextField(e.content)
+					.replace(/<(?:br\s*\/?|\/(?:p|li|h[1-6]|tr|div))>/gi, '\n')
+					.replace(/<[^>]+>/g, ' ')
+			)
+				.split(/\r?\n/)
+				.map(line => line.replace(/\s+/g, ' ').trim())
+				.filter(Boolean)
+				.join('\n');
 			return {
-				source: `GitHub Release: ${repo}`,
-				title: extractTextField(e.title).trim(),
+				source: intelOnly ? `GitHub Release: ${repo}（Intel/XPU 摘录）` : `GitHub Release: ${repo}`,
+				title: decodeHtmlEntities(extractTextField(e.title).trim()),
 				url: e.link?.['@_href'] || e.link,
 				updated: Number.isNaN(updatedDate.getTime()) ? '' : updatedDate.toISOString(),
 				rawText: rawContent,
-				summary: rawContent.slice(0, 300),
+				summary: rawContent.replace(/\s+/g, ' ').slice(0, 300),
 			};
 		});
 
@@ -302,15 +311,15 @@ const SEARCH_QUERIES = [
 	},
 	{
 		label: 'Strata (XPU/SYCL)',
-		query: `repo:Niko1221/Strata is:pr is:merged (xpu OR sycl OR intel OR "level zero") merged:>=${dateCutoffStr}`,
+		query: `repo:Niko1221/Strata is:pr is:merged (xpu OR sycl OR "intel gpu" OR "intel arc" OR "level zero" OR xe2 OR xe3 OR dpas OR battlemage OR alchemist) in:title merged:>=${dateCutoffStr}`,
 	},
 	{
 		label: 'KTransformers (Intel/Arc)',
-		query: `repo:kvcache-ai/ktransformers is:pr is:merged (xpu OR intel OR arc OR sycl) merged:>=${dateCutoffStr}`,
+		query: `repo:kvcache-ai/ktransformers is:pr is:merged (xpu OR sycl OR "intel gpu" OR "intel arc" OR "level zero" OR xe2 OR xe3 OR dpas OR battlemage OR alchemist OR a770 OR b580 OR b60 OR b70 OR "panther lake" OR "lunar lake") in:title merged:>=${dateCutoffStr}`,
 	},
 	{
 		label: 'Tessera (Intel/XPU)',
-		query: `repo:kindlingai/tessera is:pr is:merged (xpu OR intel OR arc OR "level zero" OR xe2 OR dpas) merged:>=${dateCutoffStr}`,
+		query: `repo:kindlingai/tessera is:pr is:merged (xpu OR sycl OR intel OR "level zero" OR xe2 OR xe3 OR dpas OR battlemage OR alchemist) in:title merged:>=${dateCutoffStr}`,
 	},
 ];
 
@@ -363,10 +372,10 @@ async function fetchPhoronix() {
 			if (isIntelGpuRelated(`${item.title || ''} ${desc}`)) {
 				results.push({
 					source: 'Phoronix (Linux Graphics/Driver)',
-					title: item.title,
+					title: decodeHtmlEntities(item.title),
 					url: item.link,
 					updated: pubDate.toISOString(),
-					summary: desc.replace(/<[^>]+>/g, '').slice(0, 250),
+					summary: decodeHtmlEntities(desc.replace(/<[^>]+>/g, '')).slice(0, 250),
 				});
 			}
 		}
@@ -408,10 +417,10 @@ async function fetchDriverNewsFeed(sourceName, url) {
 				const link = typeof item.link === 'string' ? item.link : (item.link?.['@_href'] || '');
 				results.push({
 					source: sourceName,
-					title,
+					title: decodeHtmlEntities(title),
 					url: link,
 					updated: pubDate.toISOString(),
-					summary: desc.replace(/<[^>]+>/g, '').slice(0, 300),
+					summary: decodeHtmlEntities(desc.replace(/<[^>]+>/g, '')).slice(0, 300),
 				});
 			}
 		}
