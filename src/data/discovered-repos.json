@@ -58,5 +58,20 @@
     "fullName": "urakozz/intel-arc-inference-server",
     "stars": 70,
     "lastReported": "2026-12-25"
+  },
+  "baidu/vllm-kunlun": {
+    "fullName": "baidu/vLLM-Kunlun",
+    "stars": 497,
+    "lastReported": "2026-12-26"
+  },
+  "intelpython/dpctl": {
+    "fullName": "IntelPython/dpctl",
+    "stars": 133,
+    "lastReported": "2026-12-26"
+  },
+  "xigh/herbert-vk-q4": {
+    "fullName": "xigh/herbert-vk-q4",
+    "stars": 15,
+    "lastReported": "2026-12-26"
   }
 }
