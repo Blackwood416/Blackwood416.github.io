@@ -73,5 +73,20 @@
     "fullName": "xigh/herbert-vk-q4",
     "stars": 15,
     "lastReported": "2026-12-26"
+  },
+  "lifeidle/muse-glimmer-1.5-30b-benchmarks": {
+    "fullName": "lifeidle/muse-glimmer-1.5-30b-benchmarks",
+    "stars": 38,
+    "lastReported": "2026-12-26"
+  },
+  "sgl-project/sgl-kernel-xpu": {
+    "fullName": "sgl-project/sgl-kernel-xpu",
+    "stars": 41,
+    "lastReported": "2026-12-26"
+  },
+  "shamrock-code/shamrock": {
+    "fullName": "Shamrock-code/Shamrock",
+    "stars": 72,
+    "lastReported": "2026-12-26"
   }
 }
