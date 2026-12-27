@@ -3,6 +3,14 @@
   "sources": [
     {
       "ref": "s1",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "Xiangyu-Hu/SPHinXsys (⭐ 601)",
+      "url": "https://github.com/Xiangyu-Hu/SPHinXsys",
+      "updated": "2026-12-27T03:06:31Z",
+      "score": 33
+    },
+    {
+      "ref": "s2",
       "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
       "title": "Control : RT Reflection fallback to SSR but steals the performance (can also crash when enabling it)",
       "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1693",
@@ -10,7 +18,15 @@
       "score": 32
     },
     {
-      "ref": "s2",
+      "ref": "s3",
+      "source": "GitHub Release: marfrit/arcint",
+      "title": "arcint 2.0.1",
+      "url": "https://github.com/marfrit/arcint/releases/tag/v2.0.1",
+      "updated": "2026-12-27T01:41:04.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s4",
       "source": "GitHub Release: marfrit/arcint",
       "title": "arcint 2.0.0",
       "url": "https://github.com/marfrit/arcint/releases/tag/v2.0.0",
@@ -18,15 +34,23 @@
       "score": 30
     },
     {
-      "ref": "s3",
-      "source": "GitHub Release: marfrit/arcint",
-      "title": "qfndev-history",
-      "url": "https://github.com/marfrit/arcint/releases/tag/qfndev-history",
-      "updated": "2026-12-26T20:25:13.000Z",
-      "score": 30
+      "ref": "s5",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "SYCL: copy same-device tensors with a plain memcpy",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35865",
+      "updated": "2026-12-27T02:51:01Z",
+      "score": 25
     },
     {
-      "ref": "s4",
+      "ref": "s6",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: decode IQ4_NL/IQ4_XS codes with bit logic instead of a table",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35201",
+      "updated": "2026-12-27T02:48:13Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "sycl: use DPAS for F16 KV decode on Xe2 at head size 128",
       "url": "https://github.com/ggml-org/llama.cpp/pull/35447",
@@ -34,7 +58,7 @@
       "score": 25
     },
     {
-      "ref": "s5",
+      "ref": "s8",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "sycl: enable XMX ESIMD kernels on Panther Lake and Wildcat Lake",
       "url": "https://github.com/ggml-org/llama.cpp/pull/35073",
@@ -42,7 +66,7 @@
       "score": 25
     },
     {
-      "ref": "s6",
+      "ref": "s9",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "sycl: remove the buffer reset hook",
       "url": "https://github.com/ggml-org/llama.cpp/pull/35122",
@@ -50,7 +74,7 @@
       "score": 25
     },
     {
-      "ref": "s7",
+      "ref": "s10",
       "source": "上游合入: SGLang (XPU)",
       "title": "[Feat] [Intel] paged-experts: Serve paged experts on Intel XPU",
       "url": "https://github.com/sgl-project/sglang/pull/55740",
@@ -58,71 +82,41 @@
       "score": 25
     },
     {
-      "ref": "s8",
-      "source": "开源新项目雷达 (GitHub Discovery)",
-      "title": "Niluthon/Xenithium (⭐ 118)",
-      "url": "https://github.com/Niluthon/Xenithium",
-      "updated": "2026-12-26T00:05:29Z",
-      "score": 23
-    },
-    {
-      "ref": "s9",
+      "ref": "s11",
       "source": "上游合入: vLLM (upstream XPU)",
       "title": "[XPU][CI] Skip MRV2 mamba prefix cache tests in Intel E2E Core",
       "url": "https://github.com/vllm-project/vllm/pull/77844",
       "updated": "2026-12-27T00:02:03Z",
       "score": 19
-    },
-    {
-      "ref": "s10",
-      "source": "开源新项目雷达 (GitHub Discovery)",
-      "title": "fuadaljami/battlemage-unified (⭐ 37)",
-      "url": "https://github.com/fuadaljami/battlemage-unified",
-      "updated": "2026-12-22T16:56:17Z",
-      "score": 18
     }
   ],
   "output": {
     "overview": [
       {
         "status": "Merged",
-        "title": "llama.cpp SYCL 为 Xe2 引入 DPAS F16 KV 解码内核",
+        "title": "llama.cpp SYCL 新增 DPAS 解码与位逻辑量化，性能提升",
         "refs": [
-          "s4"
+          "s7",
+          "s6"
         ]
       },
       {
         "status": "Merged",
-        "title": "SGLang XPU 支持 Paged Experts 服务 MoE 模型",
+        "title": "SGLang 在 Intel XPU 上支持 Paged Experts",
         "refs": [
-          "s7"
+          "s10"
         ]
       }
     ],
     "items": [
       {
         "refs": [
-          "s4"
+          "s7"
         ],
-        "title": "Xe2 上 F16 KV 解码改用 DPAS 内核",
-        "analysis": "在 Xe2 GPU 上，针对 F16 KV 缓存和 head size 128 的单 token 解码，新增 DPAS 内核。原 tile 内核为每组最多 8 个 query head 重新加载键值，新内核将每次加载共享给最多 16 个 query head，减少内存带宽消耗。",
-        "impact": "使用 Xe2 GPU（如 Arc Battlemage）运行 llama.cpp 且 KV 缓存为 F16、head size 128 的用户，解码性能可能提升。",
-        "brief": "Xe2 解码内核优化，共享 KV 加载",
-        "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s5"
-        ],
-        "title": "Panther Lake 和 Wildcat Lake 启用 XMX ESIMD 内核",
-        "analysis": "将 intel_gpu_ptl_h、intel_gpu_ptl_u 和 intel_gpu_wcl 加入 ggml_sycl_xmx_supports_arch()，使这些新架构能够使用 XMX ESIMD 内核。此前该函数仅列出 Battlemage 系列，导致新平台无法利用 XMX 加速。",
-        "impact": "使用 Panther Lake 或 Wildcat Lake 集显运行 llama.cpp 的用户，可获得 XMX 加速。",
-        "brief": "新平台启用 XMX 加速",
+        "title": "SYCL 用 DPAS 加速 F16 KV 解码",
+        "analysis": "在 Xe2 GPU 上，针对 head size 128 的 F16 KV cache 单 token 解码，新增 DPAS 内核，将键值加载在最多 16 个 query head 间共享，减少重复内存访问。",
+        "impact": "使用 Xe2 且 F16 KV cache 的 llama.cpp 用户解码性能提升。",
+        "brief": "Xe2 上 F16 KV 解码提速",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
@@ -134,71 +128,10 @@
         "refs": [
           "s6"
         ],
-        "title": "移除 SYCL 缓冲区重置钩子",
-        "analysis": "删除 ggml_backend_sycl_buffer_reset 并将 .reset 设为 NULL。由于 #30156 后 init_tensor 对计算用途缓冲区跳过创建 tensor_extras，重置钩子已无必要，移除可简化代码。",
-        "impact": null,
-        "brief": "简化 SYCL 缓冲区管理",
-        "tier": "minor",
-        "changeType": "feature",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s7"
-        ],
-        "title": "SGLang XPU 支持 Paged Experts",
-        "analysis": "为 Intel XPU 移植 Paged Experts 功能，使 MoE 模型在专家超出显存时仍可服务。该功能通过 --enable-paged-experts 启用，是 #46520 计划的一部分。",
-        "impact": "在 Intel XPU 上运行 MoE 模型且专家超出显存的用户，可使用 Paged Experts 功能。",
-        "brief": "XPU 支持 Paged Experts",
-        "tier": "major",
-        "changeType": "feature",
-        "isTrueFix": true,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s9"
-        ],
-        "title": "跳过 Intel CI 中失败的 Mamba 前缀缓存测试",
-        "analysis": "Intel E2E Core CI 中三个 Mamba 前缀缓存测试失败，根因是 #77741 导致 JIT kernel 问题。本次跳过这些测试以修复 CI，属于测试调整，根因未解决。",
-        "impact": null,
-        "brief": "跳过 Mamba 前缀缓存测试",
-        "tier": "minor",
-        "changeType": "test_fix",
-        "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s1"
-        ],
-        "title": "Control 游戏光追回退 SSR 导致性能下降",
-        "analysis": "报告者称在 Control 游戏中启用 RT 反射时回退到 SSR，导致性能下降，且开启时可能崩溃。报告者已确认使用最新驱动，但未提供更多细节。",
-        "impact": null,
-        "brief": "Control 光追回退 SSR 性能问题",
-        "tier": "major",
-        "changeType": "issue_report",
-        "isTrueFix": false,
-        "claimOwner": "reporter",
-        "rootCauseConfirmed": false,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s2",
-          "s3"
-        ],
-        "title": "arcint 2.0.0 发布，基于 llama.cpp 74e7f44",
-        "analysis": "arcint 2.0.0 发布，包含 437 个补丁，基于固定的 llama.cpp 74e7f44。所有性能数据在 Intel A 系列 GPU 上测得。同时归档了已退役的 qfndev 分支。",
-        "impact": "使用 arcint 的 Intel GPU 用户可升级到 2.0.0 获得新补丁。",
-        "brief": "arcint 2.0.0 发布",
+        "title": "SYCL 用位逻辑替代查表解码 IQ4 量化",
+        "analysis": "将 SYCL 后端中 IQ4_NL/IQ4_XS 的 16 项查表替换为无分支位逻辑，一次解码 uint32_t 的 8 个 nibble，消除表查找带来的内存访问瓶颈。",
+        "impact": "使用 IQ4 量化模型的 llama.cpp SYCL 用户解码速度提升。",
+        "brief": "IQ4 量化解码提速",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
@@ -210,10 +143,40 @@
         "refs": [
           "s8"
         ],
-        "title": "Xenithium：面向 Intel Arc Battlemage 的推理引擎",
-        "analysis": "Xenithium 是一个本地 LLM 推理引擎和 OpenAI 兼容服务器，专为 Intel Arc Pro B70/B65/B60/B50（Battlemage）设计，支持单卡或多卡运行。当前 Star 118，使用 C++ 编写。",
-        "impact": null,
-        "brief": "新项目：Arc Battlemage 推理引擎",
+        "title": "SYCL 在 Panther Lake 和 Wildcat Lake 启用 XMX ESIMD",
+        "analysis": "将 intel_gpu_ptl_h、intel_gpu_ptl_u 和 intel_gpu_wcl 加入 ggml_sycl_xmx_supports_arch()，使这些新架构支持 XMX ESIMD 内核。",
+        "impact": "Panther Lake 和 Wildcat Lake 的 llama.cpp 用户可获得 XMX 加速。",
+        "brief": "新架构启用 XMX 加速",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "SYCL 同设备张量拷贝改用 memcpy",
+        "analysis": "修复某些情况下（如图像解码器触发）从同一设备缓冲区到另一缓冲区的拷贝路径，改用普通 memcpy 避免不必要的设备间拷贝。",
+        "impact": "修复潜在的性能问题或错误，影响使用图像解码的 llama.cpp SYCL 用户。",
+        "brief": "同设备拷贝优化",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "SYCL 移除缓冲区重置钩子",
+        "analysis": "移除 ggml_backend_sycl_buffer_reset 并设置 .reset 为 NULL，因为自 #30156 后 init_tensor 对计算用途缓冲区跳过创建 tensor_extras，重置钩子已无用。",
+        "impact": "简化代码，无用户可见影响。",
+        "brief": "清理无用重置钩子",
         "tier": "minor",
         "changeType": "feature",
         "isTrueFix": true,
@@ -225,10 +188,71 @@
         "refs": [
           "s10"
         ],
-        "title": "battlemage-unified：Arc Battlemage 兼容层",
-        "analysis": "battlemage-unified 是一个 Windows 兼容层和桌面启动器，针对 Intel Arc Battlemage 优化，支持多 GPU（Arc/Radeon/GeForce），包含离线着色器预热和 AAA 图形预设。使用 HLSL 编写，Star 37。",
+        "title": "SGLang 在 Intel XPU 上支持 Paged Experts",
+        "analysis": "实现 Paged Experts 的 Intel XPU 移植，使 MoE 模型在专家超出显存时可通过分页方式在 XPU 上运行。",
+        "impact": "Intel XPU 用户可使用 --enable-paged-experts 运行大型 MoE 模型。",
+        "brief": "XPU 支持 Paged Experts",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "vLLM 跳过 Intel CI 中 MRV2 mamba 前缀缓存测试",
+        "analysis": "Intel E2E Core CI 中 test_mamba_prefix_cache_mrv2 等测试失败，根因是 #77741 使 JIT 内核行为变化，属于测试调整，根因未解决。",
         "impact": null,
-        "brief": "新项目：Arc Battlemage 兼容层",
+        "brief": "跳过失败的 mamba 测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3",
+          "s4"
+        ],
+        "title": "arcint 发布 2.0.0 和 2.0.1",
+        "analysis": "arcint 是基于 llama.cpp 的 Intel Arc 优化分支，发布 2.0.0 和 2.0.1，包含 400+ 补丁，性能数据在 Arc Pro B60 上测得。",
+        "impact": "使用 arcint 的 Intel Arc 用户可升级获取最新优化。",
+        "brief": "arcint 发布新版本",
+        "tier": "major",
+        "changeType": "release",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "Control 游戏反射回退导致性能下降或崩溃",
+        "analysis": "社区报告 Control 游戏中 RT 反射回退到 SSR 时性能下降，启用时可能崩溃，但未提供根因。",
+        "impact": "Intel GPU 用户玩 Control 时可能遇到性能或稳定性问题。",
+        "brief": "Control 反射回退问题",
+        "tier": "major",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "SPHinXsys 多物理仿真库支持 SYCL",
+        "analysis": "SPHinXsys 是一个基于 C++ 的多物理仿真库，使用 SYCL 支持 GPU 加速，当前 Star 数 601，面向流体、结构等工程仿真。",
+        "impact": null,
+        "brief": "SYCL 多物理仿真库",
         "tier": "minor",
         "changeType": "feature",
         "isTrueFix": true,
