@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-28",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: overlap K/V staging with compute in the DPAS decode FA kernel",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34832",
+      "updated": "2026-12-27T11:33:36Z",
+      "score": 43
+    },
+    {
+      "ref": "s2",
+      "source": "GitHub Release: allanmeng/IntelGpu-ComfyUI-Collection",
+      "title": "intel-comfyui-guide-20261227",
+      "url": "https://github.com/allanmeng/IntelGpu-ComfyUI-Collection/releases/tag/guide_20261227",
+      "updated": "2026-12-27T10:26:45.000Z",
+      "score": 25
+    },
+    {
+      "ref": "s3",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "jaykwok/jav-sub (⭐ 339)",
+      "url": "https://github.com/jaykwok/jav-sub",
+      "updated": "2026-12-27T17:09:59Z",
+      "score": 23
+    },
+    {
+      "ref": "s4",
+      "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
+      "title": "Arc B580: Crimson Desert 2.07.03 crashes with WATCHDOG dumps, often when opening map or skills menu",
+      "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1701",
+      "updated": "2026-12-28T00:16:58Z",
+      "score": 18
+    },
+    {
+      "ref": "s5",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Intel's Jay Compiler Providing Nice Performance Gains For Intel Gaming / AI / Graphics On Linux",
+      "url": "https://www.phoronix.com/review/intel-jay-linux",
+      "updated": "2026-12-27T20:09:00.000Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "llama.cpp SYCL DPAS 解码内核重叠 K/V 暂存与计算，提升性能",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Released",
+        "title": "IntelGpu-ComfyUI 指南更新，适配 torch 2.16 与 B 系列/A770",
+        "refs": [
+          "s2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "SYCL DPAS 解码内核重叠 K/V 暂存与计算",
+        "analysis": "该 PR 修改了 SYCL DPAS flash attention 解码内核（q8_0 缓存，head size 128），将每个 K/V tile 提前一个步骤加载到寄存器，并在 barrier 之后存储到 SLM，从而与计算重叠，减少等待时间。",
+        "impact": "使用 SYCL 后端且启用 DPAS 解码的 llama.cpp 用户可能获得性能提升。",
+        "brief": "重叠 K/V 暂存与计算，提升解码性能",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "IntelGpu-ComfyUI 指南更新，适配 torch 2.16",
+        "analysis": "该指南更新适配了 aimdo 官方包 0.6.2 和 provider 0.6.2，并切换到 torch 2.16 版本，同时针对 B 系列和 A770 提供了不同的 XPU 构建。",
+        "impact": "使用 Intel GPU 运行 ComfyUI 的用户需要按照新指南更新依赖版本。",
+        "brief": "适配 torch 2.16，更新 B 系列与 A770 依赖",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "jav-sub 项目支持 Intel Arc 实验性 Vulkan",
+        "analysis": "jav-sub 是一个为 JAV 视频生成字幕的开源项目，基于 GGML 运行语音识别与翻译，支持多种后端，其中 Intel Arc 为实验性 Vulkan 支持。当前 Star 数 339。",
+        "impact": null,
+        "brief": "开源字幕工具，Intel Arc 实验性支持",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "Arc B580 运行 Crimson Desert 崩溃，报告看门狗转储",
+        "analysis": "报告者称在 Arc B580 上运行 Crimson Desert 2.07.03 时，打开地图或技能菜单经常崩溃并产生 WATCHDOG 转储。报告者认为这是驱动问题，但尚未得到维护者确认。",
+        "impact": "Arc B580 用户可能遇到游戏崩溃，需关注驱动更新。",
+        "brief": "Arc B580 游戏崩溃，报告者认为是驱动问题",
+        "tier": "major",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "Mesa Jay 编译器为 Xe2/Xe3 带来性能提升",
+        "analysis": "Intel 的 Jay 着色器编译器在 Mesa 26.3 中默认用于 Xe2 和 Xe3 图形，相比旧 BRW 编译器带来性能提升。",
+        "impact": "使用 Xe2/Xe3 集成显卡的 Linux 用户可受益于 Mesa 26.3 的默认编译器。",
+        "brief": "Jay 编译器默认启用，Xe2/Xe3 性能提升",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
