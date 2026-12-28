@@ -11,6 +11,22 @@
     },
     {
       "ref": "s2",
+      "source": "GitHub Release: vllm-project/vllm-xpu-kernels",
+      "title": "v0.1.19 release",
+      "url": "https://github.com/vllm-project/vllm-xpu-kernels/releases/tag/v0.1.19",
+      "updated": "2026-12-28T03:28:25.000Z",
+      "score": 40
+    },
+    {
+      "ref": "s3",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "deepseek-ai/DeepJIT (⭐ 509)",
+      "url": "https://github.com/deepseek-ai/DeepJIT",
+      "updated": "2026-12-28T04:44:39Z",
+      "score": 33
+    },
+    {
+      "ref": "s4",
       "source": "GitHub Release: allanmeng/IntelGpu-ComfyUI-Collection",
       "title": "intel-comfyui-guide-20261227",
       "url": "https://github.com/allanmeng/IntelGpu-ComfyUI-Collection/releases/tag/guide_20261227",
@@ -18,15 +34,87 @@
       "score": 25
     },
     {
-      "ref": "s3",
-      "source": "开源新项目雷达 (GitHub Discovery)",
-      "title": "jaykwok/jav-sub (⭐ 339)",
-      "url": "https://github.com/jaykwok/jav-sub",
-      "updated": "2026-12-27T17:09:59Z",
-      "score": 23
+      "ref": "s5",
+      "source": "上游合入: intel/torch-xpu-ops",
+      "title": "[sycltla] Enable CRI AOT, architecture whitelist, and auto-GRF for FlashAttention",
+      "url": "https://github.com/intel/torch-xpu-ops/pull/6924",
+      "updated": "2026-12-28T03:08:25Z",
+      "score": 25
     },
     {
-      "ref": "s4",
+      "ref": "s6",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Perf][XPU][Kernel] Optimize sparse MLA prefill kernel memory accesses and masked chunks",
+      "url": "https://github.com/vllm-project/vllm/pull/77217",
+      "updated": "2026-12-28T06:15:28Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] publish triton-xpu/vllm-xpu-kernels whls for torch 2.16 upgrade",
+      "url": "https://github.com/vllm-project/vllm/pull/78391",
+      "updated": "2026-12-28T06:04:02Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Enable DeepSeek-V4 modeling with DeepKLOX and SP ShardQ",
+      "url": "https://github.com/vllm-project/vllm/pull/75210",
+      "updated": "2026-12-28T04:54:09Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][MoE] Enable SiTU activation in XPU fused MoE",
+      "url": "https://github.com/vllm-project/vllm/pull/77433",
+      "updated": "2026-12-28T03:39:48Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: fix TIMESTEP_EMBEDDING padding for an odd dim",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35998",
+      "updated": "2026-12-28T05:03:07Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: add GGML_SYCL_DNN_DETERMINISTIC to request oneDNN deterministic matmul",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35259",
+      "updated": "2026-12-28T01:28:23Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: gdn fused prefill optimization",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35005",
+      "updated": "2026-12-28T00:49:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s13",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: zero tensors without GGML_TENSOR_FLAG_COMPUTE in comm_allreduce_tensor",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35716",
+      "updated": "2026-12-28T00:44:01Z",
+      "score": 25
+    },
+    {
+      "ref": "s14",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Feat] [Intel] attention: Default XPU MHA attention to intel_xpu",
+      "url": "https://github.com/sgl-project/sglang/pull/53283",
+      "updated": "2026-12-28T02:01:51Z",
+      "score": 25
+    },
+    {
+      "ref": "s15",
       "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
       "title": "Arc B580: Crimson Desert 2.07.03 crashes with WATCHDOG dumps, often when opening map or skills menu",
       "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1701",
@@ -34,7 +122,7 @@
       "score": 18
     },
     {
-      "ref": "s5",
+      "ref": "s16",
       "source": "Phoronix (Linux Graphics/Driver)",
       "title": "Intel's Jay Compiler Providing Nice Performance Gains For Intel Gaming / AI / Graphics On Linux",
       "url": "https://www.phoronix.com/review/intel-jay-linux",
@@ -46,14 +134,14 @@
     "overview": [
       {
         "status": "Merged",
-        "title": "llama.cpp SYCL DPAS 解码内核重叠 K/V 暂存与计算，提升性能",
+        "title": "llama.cpp SYCL DPAS 解码 FA 内核重叠 K/V 暂存与计算",
         "refs": [
           "s1"
         ]
       },
       {
         "status": "Released",
-        "title": "IntelGpu-ComfyUI 指南更新，适配 torch 2.16 与 B 系列/A770",
+        "title": "vllm-xpu-kernels v0.1.19 发布，升级至 PyTorch 2.16",
         "refs": [
           "s2"
         ]
@@ -64,9 +152,9 @@
         "refs": [
           "s1"
         ],
-        "title": "SYCL DPAS 解码内核重叠 K/V 暂存与计算",
-        "analysis": "该 PR 修改了 SYCL DPAS flash attention 解码内核（q8_0 缓存，head size 128），将每个 K/V tile 提前一个步骤加载到寄存器，并在 barrier 之后存储到 SLM，从而与计算重叠，减少等待时间。",
-        "impact": "使用 SYCL 后端且启用 DPAS 解码的 llama.cpp 用户可能获得性能提升。",
+        "title": "DPAS 解码 FA 内核重叠 K/V 暂存与计算",
+        "analysis": "该 PR 将 SYCL DPAS flash attention 解码内核中 K/V 瓦片的加载提前一步，并在 barrier 后存储到 SLM，从而与计算重叠，减少等待时间。",
+        "impact": "使用 q8_0 缓存且 head size 为 128 的 llama.cpp SYCL 用户可能获得解码性能提升。",
         "brief": "重叠 K/V 暂存与计算，提升解码性能",
         "tier": "major",
         "changeType": "feature",
@@ -79,12 +167,12 @@
         "refs": [
           "s2"
         ],
-        "title": "IntelGpu-ComfyUI 指南更新，适配 torch 2.16",
-        "analysis": "该指南更新适配了 aimdo 官方包 0.6.2 和 provider 0.6.2，并切换到 torch 2.16 版本，同时针对 B 系列和 A770 提供了不同的 XPU 构建。",
-        "impact": "使用 Intel GPU 运行 ComfyUI 的用户需要按照新指南更新依赖版本。",
-        "brief": "适配 torch 2.16，更新 B 系列与 A770 依赖",
+        "title": "vllm-xpu-kernels v0.1.19 发布",
+        "analysis": "该版本升级工具链至 PyTorch 2.16.0+xpu 和 Python 3.11-3.14，上游合入 Xe3P 分组 GEMM 和注意力内核（包括全 FP8 chunk prefill），扩展采样、量化、KV-cache offload 操作，并增加可导出的 Level Zero VMM 内存。",
+        "impact": "使用 vLLM XPU 后端的用户应升级到该版本以获取新特性和性能改进。",
+        "brief": "升级至 PyTorch 2.16，新增 Xe3P 内核等",
         "tier": "major",
-        "changeType": "driver_update",
+        "changeType": "feature",
         "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
@@ -94,10 +182,10 @@
         "refs": [
           "s3"
         ],
-        "title": "jav-sub 项目支持 Intel Arc 实验性 Vulkan",
-        "analysis": "jav-sub 是一个为 JAV 视频生成字幕的开源项目，基于 GGML 运行语音识别与翻译，支持多种后端，其中 Intel Arc 为实验性 Vulkan 支持。当前 Star 数 339。",
+        "title": "DeepJIT：xPU 内核 JIT 编译库",
+        "analysis": "DeepJIT 是一个轻量级库，用于 xPU 内核的 JIT 编译，当前 Star 数 509。底层技术栈可能涉及 SYCL/Level Zero 等，但摘要未明确。",
         "impact": null,
-        "brief": "开源字幕工具，Intel Arc 实验性支持",
+        "brief": "新项目：xPU 内核 JIT 编译库",
         "tier": "minor",
         "changeType": "feature",
         "isTrueFix": true,
@@ -109,10 +197,175 @@
         "refs": [
           "s4"
         ],
-        "title": "Arc B580 运行 Crimson Desert 崩溃，报告看门狗转储",
-        "analysis": "报告者称在 Arc B580 上运行 Crimson Desert 2.07.03 时，打开地图或技能菜单经常崩溃并产生 WATCHDOG 转储。报告者认为这是驱动问题，但尚未得到维护者确认。",
-        "impact": "Arc B580 用户可能遇到游戏崩溃，需关注驱动更新。",
-        "brief": "Arc B580 游戏崩溃，报告者认为是驱动问题",
+        "title": "ComfyUI Intel GPU 优化指南更新",
+        "analysis": "该指南更新至 20261227 版本，适配 aimdo 0.6.2 和 kitchen 0.2.45，并升级至 torch 2.16 系列。",
+        "impact": "使用 Intel GPU 运行 ComfyUI 的用户可参考此指南进行优化。",
+        "brief": "ComfyUI Intel GPU 优化指南更新",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "torch-xpu-ops 启用 CRI AOT 和自动 GRF",
+        "analysis": "该 PR 为 FlashAttention 启用 CRI AOT 编译、架构白名单和自动 GRF，通过共享 Xe20 内核路径支持 Crescent Island。",
+        "impact": "使用 Crescent Island 的 torch-xpu-ops 用户可能获得 FlashAttention 性能提升。",
+        "brief": "FlashAttention 支持 CRI AOT 和自动 GRF",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "优化稀疏 MLA prefill 内核内存访问",
+        "analysis": "该 PR 优化了稀疏 MLA prefill 内核的内存访问和掩码块处理，针对 DeepSeek-V4 prefill 在 Intel Arc Pro B60 上耗时占比高的问题。",
+        "impact": "使用 DeepSeek-V4 且运行在 Intel XPU 上的 vLLM 用户可能获得 prefill 性能提升。",
+        "brief": "优化稀疏 MLA prefill 内核，提升性能",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "发布 triton-xpu 和 vllm-xpu-kernels 的 torch 2.16 版本",
+        "analysis": "该 PR 发布 triton-xpu v3.9.1 和 vllm-xpu-kernels v0.1.19 的 wheel 包，以支持 torch 2.16 升级。",
+        "impact": "vLLM XPU 用户可升级到这些 wheel 包以使用 torch 2.16。",
+        "brief": "发布 torch 2.16 兼容的 wheel 包",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "vLLM XPU 启用 DeepSeek-V4 建模",
+        "analysis": "该 PR 启用 DeepSeek-V4 在 Intel XPU 上的建模，使用 intel/DeepKLOX 内核和 Sequence-Parallel ShardQ 基础设施，针对 Intel Xe3P 架构。",
+        "impact": "使用 DeepSeek-V4 且运行在 Intel Xe3P 上的 vLLM 用户将获得支持。",
+        "brief": "启用 DeepSeek-V4 建模，支持 Xe3P",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "XPU fused MoE 启用 SiTU 激活",
+        "analysis": "该 PR 在 XPU fused MoE 后端启用 SiTU 激活支持，因为 vllm-xpu-kernels 0.1.18 已支持 SiTU 激活，但 XPUExperts 未声明该激活类型。",
+        "impact": "使用 SiTU 激活的 MoE 模型在 vLLM XPU 上现在可以正常工作。",
+        "brief": "XPU MoE 支持 SiTU 激活",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "修复 TIMESTEP_EMBEDDING 奇数维度填充",
+        "analysis": "该 PR 修复了 SYCL 后端 TIMESTEP_EMBEDDING 在奇数维度且 dim/2 为 256 的倍数时未写入零填充的问题，通过调整 launch range 覆盖 (dim+1)/2 个 lane。",
+        "impact": "使用 TIMESTEP_EMBEDDING 且维度为奇数的 llama.cpp SYCL 用户将获得正确结果。",
+        "brief": "修复 TIMESTEP_EMBEDDING 奇数维度填充",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "新增 GGML_SYCL_DNN_DETERMINISTIC 环境变量",
+        "analysis": "该 PR 添加 GGML_SYCL_DNN_DETERMINISTIC 环境变量（默认 0），用于请求 oneDNN 确定性模式，解决某些 GEMM 形状在 K 归约时跨 work-group 导致的不确定性。",
+        "impact": "需要确定性结果的 llama.cpp SYCL 用户可设置该环境变量。",
+        "brief": "新增 oneDNN 确定性模式开关",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "gdn fused prefill 优化",
+        "analysis": "该 PR 为 Qwen3.8 和 Qwen4 模型的 gated delta net 层添加更快的 prompt 处理路径，将逐 token 处理改为 32/64 token 块处理，并优化大部分计算。",
+        "impact": "使用 Qwen3.8 或 Qwen4 模型的 llama.cpp SYCL 用户可能获得 prefill 性能提升。",
+        "brief": "gdn fused prefill 优化，提升 prompt 处理速度",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "修复 comm_allreduce_tensor 中未计算张量求和问题",
+        "analysis": "该 PR 修复了在非对称 --split-mode tensor 下，零大小切片中 GGML_TENSOR_FLAG_COMPUTE 标志被清除的张量仍被求和到活动设备输出，导致未初始化数据混合的问题。",
+        "impact": "使用非对称张量并行的 llama.cpp SYCL 用户将获得正确结果。",
+        "brief": "修复 comm_allreduce_tensor 未计算张量求和",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s14"
+        ],
+        "title": "SGLang XPU 默认 MHA 后端改为 intel_xpu",
+        "analysis": "该 PR 修复了 SGLang 在 XPU 上未指定后端时默认使用 triton 的问题，因为 fa3 和 flashinfer 没有 XPU 内核，现在默认使用 intel_xpu 后端。",
+        "impact": "SGLang XPU 用户将默认使用 intel_xpu 注意力后端，可能获得更好性能。",
+        "brief": "SGLang XPU 默认注意力后端改为 intel_xpu",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s15"
+        ],
+        "title": "Arc B580 运行 Crimson Desert 崩溃",
+        "analysis": "报告者称 Arc B580 在运行 Crimson Desert 2.07.03 时崩溃，出现 WATCHDOG dumps，常在打开地图或技能菜单时发生。报告者已使用最新驱动。",
+        "impact": "Arc B580 用户可能遇到此问题，需关注驱动更新。",
+        "brief": "Arc B580 运行 Crimson Desert 崩溃",
         "tier": "major",
         "changeType": "issue_report",
         "isTrueFix": false,
@@ -122,12 +375,12 @@
       },
       {
         "refs": [
-          "s5"
+          "s16"
         ],
-        "title": "Mesa Jay 编译器为 Xe2/Xe3 带来性能提升",
-        "analysis": "Intel 的 Jay 着色器编译器在 Mesa 26.3 中默认用于 Xe2 和 Xe3 图形，相比旧 BRW 编译器带来性能提升。",
-        "impact": "使用 Xe2/Xe3 集成显卡的 Linux 用户可受益于 Mesa 26.3 的默认编译器。",
-        "brief": "Jay 编译器默认启用，Xe2/Xe3 性能提升",
+        "title": "Intel Jay 编译器为 Linux 带来性能提升",
+        "analysis": "Intel 的 Jay 着色器编译器在 Mesa 中已成熟，作为旧 BRW 编译器的替代，在 Mesa 26.3 中默认用于 Xe2 和 Xe3 图形，带来性能提升。",
+        "impact": "使用 Xe2/Xe3 显卡的 Linux 用户将受益于默认启用 Jay 编译器。",
+        "brief": "Jay 编译器默认用于 Xe2/Xe3，性能提升",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": true,
