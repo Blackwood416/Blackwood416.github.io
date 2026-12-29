@@ -1,0 +1,324 @@
+{
+  "date": "2026-12-29",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[TritonIntelGPU] Keep the #7854 dp4a lowering for IGC older than 2.42 (#9040)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/3eba62f39336be91538150f1354d2c33d04ab4f9",
+      "updated": "2026-12-28T14:20:25Z",
+      "score": 57
+    },
+    {
+      "ref": "s2",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Bugfix][XPU] Update DeepSeek-V4 SP ShardQ for ShardQMetadata API from #71466",
+      "url": "https://github.com/vllm-project/vllm/pull/78397",
+      "updated": "2026-12-28T12:35:53Z",
+      "score": 43
+    },
+    {
+      "ref": "s3",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Fix] [Intel] deepseek_v4: Disable the FP8 wo_a GEMM on XPU",
+      "url": "https://github.com/sgl-project/sglang/pull/62437",
+      "updated": "2026-12-28T12:02:21Z",
+      "score": 43
+    },
+    {
+      "ref": "s4",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "dftfeDevelopers/dftfe (⭐ 167)",
+      "url": "https://github.com/dftfeDevelopers/dftfe",
+      "updated": "2026-12-28T21:06:09Z",
+      "score": 33
+    },
+    {
+      "ref": "s5",
+      "source": "GitHub Release: rizagp/inferzero",
+      "title": "2026.12.28.01",
+      "url": "https://github.com/rizagp/inferzero/releases/tag/2026.12.28.01",
+      "updated": "2026-12-28T17:48:07.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s6",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "offbyonebit/arc-llama (⭐ 22)",
+      "url": "https://github.com/offbyonebit/arc-llama",
+      "updated": "2026-12-28T23:37:06Z",
+      "score": 28
+    },
+    {
+      "ref": "s7",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Link libtorch only into spirv_utils, so INJECT_PYTORCH keeps the JIT probes (#9373)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/0555233a01fa2e54cced534b6889ceaf7c41b4ea",
+      "updated": "2026-12-28T09:30:31Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[BACKEND] Preserve Intel barrier memory domains by lowering to triton_gen.barrier with the appropriate memory fence (#8688)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/61da8059ce03453470bea8ca60c74aadc28ec355",
+      "updated": "2026-12-28T07:10:09Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: quantize a strided src1 in the layout MMVQ reads",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34070",
+      "updated": "2026-12-28T22:13:38Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: support non-contiguous inputs in ARGMAX, CROSS_ENTROPY_LOSS and unary ops",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35770",
+      "updated": "2026-12-28T00:39:36Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Feat] [Intel] attention: Long-context decode context parallelism for MLA on Intel XPU",
+      "url": "https://github.com/sgl-project/sglang/pull/54971",
+      "updated": "2026-12-28T14:50:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s12",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Doc] [Intel] docs: Update the XPU&CPU Docker version to v1.0.1",
+      "url": "https://github.com/sgl-project/sglang/pull/62399",
+      "updated": "2026-12-28T08:24:42Z",
+      "score": 23
+    },
+    {
+      "ref": "s13",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "YamsSE/Arc-Power (⭐ 56)",
+      "url": "https://github.com/YamsSE/Arc-Power",
+      "updated": "2026-12-28T22:51:16Z",
+      "score": 18
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Triton XPU 保留旧 dp4a 降级以兼容旧 IGC 驱动",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "SGLang 在 Intel XPU 上禁用 FP8 wo_a GEMM 避免崩溃",
+        "refs": [
+          "s3"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "保留旧 dp4a 降级以兼容旧 IGC",
+        "analysis": "针对 compute-runtime 26.40.40196 之前驱动所带的 IGC 2.42 以下版本，缺少 dp4a fold 修复，因此保留 #7854 的降级路径，避免在这些旧驱动上产生错误结果。",
+        "impact": "使用旧驱动（IGC < 2.42）的 Triton XPU 用户，确保继续使用旧降级路径。",
+        "brief": "保留旧 dp4a 降级以兼容旧 IGC",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "更新 DeepSeek-V4 SP ShardQ 以适配新 API",
+        "analysis": "上游 PR #71466 将 ShardQSplit 替换为 ShardQMetadata，并重命名了 sequence_parallel 为 q_proj_pcp 等，此改动同步更新 XPU 路径以匹配新 API。",
+        "impact": "使用 DeepSeek-V4 序列并行推理的 vLLM XPU 用户，需更新到包含此修复的版本。",
+        "brief": "更新 DeepSeek-V4 SP ShardQ 以适配新 API",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "禁用 FP8 wo_a GEMM 避免 XPU 崩溃",
+        "analysis": "DeepSeek-V4-Flash 在 Intel XPU 上启动崩溃，因为 FP8 wo_a 路径调用 deep_gemm.fp8_einsum，而 DeepGEMM 无 XPU 构建。此改动在 XPU 上默认关闭该标志，与 CUDA/ROCm/NPU 行为一致。",
+        "impact": "SGLang XPU 用户运行 DeepSeek-V4 时避免崩溃，但可能损失 FP8 性能。",
+        "brief": "禁用 FP8 wo_a GEMM 避免 XPU 崩溃",
+        "tier": "major",
+        "changeType": "workaround",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "DFT-FE 支持 SYCL 后端",
+        "analysis": "DFT-FE 是使用有限元进行实空间 DFT 计算的开源项目，支持 CUDA、HIP 和 SYCL，当前 Star 167。SYCL 后端使其可在 Intel GPU 上运行。",
+        "impact": null,
+        "brief": "DFT-FE 支持 SYCL 后端",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "inferzero 提升 Arc 长提示性能",
+        "analysis": "inferzero 发布新版本，针对 Arc 显卡和笔记本优化长提示处理，支持多会话并发，并为 DeepSeek 和 Gemma 4 分离 Engram 文件。Gemma 4 暂不支持，需等待重写。",
+        "impact": "使用 inferzero 的 Arc 用户可体验长提示加速，但 Gemma 4 用户需停留在旧版。",
+        "brief": "inferzero 提升 Arc 长提示性能",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "arc-llama 提供即插即用 llama.cpp 运行时",
+        "analysis": "arc-llama 是一个 Python 项目，自动检测 Intel Arc GPU 并选择安全的 SYCL 默认值，提供 OpenAI 兼容 API，当前 Star 22。",
+        "impact": null,
+        "brief": "arc-llama 提供即插即用 llama.cpp 运行时",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "仅将 libtorch 链接到 spirv_utils",
+        "analysis": "修复 #9372，当 INJECT_PYTORCH=True 时，所有辅助模块都链接了 libtorch，但只有 spirv_utils 需要，导致 JIT 探针失效。此改动限制链接范围。",
+        "impact": "使用 INJECT_PYTORCH 的 Triton XPU 开发者，JIT 探针功能恢复正常。",
+        "brief": "仅将 libtorch 链接到 spirv_utils",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "保留 Intel barrier 内存域",
+        "analysis": "改进 Intel TargetInfo 的 barrier 降级，使 Triton 同步作用域和内存域精确映射到 triton_gen.barrier 及相应内存栅栏，确保内存语义正确。",
+        "impact": "使用 Triton XPU 编写涉及 barrier 同步的内核，内存一致性得到保证。",
+        "brief": "保留 Intel barrier 内存域",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "SYCL 量化非连续 src1 以匹配 MMVQ 布局",
+        "analysis": "当 src1 非连续时，ggml_sycl_op_mul_mat 复制到稠密缓冲区并用硬编码 quantize_q8_1 量化，但 MMVQ 内核期望 quantize_and_reorder_q8_1_soa 布局，导致错误。此改动修复布局不匹配。",
+        "impact": "使用 llama.cpp SYCL 后端且涉及非连续权重的用户，推理结果正确性得到修复。",
+        "brief": "SYCL 量化非连续 src1 以匹配 MMVQ 布局",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "SYCL 支持非连续输入的多类算子",
+        "analysis": "修复 #35537 中 SYCL 算子对非连续输入的处理：ARGMAX、CROSS_ENTROPY_LOSS 等之前会中止，LEAKY_RELU 等返回错误值。此改动使这些算子正确处理非连续输入。",
+        "impact": "使用 llama.cpp SYCL 后端且输入非连续的推理场景，相关算子不再出错。",
+        "brief": "SYCL 支持非连续输入的多类算子",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "Intel XPU 支持 MLA 长上下文解码并行",
+        "analysis": "此前 XPU 上 --dcp-size > 1 仅支持 MHA/GQA，但 MLA 的单一潜在 KV 头在 TP 上复制，TP 无法增加 KV 容量。此改动允许密集 MLA 和稀疏 DSA 在 XPU 上使用 DCP。",
+        "impact": "SGLang XPU 用户运行 MLA 模型（如 DeepSeek）时，可通过 DCP 扩展长上下文解码。",
+        "brief": "Intel XPU 支持 MLA 长上下文解码并行",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "更新 XPU Docker 版本至 v1.0.1",
+        "analysis": "SGLang 发布 XPU Docker v1.0.1，更新 cookbook 中的拉取命令。",
+        "impact": null,
+        "brief": "更新 XPU Docker 版本至 v1.0.1",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s13"
+        ],
+        "title": "Arc-Power 提供 Intel Arc 调优工具",
+        "analysis": "Arc-Power 是一个基于 Rust/Tauri 的轻量级调优和管理软件，支持超频、降压和监控，使用 IGCL、RTSS 等，当前 Star 56。",
+        "impact": null,
+        "brief": "Arc-Power 提供 Intel Arc 调优工具",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
