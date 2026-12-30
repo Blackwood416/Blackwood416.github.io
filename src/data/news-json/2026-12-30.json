@@ -6,7 +6,7 @@
       "source": "GitHub Release: SergiioB/xe-serve",
       "title": "xe-serve v0.20.1 — NemoChonk --devices all --pp auto hotfix",
       "url": "https://github.com/SergiioB/xe-serve/releases/tag/v0.20.1",
-      "updated": "2026-12-29T23:28:43.000Z",
+      "updated": "2026-12-30T00:41:27.000Z",
       "score": 62
     },
     {
@@ -44,13 +44,45 @@
     {
       "ref": "s6",
       "source": "上游合入: vLLM (upstream XPU)",
-      "title": "[XPU] upgrade to torch 2.16",
-      "url": "https://github.com/vllm-project/vllm/pull/72317",
-      "updated": "2026-12-29T09:21:28Z",
+      "title": "[XPU] Enable DeepSeek-V4.1 Flash modeling with DeepKLOX and SP ShardQ",
+      "url": "https://github.com/vllm-project/vllm/pull/75211",
+      "updated": "2026-12-30T06:52:05Z",
       "score": 25
     },
     {
       "ref": "s7",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][Quantization] Expose MXFP8 input quant key in online and INC linear methods",
+      "url": "https://github.com/vllm-project/vllm/pull/78645",
+      "updated": "2026-12-30T05:46:47Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] Support mm_prefix bidirectional mask in FlashAttention",
+      "url": "https://github.com/vllm-project/vllm/pull/72369",
+      "updated": "2026-12-30T05:41:36Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[Bugfix][XPU][Quantization] Resolve group_size=-1 to partition input size in XPU int4 linear kernels",
+      "url": "https://github.com/vllm-project/vllm/pull/78416",
+      "updated": "2026-12-30T04:48:14Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][Model][Quantization][Spec Decode] Inkling 2 on Intel XPU: text models, DSpark and vision",
+      "url": "https://github.com/vllm-project/vllm/pull/71263",
+      "updated": "2026-12-30T03:49:00Z",
+      "score": 25
+    },
+    {
+      "ref": "s11",
       "source": "上游合入: llama.cpp (sycl/openvino/intel)",
       "title": "ci, tests, backends : fix recurring CI failures (HRX, Metal, OpenVINO, test-backend-ops)",
       "url": "https://github.com/ggml-org/llama.cpp/pull/36186",
@@ -58,7 +90,7 @@
       "score": 25
     },
     {
-      "ref": "s8",
+      "ref": "s12",
       "source": "上游合入: SGLang (XPU)",
       "title": "[Feat] [Intel] pp: Support long-context pipeline parallelism on Intel XPU",
       "url": "https://github.com/sgl-project/sglang/pull/51202",
@@ -70,30 +102,45 @@
     "overview": [
       {
         "status": "Merged",
-        "title": "Intel Triton 后端修复 GRF 溢出重建与掩码优化问题",
+        "title": "vLLM 为 Intel XPU 启用 DeepSeek-V4.1 Flash 建模",
         "refs": [
-          "s2",
-          "s5"
+          "s6"
         ]
       },
       {
         "status": "Merged",
-        "title": "SGLang 在 Intel XPU 上支持长上下文流水线并行",
+        "title": "Triton XPU 修复 GRF 溢出重建与掩码优化问题",
         "refs": [
-          "s8"
+          "s2",
+          "s5"
         ]
       }
     ],
     "items": [
       {
         "refs": [
+          "s1"
+        ],
+        "title": "修复单 GPU 回归的 hotfix",
+        "analysis": "修复 v0.20.0 中 --devices all --pp auto 在非 KroQ 检查点上错误折叠到 1 GPU 的问题，根因是 --pp auto 同时设置了 pp_auto 和 pp_set。",
+        "impact": "使用 xe-serve 且依赖自动流水线并行的用户应升级到 v0.20.1。",
+        "brief": "修复单 GPU 回归的 hotfix",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
           "s2"
         ],
         "title": "跳过 IGC 已选 GRF 模式的重建",
-        "analysis": "当 IGC 已选择大 GRF 模式时，跳过默认 GRF 构建的溢出重建，避免不必要的重建开销。该改动是 GRF 溢出重建稳定性修复的一部分，此前曾回退微小 spill 跳过优化以保障正确性。",
-        "impact": "使用 Intel GPU 的 Triton 用户可能受益于更快的编译时间，但需注意正确性验证。",
+        "analysis": "当 IGC 已选择大 GRF 模式时，跳过默认 GRF 构建的溢出重建，避免不必要的重建开销。属于稳定性优化，根因是溢出重建逻辑的冗余。",
+        "impact": "使用 Triton XPU 后端且遇到 GRF 溢出重建的用户可能受益于更快的编译。",
         "brief": "跳过 IGC 已选 GRF 模式的重建",
-        "tier": "major",
+        "tier": "minor",
         "changeType": "bugfix",
         "isTrueFix": true,
         "claimOwner": "maintainer",
@@ -102,11 +149,41 @@
       },
       {
         "refs": [
+          "s3"
+        ],
+        "title": "发布原生 KroQ 量化支持",
+        "analysis": "xe-serve v0.20.0 引入原生 KroQ 量化，支持所有 12 个引擎，提供 37 个分数 bpw 档位，并兼容旧版 XEV4/XEZ4。",
+        "impact": "使用 xe-serve 的用户可以尝试 KroQ 量化模型，获得更低的比特率。",
+        "brief": "发布原生 KroQ 量化支持",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "支持外部 triton-intel 扩展基准测试",
+        "analysis": "在基准测试和报告中支持外部 triton-intel 扩展，并保持其数据库系列与内部 fork 分离。属于测试基础设施改进。",
+        "impact": null,
+        "brief": "支持外部 triton-intel 扩展基准测试",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
           "s5"
         ],
         "title": "修复向量广播掩码收窄问题",
-        "analysis": "修复 OptimizeLoadMasks 中错误地将向量广播的掩码收窄为 tile 掩码的问题，该问题影响 SGLang Mamba2 内核的正确性。通过避免对向量广播进行掩码收窄，确保加载操作的正确性。",
-        "impact": "使用 SGLang Mamba2 的 Intel GPU 用户将获得正确性修复。",
+        "analysis": "修复 narrowMasksByUse 错误地将 select 条件与 rank-1 load 的掩码进行 AND 操作，导致 SGLang Mamba2 内核中掩码被错误收窄的问题。",
+        "impact": "使用 SGLang Mamba2 且依赖 Triton XPU 后端的用户可能受益于正确性修复。",
         "brief": "修复向量广播掩码收窄问题",
         "tier": "major",
         "changeType": "bugfix",
@@ -117,28 +194,27 @@
       },
       {
         "refs": [
-          "s8"
+          "s6"
         ],
-        "title": "支持 Intel XPU 长上下文流水线并行",
-        "analysis": "SGLang 在 Intel XPU 上验证并支持长上下文流水线并行路径，此前该路径未在 XPU 上验证。在八张 Arc Pro B60 上测试通过，扩展了 XPU 的流水线并行能力。",
-        "impact": "使用 Intel Arc Pro B60 的 SGLang 用户可启用长上下文流水线并行。",
-        "brief": "支持 Intel XPU 长上下文流水线并行",
+        "title": "启用 DeepSeek-V4.1 Flash 建模",
+        "analysis": "为 Intel XPU 启用 DeepSeek-V4.1 Flash 建模，使用 DeepKLOX 内核、SP-fused ShardQ、Engram 和 DSpark 推测解码，支持 Xe3P (CRI)。",
+        "impact": "在 Intel Xe3P 上运行 DeepSeek-V4.1 的用户可以使用 Flash 建模获得性能提升。",
+        "brief": "启用 DeepSeek-V4.1 Flash 建模",
         "tier": "major",
         "changeType": "feature",
         "isTrueFix": false,
         "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
+        "rootCauseConfirmed": false,
         "threadId": null
       },
       {
         "refs": [
-          "s1",
-          "s3"
+          "s7"
         ],
-        "title": "xe-serve 发布 v0.20.1 修复单 GPU 回归",
-        "analysis": "xe-serve v0.20.1 修复了 v0.20.0 中 --devices all --pp auto 在非 KroQ 检查点上导致单 GPU 回归的问题。v0.20.0 引入了原生 KroQ 量化支持，但该回归影响多 GPU 自动流水线并行。",
-        "impact": "使用 xe-serve 且依赖 --pp auto 的用户应升级到 v0.20.1。",
-        "brief": "xe-serve 修复单 GPU 回归",
+        "title": "暴露 MXFP8 输入量化键",
+        "analysis": "修复 MXFP8 线性方法未调用 expose_input_quant_key 导致 get_input_quant_key 始终返回默认值的问题，现在正确暴露动态量化键。",
+        "impact": "使用 MXFP8 量化的 vLLM XPU 用户可以获得正确的输入量化键。",
+        "brief": "暴露 MXFP8 输入量化键",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -148,44 +224,74 @@
       },
       {
         "refs": [
-          "s4"
+          "s8"
         ],
-        "title": "基准测试支持外部 triton-intel 扩展",
-        "analysis": "在 triton-benchmarks.yml 中支持外部 triton-intel 扩展的基准测试，并保持其数据库系列与内部 fork 分离。这有助于比较外部扩展与内部实现的性能。",
-        "impact": null,
-        "brief": "基准测试支持外部 triton-intel 扩展",
-        "tier": "minor",
-        "changeType": "ci",
-        "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": true,
-        "threadId": null
-      },
-      {
-        "refs": [
-          "s6"
-        ],
-        "title": "vLLM XPU 升级至 torch 2.16",
-        "analysis": "vLLM 的 XPU 后端升级到 torch 2.16，以利用新特性或修复。该升级可能影响 XPU 上的性能或兼容性。",
-        "impact": "使用 vLLM XPU 的用户可能需要更新依赖。",
-        "brief": "vLLM XPU 升级至 torch 2.16",
+        "title": "支持 FlashAttention 双向掩码",
+        "analysis": "为 XPU FlashAttention varlen 内核添加 bidir_range 和 bidir_clamp 支持，避免回退到 TRITON_FLASH_ATTN。",
+        "impact": "使用 mm_prefix 双向掩码的 vLLM XPU 用户可以获得更好的性能。",
+        "brief": "支持 FlashAttention 双向掩码",
         "tier": "major",
-        "changeType": "sync",
+        "changeType": "feature",
         "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "修复 int4 线性内核 group_size=-1 问题",
+        "analysis": "修复 per-channel int4 W4A16 检查点在 XPU 上因 group_size=-1 导致 scales 属性设置失败的问题，现在正确解析分区输入大小。",
+        "impact": "使用 per-channel int4 量化的 vLLM XPU 用户不再遇到运行时错误。",
+        "brief": "修复 int4 线性内核 group_size=-1 问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": true,
         "threadId": null
       },
       {
         "refs": [
-          "s7"
+          "s10"
         ],
-        "title": "修复 llama.cpp 多个 CI 失败",
-        "analysis": "修复了七个反复出现的 CI 失败，包括 test-backend-ops 中的 NaN 问题、HRX、Metal、OpenVINO 等。这些修复属于测试调整，根因可能未完全解决。",
+        "title": "支持 Inkling 2 文本模型与视觉",
+        "analysis": "为 Intel XPU 添加 Inkling 2 模型支持，包括文本模型、DSpark 和视觉部分，解决此前回退到 nvidia 包导致失败的问题。",
+        "impact": "在 Intel XPU 上运行 Inkling 2 的用户现在可以正常加载和推理。",
+        "brief": "支持 Inkling 2 文本模型与视觉",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "修复多个 CI 失败",
+        "analysis": "修复 test-backend-ops 中 POOL_2D 掩码视图的 NaN 问题等七个 CI 失败，属于测试调整，根因未解决。",
         "impact": null,
-        "brief": "修复 llama.cpp 多个 CI 失败",
+        "brief": "修复多个 CI 失败",
         "tier": "minor",
         "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s12"
+        ],
+        "title": "支持长上下文流水线并行",
+        "analysis": "为 Intel XPU 验证并支持长上下文流水线并行，在八张 Arc Pro B60 上测试通过。",
+        "impact": "使用 SGLang 且需要长上下文流水线并行的 Intel XPU 用户现在可以启用该功能。",
+        "brief": "支持长上下文流水线并行",
+        "tier": "major",
+        "changeType": "feature",
         "isTrueFix": false,
         "claimOwner": "maintainer",
         "rootCauseConfirmed": false,
