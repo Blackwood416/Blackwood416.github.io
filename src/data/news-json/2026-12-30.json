@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-30",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "GitHub Release: SergiioB/xe-serve",
+      "title": "xe-serve v0.20.1 — NemoChonk --devices all --pp auto hotfix",
+      "url": "https://github.com/SergiioB/xe-serve/releases/tag/v0.20.1",
+      "updated": "2026-12-29T23:28:43.000Z",
+      "score": 62
+    },
+    {
+      "ref": "s2",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Skip the large-GRF rebuild when IGC already picked that GRF mode (#9386)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/e120d5e1aaccb00bba88572a39df9dcc749eb194",
+      "updated": "2026-12-29T13:15:51Z",
+      "score": 45
+    },
+    {
+      "ref": "s3",
+      "source": "GitHub Release: SergiioB/xe-serve",
+      "title": "xe-serve v0.20.0",
+      "url": "https://github.com/SergiioB/xe-serve/releases/tag/v0.20.0",
+      "updated": "2026-12-29T18:15:03.000Z",
+      "score": 40
+    },
+    {
+      "ref": "s4",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Benchmarks] Support out-of-tree triton-intel extension in benchmarks and reporting (#9350)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/42f6d855c292fdc78f768f243edcf6ccb061db96",
+      "updated": "2026-12-29T12:47:14Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[OptimizeLoadMasks] Do not narrow the mask of a vector broadcast into a tile (#9411)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/76c03bd9d221c8bdb40cb321787a4057d1e021f2",
+      "updated": "2026-12-29T11:15:09Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] upgrade to torch 2.16",
+      "url": "https://github.com/vllm-project/vllm/pull/72317",
+      "updated": "2026-12-29T09:21:28Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "ci, tests, backends : fix recurring CI failures (HRX, Metal, OpenVINO, test-backend-ops)",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/36186",
+      "updated": "2026-12-29T15:57:41Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Feat] [Intel] pp: Support long-context pipeline parallelism on Intel XPU",
+      "url": "https://github.com/sgl-project/sglang/pull/51202",
+      "updated": "2026-12-29T09:19:59Z",
+      "score": 25
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "Intel Triton 后端修复 GRF 溢出重建与掩码优化问题",
+        "refs": [
+          "s2",
+          "s5"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "SGLang 在 Intel XPU 上支持长上下文流水线并行",
+        "refs": [
+          "s8"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "跳过 IGC 已选 GRF 模式的重建",
+        "analysis": "当 IGC 已选择大 GRF 模式时，跳过默认 GRF 构建的溢出重建，避免不必要的重建开销。该改动是 GRF 溢出重建稳定性修复的一部分，此前曾回退微小 spill 跳过优化以保障正确性。",
+        "impact": "使用 Intel GPU 的 Triton 用户可能受益于更快的编译时间，但需注意正确性验证。",
+        "brief": "跳过 IGC 已选 GRF 模式的重建",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": "triton-xpu-grf-spill"
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "修复向量广播掩码收窄问题",
+        "analysis": "修复 OptimizeLoadMasks 中错误地将向量广播的掩码收窄为 tile 掩码的问题，该问题影响 SGLang Mamba2 内核的正确性。通过避免对向量广播进行掩码收窄，确保加载操作的正确性。",
+        "impact": "使用 SGLang Mamba2 的 Intel GPU 用户将获得正确性修复。",
+        "brief": "修复向量广播掩码收窄问题",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "支持 Intel XPU 长上下文流水线并行",
+        "analysis": "SGLang 在 Intel XPU 上验证并支持长上下文流水线并行路径，此前该路径未在 XPU 上验证。在八张 Arc Pro B60 上测试通过，扩展了 XPU 的流水线并行能力。",
+        "impact": "使用 Intel Arc Pro B60 的 SGLang 用户可启用长上下文流水线并行。",
+        "brief": "支持 Intel XPU 长上下文流水线并行",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1",
+          "s3"
+        ],
+        "title": "xe-serve 发布 v0.20.1 修复单 GPU 回归",
+        "analysis": "xe-serve v0.20.1 修复了 v0.20.0 中 --devices all --pp auto 在非 KroQ 检查点上导致单 GPU 回归的问题。v0.20.0 引入了原生 KroQ 量化支持，但该回归影响多 GPU 自动流水线并行。",
+        "impact": "使用 xe-serve 且依赖 --pp auto 的用户应升级到 v0.20.1。",
+        "brief": "xe-serve 修复单 GPU 回归",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "基准测试支持外部 triton-intel 扩展",
+        "analysis": "在 triton-benchmarks.yml 中支持外部 triton-intel 扩展的基准测试，并保持其数据库系列与内部 fork 分离。这有助于比较外部扩展与内部实现的性能。",
+        "impact": null,
+        "brief": "基准测试支持外部 triton-intel 扩展",
+        "tier": "minor",
+        "changeType": "ci",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "vLLM XPU 升级至 torch 2.16",
+        "analysis": "vLLM 的 XPU 后端升级到 torch 2.16，以利用新特性或修复。该升级可能影响 XPU 上的性能或兼容性。",
+        "impact": "使用 vLLM XPU 的用户可能需要更新依赖。",
+        "brief": "vLLM XPU 升级至 torch 2.16",
+        "tier": "major",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "修复 llama.cpp 多个 CI 失败",
+        "analysis": "修复了七个反复出现的 CI 失败，包括 test-backend-ops 中的 NaN 问题、HRX、Metal、OpenVINO 等。这些修复属于测试调整，根因可能未完全解决。",
+        "impact": null,
+        "brief": "修复 llama.cpp 多个 CI 失败",
+        "tier": "minor",
+        "changeType": "test_fix",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
