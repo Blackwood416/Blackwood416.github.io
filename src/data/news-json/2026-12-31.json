@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-31",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "GitHub Release: rizagp/inferzero",
+      "title": "2026.12.30.01",
+      "url": "https://github.com/rizagp/inferzero/releases/tag/2026.12.30.01",
+      "updated": "2026-12-30T09:58:20.000Z",
+      "score": 40
+    },
+    {
+      "ref": "s2",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "Jumbomuffin777/XeMaya (⭐ 39)",
+      "url": "https://github.com/Jumbomuffin777/XeMaya",
+      "updated": "2026-12-30T18:13:57Z",
+      "score": 28
+    },
+    {
+      "ref": "s3",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[SGLANG] Add the missing barrier to the XPU GDN chunk kernel (#9410)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/6349128373118aa1ae5e9c71aa9211063e4ea6df",
+      "updated": "2026-12-30T07:25:25Z",
+      "score": 25
+    },
+    {
+      "ref": "s4",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU][SpecDecode] Enable DFlash2 Triton grouped_conv and score_edges kernels on XPU",
+      "url": "https://github.com/vllm-project/vllm/pull/72147",
+      "updated": "2026-12-30T11:36:54Z",
+      "score": 25
+    },
+    {
+      "ref": "s5",
+      "source": "上游合入: vLLM (upstream XPU)",
+      "title": "[XPU] upgrade to torch 2.16",
+      "url": "https://github.com/vllm-project/vllm/pull/72317",
+      "updated": "2026-12-29T09:21:28Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "[SYCL][Refactor] Merge fp32 & fp16 code path in one built package",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35351",
+      "updated": "2026-12-30T13:56:09Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: include block_q4_0 in fg_reorder_layout",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35569",
+      "updated": "2026-12-30T11:08:25Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "openvino: fixes, perf improvements, speculative decoding fixes, CPU offload, NPU vision input",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/36281",
+      "updated": "2026-12-30T08:36:18Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: SGLang (XPU)",
+      "title": "[Feat] [Intel] xpu_kernel: update sglang-kernel-xpu to 0.9.0",
+      "url": "https://github.com/sgl-project/sglang/pull/62355",
+      "updated": "2026-12-30T07:11:51Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "IntelLabs/X-Forge (Commit/Patch)",
+      "title": "Stage loop: ask questions at a plateau; a stop below the target needs a shown limit (#93)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/9826eacda087781619b7087f6dcb7e93080037e4",
+      "updated": "2026-12-30T16:12:53Z",
+      "score": 15
+    },
+    {
+      "ref": "s11",
+      "source": "IntelLabs/X-Forge (Commit/Patch)",
+      "title": "capture parse: scale ops traced on a shortened pass to their declared calls (#92)",
+      "url": "https://github.com/IntelLabs/X-Forge/commit/a6d4d43ca58ca09eecbee76ee1cd28cbc75e55b5",
+      "updated": "2026-12-30T15:43:21Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "vLLM 在 XPU 上启用 DFlash2 Triton 内核",
+        "refs": [
+          "s4"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "llama.cpp OpenVINO 后端修复并增强 NPU 支持",
+        "refs": [
+          "s8"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "XPU 启用 DFlash2 Triton 内核",
+        "analysis": "vLLM 的 DFlash2 模型中，_grouped_conv 和 _score_edges 原本仅在 CUDA 上使用 Triton 内核，XPU 回退到 Python 实现。此改动将条件扩展为同时支持 XPU，使 XPU 也能利用 Triton 内核加速。",
+        "impact": "使用 vLLM 在 Intel XPU 上运行 Qwen3-DFlash2 模型的用户将获得性能提升。",
+        "brief": "XPU 启用 DFlash2 Triton 内核",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "OpenVINO 后端修复与 NPU 支持增强",
+        "analysis": "llama.cpp 的 OpenVINO 后端进行了多项修复和性能改进，包括修复 Gemma 4 E2B 和 Qwen3-VL 4B 在 NPU 上的图像输入，修复 DFlash、DSpark 和 EAGLE3 草稿模型在 CPU 和 GPU 上的推理，以及修复 Ministral 3 的注意力缩放、POOL_2D 和 IM2COL 问题。",
+        "impact": "使用 llama.cpp 在 Intel CPU/GPU/NPU 上运行相关模型的用户将获得正确性和性能提升。",
+        "brief": "OpenVINO 后端修复与 NPU 支持增强",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "修复 XPU GDN chunk 内核缺失屏障",
+        "analysis": "SGLang 的 XPU GDN chunk 内核在每个 chunk 结束时将 h 存储到全局内存，并在下一个 chunk 开始时重新加载，但行在 warp 之间的分配不同且缺少屏障，可能导致数据竞争。此改动添加了缺失的屏障。",
+        "impact": "使用 SGLang 在 Intel XPU 上运行 GDN 模型的用户将获得正确性修复。",
+        "brief": "修复 XPU GDN 内核缺失屏障",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "更新 sglang-kernel-xpu 至 0.9.0",
+        "analysis": "SGLang 的 XPU 内核包更新到 0.9.0，包含多项改进和修复。测试套件已运行通过。",
+        "impact": "使用 SGLang 在 Intel XPU 上的用户将获得内核性能提升和修复。",
+        "brief": "更新 sglang-kernel-xpu 至 0.9.0",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "vLLM XPU 升级至 torch 2.16",
+        "analysis": "vLLM 的 XPU 后端将 PyTorch 版本升级到 2.16，以利用新特性并保持兼容性。",
+        "impact": "使用 vLLM 在 Intel XPU 上的用户需要确保环境使用 torch 2.16。",
+        "brief": "vLLM XPU 升级至 torch 2.16",
+        "tier": "major",
+        "changeType": "sync",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "SYCL 后端合并 FP32 与 FP16 构建路径",
+        "analysis": "llama.cpp 的 SYCL 后端原本通过宏 GGML_SYCL_F16 区分 FP32 和 FP16 构建，导致切换困难。此改动将两者合并为一个构建包，简化构建和比较。",
+        "impact": "使用 llama.cpp SYCL 后端的用户将获得更简单的构建流程。",
+        "brief": "SYCL 后端合并 FP32/FP16 构建",
+        "tier": "minor",
+        "changeType": "refactor",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "SYCL 后端将 block_q4_0 加入 fg_reorder_layout",
+        "analysis": "llama.cpp 的 SYCL 后端在 fused-gemm.cpp 中将 block_q4_0 添加到 fg_reorder_layout()，以支持该量化格式的融合重排。",
+        "impact": "使用 block_q4_0 量化模型的用户将获得性能提升。",
+        "brief": "SYCL 后端支持 block_q4_0 重排",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "新项目 XeMaya：Intel Arc 原生推理",
+        "analysis": "XeMaya 是一个新开源项目，基于 SYCL/Level Zero 为 Intel Arc GPU 提供原生推理，支持 Qwen3.8-Flash-Next、GLM-5.3-Flash 和 DeepSeek-V4.1-Flash 模型。当前为 Alpha 阶段，Star 数 39。",
+        "impact": null,
+        "brief": "XeMaya：Intel Arc 原生推理",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "inferzero 更新：启动更快，Gemma 4 暂不支持",
+        "analysis": "inferzero 发布新版本，缩短首次启动时间，提升并发聊天速度，并修复多个启动器问题。但 Gemma 4 在此版本中无法运行，其代码正在重写以支持 Google 的 QAT 文件（Q4_0）。",
+        "impact": "使用 Gemma 4 的用户应停留在旧版本。",
+        "brief": "inferzero 更新，Gemma 4 暂不支持",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10"
+        ],
+        "title": "X-Forge 阶段循环改进",
+        "analysis": "X-Forge 的阶段循环在平台期时询问问题，并在低于目标时显示限制。",
+        "impact": null,
+        "brief": "X-Forge 阶段循环改进",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s11"
+        ],
+        "title": "X-Forge 捕获解析改进",
+        "analysis": "X-Forge 的捕获解析将缩短的 pass 中追踪的操作缩放至其声明的调用。",
+        "impact": null,
+        "brief": "X-Forge 捕获解析改进",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      }
+    ]
+  }
+}
