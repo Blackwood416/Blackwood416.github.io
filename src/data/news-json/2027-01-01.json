@@ -1,0 +1,250 @@
+{
+  "date": "2027-01-01",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "GitHub Release: rizagp/inferzero",
+      "title": "2026.12.31.02",
+      "url": "https://github.com/rizagp/inferzero/releases/tag/2026.12.31.02",
+      "updated": "2026-12-31T13:50:31.000Z",
+      "score": 48
+    },
+    {
+      "ref": "s2",
+      "source": "GitHub Release: ashhart/TensorFold（Intel/XPU 摘录）",
+      "title": "TensorFold 1.5.2",
+      "url": "https://github.com/ashhart/TensorFold/releases/tag/v1.5.2",
+      "updated": "2026-12-31T19:52:56.000Z",
+      "score": 40
+    },
+    {
+      "ref": "s3",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "KhronosGroup/SYCL-Docs (⭐ 163)",
+      "url": "https://github.com/KhronosGroup/SYCL-Docs",
+      "updated": "2026-12-30T20:49:42Z",
+      "score": 33
+    },
+    {
+      "ref": "s4",
+      "source": "GitHub Release: rizagp/inferzero",
+      "title": "2026.12.31.01",
+      "url": "https://github.com/rizagp/inferzero/releases/tag/2026.12.31.01",
+      "updated": "2026-12-31T13:50:51.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s5",
+      "source": "intel/intel-xpu-backend-for-triton (Commit/Patch)",
+      "title": "[Intel] Run a variant specialized on a valid runtime pitch at launch (#9360)",
+      "url": "https://github.com/intel/intel-xpu-backend-for-triton/commit/ac3c0752e630647db1520acfb1d20741252dbdd2",
+      "updated": "2026-12-31T08:26:07Z",
+      "score": 25
+    },
+    {
+      "ref": "s6",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: stop the DPAS FA kernel at the end of each grouped K/V row list",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/36074",
+      "updated": "2026-12-31T18:20:00Z",
+      "score": 25
+    },
+    {
+      "ref": "s7",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: rank each top_k_rows pick in its own sub-group",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35256",
+      "updated": "2026-12-31T02:32:55Z",
+      "score": 25
+    },
+    {
+      "ref": "s8",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "[SYCL][Refactor] Merge fp32 & fp16 code path in one built package",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35351",
+      "updated": "2026-12-30T13:56:09Z",
+      "score": 25
+    },
+    {
+      "ref": "s9",
+      "source": "上游合入: llama.cpp (sycl/openvino/intel)",
+      "title": "sycl: include block_q4_0 in fg_reorder_layout",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35569",
+      "updated": "2026-12-30T11:08:25Z",
+      "score": 25
+    },
+    {
+      "ref": "s10",
+      "source": "TechPowerUp (Windows 驱动与硬件)",
+      "title": "Intel Arc B580 Linux Driver Improvements Boosted Performance By 55% in 2026",
+      "url": "https://www.techpowerup.com/356295/intel-arc-b580-linux-driver-improvements-boosted-performance-by-55-in-2026",
+      "updated": "2026-12-31T16:45:16.000Z",
+      "score": 20
+    },
+    {
+      "ref": "s11",
+      "source": "Phoronix (Linux Graphics/Driver)",
+      "title": "Intel Arc B580 Battlemage Performance Up 55% On Linux Over Last Year",
+      "url": "https://www.phoronix.com/review/intel-arc-battlemage-linux-2026",
+      "updated": "2026-12-31T15:23:33.000Z",
+      "score": 15
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Merged",
+        "title": "inferzero 修复 Arc A770/A750 MoE 崩溃，建议更新",
+        "refs": [
+          "s1"
+        ]
+      },
+      {
+        "status": "Merged",
+        "title": "llama.cpp SYCL 优化 Qwen4 稀疏注意力，解码提速 8%",
+        "refs": [
+          "s7"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s1",
+          "s4"
+        ],
+        "title": "修复 Arc A770/A750 MoE 模型崩溃",
+        "analysis": "inferzero 2026.12.31.02 修复了在 Arc A770/A750 上运行 MoE 模型时，当专家权重无法全部装入显存时，程序可能在提示中途因 Abort 而停止的问题。该问题在 2026.12.31.01 版本中存在，官方建议用户更新。",
+        "impact": "使用 inferzero 在 Arc A770/A750 上运行 MoE 模型的用户应升级到 2026.12.31.02。",
+        "brief": "修复 Arc A770/A750 MoE 崩溃，建议更新",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s2"
+        ],
+        "title": "TensorFold 1.5.2 增强 XPU 支持",
+        "analysis": "TensorFold 1.5.2 为 Intel XPU 后端添加了位精确的 Level Zero 命令列表重放（用于 BF16 KV）、2048 行提示分块和 Level Zero 解码图，以及 Vulkan 的 .shared 缓冲区支持。这些改进旨在提升 XPU 上的性能和兼容性。",
+        "impact": "使用 TensorFold 的 XPU 用户可获得更稳定的 BF16 KV 处理和更高效的解码。",
+        "brief": "TensorFold 1.5.2 增强 XPU 支持",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "SYCL 规范文档仓库更新",
+        "analysis": "KhronosGroup/SYCL-Docs 是 SYCL 开源规范文档仓库，当前 Star 数为 163。该仓库维护 SYCL 规范，与 Intel 的 oneAPI 生态相关。",
+        "impact": null,
+        "brief": "SYCL 规范文档仓库更新",
+        "tier": "minor",
+        "changeType": "sync",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "Triton XPU 后端修复运行时 pitch 变体",
+        "analysis": "intel-xpu-backend-for-triton 的 #9360 提交是 #9181 的后续，修复了 #9324。该提交在启动时运行一个针对有效运行时 pitch 特化的变体，以解决运行时行步长 pitch 检查的问题。",
+        "impact": "使用 Triton XPU 后端的用户可能受益于更稳定的运行时 pitch 处理。",
+        "brief": "Triton XPU 后端修复运行时 pitch 变体",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "SYCL DPAS FA 内核停止于分组 K/V 行列表末尾",
+        "analysis": "llama.cpp 的 SYCL DPAS Flash Attention 内核现在会在每个分组的 K/V 行列表的最后一个有效条目处停止，跳过尾部填充的冗余工作。这优化了 Qwen4 稀疏注意力预填充阶段的性能。",
+        "impact": "使用 SYCL 后端运行 Qwen4 稀疏注意力的用户可减少预填充时间。",
+        "brief": "SYCL DPAS FA 内核跳过尾部填充",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s7"
+        ],
+        "title": "SYCL top_k_rows 操作解码提速 13 倍",
+        "analysis": "llama.cpp 的 SYCL top_k_rows 操作现在在每个子组中独立排名，使解码速度提升约 13 倍。在 Arc Pro B60 上，Qwen4-35B-A3B 解码在深度 4096 时快 8.0%，深度 32768 时快 5.9%。",
+        "impact": "使用 SYCL 后端进行 Qwen4 稀疏注意力解码的用户可获得显著性能提升。",
+        "brief": "SYCL top_k_rows 解码提速 13 倍",
+        "tier": "major",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s8"
+        ],
+        "title": "SYCL 后端合并 FP32 与 FP16 代码路径",
+        "analysis": "llama.cpp 的 SYCL 后端通过合并 FP32 和 FP16 代码路径到一个构建包中，解决了通过 GGML_SYCL_F16 宏分别构建的问题。这简化了构建和切换流程。",
+        "impact": "SYCL 后端用户无需分别构建 FP32 和 FP16 版本，简化了部署。",
+        "brief": "SYCL 后端合并 FP32/FP16 构建",
+        "tier": "minor",
+        "changeType": "refactor",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s9"
+        ],
+        "title": "SYCL 融合 GEMM 支持 block_q4_0",
+        "analysis": "llama.cpp 的 SYCL 后端在 fg_reorder_layout 函数中加入了 block_q4_0 支持，这是对 #32750 的后续。block_q4_0 已有 fg_a 和 ggml_sycl 相关支持，此改动完善了融合 GEMM 的布局重排。",
+        "impact": "使用 SYCL 后端且模型包含 block_q4_0 量化权重的用户可能获得更好的融合 GEMM 性能。",
+        "brief": "SYCL 融合 GEMM 支持 block_q4_0",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s10",
+          "s11"
+        ],
+        "title": "Intel Arc B580 Linux 驱动性能提升 55%",
+        "analysis": "Phoronix 的年末测试显示，Intel Arc B580 在 Linux 上的性能在过去一年中提升了 55%，主要得益于 Mesa 26.3 中默认启用的 Jay 编译器。这反映了 Intel 在 Linux 图形驱动方面的持续改进。",
+        "impact": "Linux 用户使用 Arc B580 可获得显著性能提升，建议更新驱动和 Mesa。",
+        "brief": "Arc B580 Linux 驱动性能提升 55%",
+        "tier": "major",
+        "changeType": "driver_update",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
