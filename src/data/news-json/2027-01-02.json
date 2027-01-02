@@ -1,0 +1,118 @@
+{
+  "date": "2027-01-02",
+  "sources": [
+    {
+      "ref": "s1",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "versodv/NoExcuse-FG (⭐ 293)",
+      "url": "https://github.com/versodv/NoExcuse-FG",
+      "updated": "2027-01-01T22:30:43Z",
+      "score": 33
+    },
+    {
+      "ref": "s2",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "ParRes/Kernels (⭐ 480)",
+      "url": "https://github.com/ParRes/Kernels",
+      "updated": "2027-01-01T20:18:32Z",
+      "score": 33
+    },
+    {
+      "ref": "s3",
+      "source": "GitHub Release: rizagp/inferzero",
+      "title": "2027.01.02.01",
+      "url": "https://github.com/rizagp/inferzero/releases/tag/2027.01.02.01",
+      "updated": "2027-01-01T21:43:43.000Z",
+      "score": 30
+    },
+    {
+      "ref": "s4",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "xPU-IO/Phoenix (⭐ 43)",
+      "url": "https://github.com/xPU-IO/Phoenix",
+      "updated": "2027-01-01T08:35:51Z",
+      "score": 28
+    },
+    {
+      "ref": "s5",
+      "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
+      "title": "[Bug Report] WindowsTerminal.exe crashes in igd10um64xe.dll during D3D11CreateDevice (0xc0000005 / 0xc0000008 in RtlEnterCriticalSection)",
+      "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1705",
+      "updated": "2027-01-01T11:21:29Z",
+      "score": 18
+    }
+  ],
+  "output": {
+    "overview": [
+      {
+        "status": "Released",
+        "title": "inferzero 修复 MoE 模型专家错配与内存不足问题",
+        "refs": [
+          "s3"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "修复 MoE 模型专家错配与内存不足",
+        "analysis": "该版本修复了混合专家模型的两个问题：一是内存短缺可能导致模型使用错误的专家进行计算而不报错，二是修复了 Qwen4 的更快推理。修复通过代码审查发现，属于真正的 bug 修复。",
+        "impact": "使用 inferzero 运行 MoE 模型的用户应更新到该版本，以避免专家错配和内存不足问题。",
+        "brief": "修复 MoE 专家错配与内存不足",
+        "tier": "major",
+        "changeType": "bugfix",
+        "isTrueFix": true,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": true,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "NoExcuse-FG 支持 Intel Arc 多帧生成",
+        "analysis": "该项目是一个通用多帧生成库，支持 DX12 GPU，包括 AMD RDNA 4/3/2 和 Intel Arc XMX 上的 FSR 4 MLFG，以及 SM 6.0 FSR 3.1 MFG。当前 Star 量为 293，使用 C++ 编写，涉及 Vulkan/DX12 后端。",
+        "impact": "对 Intel Arc 用户，该库可能提供多帧生成功能，但需注意其依赖 FSR 技术，实际效果待验证。",
+        "brief": "NoExcuse-FG 支持 Intel Arc 多帧生成",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s4"
+        ],
+        "title": "Phoenix 提供存储到 xPU 的直接数据通道",
+        "analysis": "Phoenix 是一个开源项目，旨在作为存储和 xPU（GPU/NPU）之间的直接枢纽，支持流式数据传输到芯片。当前 Star 量为 43，使用 C 语言编写，但未提及具体后端技术栈。",
+        "impact": null,
+        "brief": "Phoenix 提供存储到 xPU 的直接数据通道",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s5"
+        ],
+        "title": "Windows Terminal 在 D3D11CreateDevice 时崩溃",
+        "analysis": "报告者称 Windows Terminal 在 igd10um64xe.dll 中调用 D3D11CreateDevice 时崩溃，错误码为 0xc0000005 或 0xc0000008，发生在 RtlEnterCriticalSection。报告者认为可能与 Intel 驱动有关，但未提供根因。",
+        "impact": "使用 Intel 显卡的 Windows Terminal 用户可能遇到崩溃，需关注驱动更新。",
+        "brief": "Windows Terminal 在 D3D11CreateDevice 时崩溃",
+        "tier": "major",
+        "changeType": "issue_report",
+        "isTrueFix": false,
+        "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      }
+    ]
+  }
+}
