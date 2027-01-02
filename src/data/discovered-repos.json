@@ -138,5 +138,20 @@
     "fullName": "xPU-IO/Phoenix",
     "stars": 43,
     "lastReported": "2027-01-02"
+  },
+  "parres/kernels": {
+    "fullName": "ParRes/Kernels",
+    "stars": 480,
+    "lastReported": "2027-01-02"
+  },
+  "searchsavior/openarc": {
+    "fullName": "SearchSavior/OpenArc",
+    "stars": 557,
+    "lastReported": "2027-01-02"
+  },
+  "exzile/intel-arc-pro-fan-control": {
+    "fullName": "exzile/intel-arc-pro-fan-control",
+    "stars": 42,
+    "lastReported": "2027-01-02"
   }
 }

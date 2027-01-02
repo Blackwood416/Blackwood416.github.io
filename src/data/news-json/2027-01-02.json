@@ -4,21 +4,13 @@
     {
       "ref": "s1",
       "source": "开源新项目雷达 (GitHub Discovery)",
-      "title": "versodv/NoExcuse-FG (⭐ 293)",
-      "url": "https://github.com/versodv/NoExcuse-FG",
-      "updated": "2027-01-01T22:30:43Z",
-      "score": 33
-    },
-    {
-      "ref": "s2",
-      "source": "开源新项目雷达 (GitHub Discovery)",
       "title": "ParRes/Kernels (⭐ 480)",
       "url": "https://github.com/ParRes/Kernels",
       "updated": "2027-01-01T20:18:32Z",
       "score": 33
     },
     {
-      "ref": "s3",
+      "ref": "s2",
       "source": "GitHub Release: rizagp/inferzero",
       "title": "2027.01.02.01",
       "url": "https://github.com/rizagp/inferzero/releases/tag/2027.01.02.01",
@@ -26,12 +18,20 @@
       "score": 30
     },
     {
-      "ref": "s4",
+      "ref": "s3",
       "source": "开源新项目雷达 (GitHub Discovery)",
-      "title": "xPU-IO/Phoenix (⭐ 43)",
-      "url": "https://github.com/xPU-IO/Phoenix",
-      "updated": "2027-01-01T08:35:51Z",
-      "score": 28
+      "title": "SearchSavior/OpenArc (⭐ 557)",
+      "url": "https://github.com/SearchSavior/OpenArc",
+      "updated": "2027-01-01T05:40:34Z",
+      "score": 23
+    },
+    {
+      "ref": "s4",
+      "source": "Intel 官方社区驱动追踪 (新提交 Issue)",
+      "title": "Arc B580: Vulkan memoryTypeBits changes from 0x11 to 0x1D when changing DXVK to dxvk for eurotrucks2.exe",
+      "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1707",
+      "updated": "2027-01-02T00:42:56Z",
+      "score": 18
     },
     {
       "ref": "s5",
@@ -39,6 +39,14 @@
       "title": "[Bug Report] WindowsTerminal.exe crashes in igd10um64xe.dll during D3D11CreateDevice (0xc0000005 / 0xc0000008 in RtlEnterCriticalSection)",
       "url": "https://github.com/IGCIT/Intel-GPU-Community-Issue-Tracker-IGCIT/issues/1705",
       "updated": "2027-01-01T11:21:29Z",
+      "score": 18
+    },
+    {
+      "ref": "s6",
+      "source": "开源新项目雷达 (GitHub Discovery)",
+      "title": "exzile/intel-arc-pro-fan-control (⭐ 42)",
+      "url": "https://github.com/exzile/intel-arc-pro-fan-control",
+      "updated": "2027-01-01T07:55:33Z",
       "score": 18
     }
   ],
@@ -48,19 +56,26 @@
         "status": "Released",
         "title": "inferzero 修复 MoE 模型专家错配与内存不足问题",
         "refs": [
-          "s3"
+          "s2"
+        ]
+      },
+      {
+        "status": "Issue",
+        "title": "Arc B580 驱动在 DXVK 下 Vulkan 内存类型位变化引发问题",
+        "refs": [
+          "s4"
         ]
       }
     ],
     "items": [
       {
         "refs": [
-          "s3"
+          "s2"
         ],
-        "title": "修复 MoE 模型专家错配与内存不足",
-        "analysis": "该版本修复了混合专家模型的两个问题：一是内存短缺可能导致模型使用错误的专家进行计算而不报错，二是修复了 Qwen4 的更快推理。修复通过代码审查发现，属于真正的 bug 修复。",
-        "impact": "使用 inferzero 运行 MoE 模型的用户应更新到该版本，以避免专家错配和内存不足问题。",
-        "brief": "修复 MoE 专家错配与内存不足",
+        "title": "修复 MoE 模型专家错配与内存不足问题",
+        "analysis": "该版本修复了混合专家模型的两个问题：一是内存不足可能导致模型使用错误的专家而不报错，二是修复了 Qwen4 的加速问题。修复方式是通过代码审查发现根因，属于真正的 bug 修复。",
+        "impact": "使用 inferzero 运行 MoE 模型的用户应更新到该版本，以避免潜在的错误计算。",
+        "brief": "修复 MoE 模型专家错配与内存不足问题",
         "tier": "major",
         "changeType": "bugfix",
         "isTrueFix": true,
@@ -70,31 +85,16 @@
       },
       {
         "refs": [
-          "s1"
-        ],
-        "title": "NoExcuse-FG 支持 Intel Arc 多帧生成",
-        "analysis": "该项目是一个通用多帧生成库，支持 DX12 GPU，包括 AMD RDNA 4/3/2 和 Intel Arc XMX 上的 FSR 4 MLFG，以及 SM 6.0 FSR 3.1 MFG。当前 Star 量为 293，使用 C++ 编写，涉及 Vulkan/DX12 后端。",
-        "impact": "对 Intel Arc 用户，该库可能提供多帧生成功能，但需注意其依赖 FSR 技术，实际效果待验证。",
-        "brief": "NoExcuse-FG 支持 Intel Arc 多帧生成",
-        "tier": "minor",
-        "changeType": "feature",
-        "isTrueFix": false,
-        "claimOwner": "maintainer",
-        "rootCauseConfirmed": false,
-        "threadId": null
-      },
-      {
-        "refs": [
           "s4"
         ],
-        "title": "Phoenix 提供存储到 xPU 的直接数据通道",
-        "analysis": "Phoenix 是一个开源项目，旨在作为存储和 xPU（GPU/NPU）之间的直接枢纽，支持流式数据传输到芯片。当前 Star 量为 43，使用 C 语言编写，但未提及具体后端技术栈。",
-        "impact": null,
-        "brief": "Phoenix 提供存储到 xPU 的直接数据通道",
-        "tier": "minor",
-        "changeType": "feature",
+        "title": "Arc B580 驱动在 DXVK 下 Vulkan 内存类型位变化",
+        "analysis": "报告者发现 Arc B580 在运行 eurotrucks2.exe 时，从 DXVK 切换到 dxvk 后，Vulkan 的 memoryTypeBits 从 0x11 变为 0x1D。报告者认为这是驱动行为变化，但尚未确认根因。",
+        "impact": "使用 Arc B580 并依赖 DXVK 的用户可能遇到兼容性问题，需要关注驱动更新。",
+        "brief": "Arc B580 驱动在 DXVK 下 Vulkan 内存类型位变化",
+        "tier": "major",
+        "changeType": "issue_report",
         "isTrueFix": false,
-        "claimOwner": "maintainer",
+        "claimOwner": "reporter",
         "rootCauseConfirmed": false,
         "threadId": null
       },
@@ -103,13 +103,58 @@
           "s5"
         ],
         "title": "Windows Terminal 在 D3D11CreateDevice 时崩溃",
-        "analysis": "报告者称 Windows Terminal 在 igd10um64xe.dll 中调用 D3D11CreateDevice 时崩溃，错误码为 0xc0000005 或 0xc0000008，发生在 RtlEnterCriticalSection。报告者认为可能与 Intel 驱动有关，但未提供根因。",
-        "impact": "使用 Intel 显卡的 Windows Terminal 用户可能遇到崩溃，需关注驱动更新。",
+        "analysis": "报告者称 WindowsTerminal.exe 在 igd10um64xe.dll 中调用 D3D11CreateDevice 时崩溃，错误码为 0xc0000005 或 0xc0000008。报告者认为这是驱动问题，但尚未确认根因。",
+        "impact": "使用 Intel 显卡并运行 Windows Terminal 的用户可能遇到崩溃，建议关注驱动更新。",
         "brief": "Windows Terminal 在 D3D11CreateDevice 时崩溃",
         "tier": "major",
         "changeType": "issue_report",
         "isTrueFix": false,
         "claimOwner": "reporter",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s3"
+        ],
+        "title": "OpenArc：面向 Intel 设备的推理引擎",
+        "analysis": "OpenArc 是一个基于 OpenVINO 的推理引擎，支持 LLM、VLM、Whisper、TTS、Embedding 和 Rerank 模型，提供 OpenAI 兼容端点。当前 Star 数为 557，技术栈包括 OpenVINO、Optimum-Intel 和 Transformers。",
+        "impact": null,
+        "brief": "OpenArc：面向 Intel 设备的推理引擎",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s6"
+        ],
+        "title": "intel-arc-pro-fan-control：Arc Pro 风扇控制工具",
+        "analysis": "该工具为 Intel Arc Pro B60/B70 提供自定义风扇曲线和 GPU 功耗/时钟调节，基于 Linux 的 xe-driver 和 hwmon。当前 Star 数为 42，已确认在 Arc Pro B60 上工作。",
+        "impact": null,
+        "brief": "intel-arc-pro-fan-control：Arc Pro 风扇控制工具",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
+        "rootCauseConfirmed": false,
+        "threadId": null
+      },
+      {
+        "refs": [
+          "s1"
+        ],
+        "title": "ParRes/Kernels：并行平台探索程序集",
+        "analysis": "ParRes/Kernels 是一组用于探索并行平台特性的简单程序，支持多种并行编程模型，包括 SYCL、OpenCL、OpenMP 等。当前 Star 数为 480，主要面向 HPC 领域。",
+        "impact": null,
+        "brief": "ParRes/Kernels：并行平台探索程序集",
+        "tier": "minor",
+        "changeType": "feature",
+        "isTrueFix": false,
+        "claimOwner": "maintainer",
         "rootCauseConfirmed": false,
         "threadId": null
       }
